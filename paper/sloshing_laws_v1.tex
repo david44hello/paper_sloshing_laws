@@ -1,0 +1,1238 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\setlist[itemize]{itemsep=2pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={No Deeply Submerged Porous Baffle Can Overdamp Sloshing Waves, Whatever Its Resistance},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\jump}[1]{[\![#1]\!]}
+\newcommand{\ipF}[2]{\langle #1, #2 \rangle_F}
+\newcommand{\ipS}[2]{\langle #1, #2 \rangle_{\Sigma_p}}
+\newcommand{\Lam}{\Lambda_F}
+\newcommand{\ASig}{\mathcal{A}_\Sigma}
+\newcommand{\Bo}{\mathrm{Bo}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\im}{\mathrm{Im}\,}
+\newcommand{\re}{\mathrm{Re}\,}
+
+\title[Porous baffles and the laws of sloshing]{No Deeply Submerged Porous Baffle Can Overdamp Sloshing Waves, Whatever Its Resistance}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76B15; Secondary 35P15, 47A56, 74F10}
+\keywords{sloshing, mixed Steklov eigenvalue problem, porous baffles, overdamping, Thomson principle, operator pencils, Weinstein-Aronszajn determinant, Kramers-Kronig sum rules, fluid-structure interaction}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize\fontencoding{T1}\selectfont $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25769720}{December 29, 2026, 21:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GDJRV.VRVQQ}{mathpreprints.org/GDJRV.VRVQQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How much damping can a porous baffle give to a sloshing liquid, and how does the liquid act on the vehicle that carries it? We prove five laws for linear, inviscid, irrotational waves with a flat free surface in bounded three-dimensional containers of general shape. (1)~The lowest sloshing frequency in a given direction has a ceiling that sharpens Troesch's classical bound by the impulsive mass of the liquid. The mass that sloshes in this mode is bounded from both sides. A family of hyperboloids attains these bounds. (2)~Over an uneven Lipschitz bottom, every sloshing eigenvalue has a lower bound at every depth, computed from a two-dimensional problem on the free surface; it is exact for vertical cylinders. (3)~Let a porous baffle leave the liquid connected, and let $\kappa$ be the largest ratio of the kinetic energies that the same surface potential produces without the baffle and with a solid baffle in its place. Then every oscillating mode has a damping ratio $\zeta\le(\sqrt{\kappa}-1)/2$, whatever the resistance of the baffle. For a submerged baffle, $\kappa<9$ excludes overdamped sloshing modes away from the relaxation spectrum of the baffle, and the number $9$ is sharp. If the walls above the baffle do not overhang, every baffle deeper than $1/(8\lambda)$ satisfies this condition, where $\lambda$ is the lowest sloshing eigenvalue with the solid baffle. (4)~When the tank moves freely with a rigid vehicle, the ratios of the coupled to the uncoupled squared frequencies, multiplied over all modes, obey exact formulas in terms of inertia and stiffness, for one and three degrees of freedom and for statically stable vehicles with six. (5)~The dissipation of a porous baffle, integrated over all frequencies with the weights $\omega^{-1}$ and $\omega^{-3}$, does not depend on its resistance. A very resistant baffle without inertia moves dissipation to high frequencies and does not remove it. Simulations illustrate the laws, and we compare the first and the third with published predictions for spherical tanks and with 87 NASA measurements of ring baffles.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright\fontencoding{T1}\selectfont Public chronology (UTC; \href{https://mathpreprints.org/GDJRV.VRVQQ}{mathpreprints.org/GDJRV.VRVQQ} and \href{https://github.com/david44hello/paper_sloshing_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 21:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25769720}{doi:10.5281/zenodo.25769720} (latest \href{https://doi.org/10.5281/zenodo.25769719}{25769719}) \textperiodcentered{} \href{https://github.com/david44hello/paper_sloshing_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_sloshing_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Liquid in a partly filled tank sloshes. This matters for liquefied-gas carriers and floating platforms, for the propellant tanks of launch vehicles and satellites~\cite{Abramson1966,Dodge2000}, and, in open water, for permeable breakwaters and perforated barriers~\cite{SollittCross1972,Molin2011,Pramod2025}. Small waves of an ideal liquid are governed by a mixed Steklov--Neumann eigenvalue problem~\cite{Lamb1932,Moiseev1964,Abramson1966,FaltinsenTimokha2009}:
+\begin{equation}
+\Delta \phi = 0 \quad \text{in }\Omega, \qquad \partial_n \phi = 0 \quad \text{on } W, \qquad \partial_z \phi = \lambda \phi \quad \text{on } F, \qquad \lambda = \frac{\omega^2}{g}.
+\label{eq:classical_steklov}
+\end{equation}
+Here $\Omega \subset \R^3_- := \{(x,y,z)\in\R^3 : z < 0\}$ is the region of the liquid at rest, $F \subset \{z = 0\}$ is its flat free surface, $W = \partial\Omega \setminus \overline{F}$ is the wetted wall, $\phi$ is the velocity potential, $\omega$ is the angular frequency and $g$ is gravity. Closed solutions exist for vertical cylinders and rectangular tanks~\cite{Lamb1932,Ibrahim2005} and for special families of containers~\cite{Troesch1960,Troesch1965,TroeschWeidman1972,Weidman2016}, and spectral geometry studies the eigenvalues for general shapes~\cite{Kozlov2004,Banuelos2010,Kulczycki2012,Kulczycki2015,Girouard2017,Levitin2022,Kuznetsov2024,Colbois2024,Ghimenti2026}. A general three-dimensional container with baffles, with an uneven bottom or on a moving vehicle is usually computed case by case.
+
+This paper proves five laws that hold for all containers in an explicit class. The third one answers a practical question: how much damping can a porous baffle give? The limit does not depend on the resistance of the baffle. It is set by one number $\kappa_{\max}$, which depends only on the geometry, and while $\kappa_{\max}<9$ no choice of the resistance makes a submerged baffle overdamp the sloshing. Table~\ref{tab:known} shows what was known and what we add.
+
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves.}
+\label{tab:known}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+Law 1:\newline masses and frequencies & Sum rules for the modal masses~\cite{Moiseev1964,Abramson1966,FaltinsenTimokha2009}; the bound $\lambda_1\le V/I_F$~\cite{Troesch1965}; potentials for hyperboloids~\cite{Troesch1960} & A sharper ceiling, from which the impulsive mass is subtracted; bounds on the fundamental slosh mass from both sides, with all cases of equality; the hyperboloids attain them; the effect of sealed compartments \\
+\addlinespace
+Law 2:\newline uneven bottom & Upper bounds from shallow-water theory~\cite{Troesch1965}; monotonicity in the domain for a fixed free surface~\cite{Banuelos2010}; energy quotients with surface tension~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2017,Tan2023} & Lower bounds for all eigenvalues at every depth, exact for vertical cylinders and positive even where the depth vanishes at the shore; a lower bound for the effect of surface tension under a flat meniscus \\
+\addlinespace
+Law 3:\newline porous baffles & The critical ratio $9$ of a scalar cubic equation~\cite{PellicerSolaMorales2019}; computations for given baffles~\cite{Turner2024,Pramod2025} & A damping ceiling for the full three-dimensional problem that does not depend on the resistance; no overdamped sloshing modes below $\kappa_{\max}=9$, away from the relaxation spectrum of the baffle; sharpness of $9$; finite $\kappa_{\max}$ for submerged baffles, and $\kappa_{\max}=\infty$ for baffles that cut through the free surface and separate it locally \\
+\addlinespace
+Law 4:\newline moving tanks & Interlacing of the frequencies for one degree of freedom, and the equations of motion for six~\cite{Moiseev1964,FaltinsenTimokha2009} & Exact infinite products of frequency ratios for one and three degrees of freedom, and for statically stable vehicles with six; exact sums of inverse-square frequency shifts for one and three; an ordering of the frequencies that counts multiplicity \\
+\addlinespace
+Law 5:\newline dissipation & Kramers--Kronig relations for ships in open water~\cite{Cummins1962,Ogilvie1964}; sum rules for passive systems~\cite{Bernland2011}; modes that do not feel a porous baffle~\cite{KuznetsovMotygin2025} & Two exact sum rules for closed tanks, for every resistance; the exact deficit from modes that do not feel the baffle; the limit law for very resistant baffles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+Let $\rho$ be the density, $V$ the volume and $M=\rho V$ the mass of the liquid, and let $\mathbf e$ be a horizontal unit vector. $I_F(\mathbf e)$ is the second moment of area of the free surface in the direction $\mathbf e$ about its centroid. The \emph{impulsive mass} $M_\infty(\mathbf e)$ is the inertia that the liquid shows when the tank is shaken along $\mathbf e$ at a very high frequency. A baffle may have any shape, but it must not seal off a part of the liquid. The precise hypotheses stand in the theorems.
+\begin{enumerate}
+\item \emph{Masses and frequencies (Theorem~\ref{thm:law1}).} Let $\lambda_1(\mathbf e)$ be the smallest eigenvalue whose modes respond to a motion along $\mathbf e$, and let $m_1$ be the mass that sloshes in these modes. Then
+\[
+m_1\;\le\;\lambda_1(\mathbf e)\,\rho I_F(\mathbf e)\;\le\;M-M_\infty(\mathbf e),
+\]
+and a lower bound for $m_1$ uses only the next eigenvalue in addition. Troesch's bound $\lambda_1\le V/I_F$~\cite{Troesch1965} is the same statement without $M_\infty$; in a circular cylinder five radii deep it is too large by a factor of $10.9$. Equality holds in the new bounds for a family of hyperboloids that runs from shallow paraboloids to the $45^\circ$ cone. Sealed compartments reduce the total second moment by an explicit amount.
+\item \emph{Uneven bottom (Theorem~\ref{thm:law2}).} Let the liquid have the depth $h(x,y)$ over $F$. If $h$ is Lipschitz, every eigenvalue has a lower bound in closed form, computed from a two-dimensional eigenvalue problem on $F$. It stays positive even if the depth vanishes at the shore. The bound is exact for vertical cylinders of every depth. For a shallow liquid of relative depth $\delta$ it agrees with the classical upper bound up to a factor $1-O(\delta)$. For round basins with steeper shores, where the depth grows like $d^\alpha$ with the distance $d$ from the shore and $1/2\le\alpha<1$, a two-dimensional operator gives a lower bound for each angular dependence $e^{im\theta}$ separately. The hemisphere is the case $\alpha=1/2$. A last part bounds from below how much surface tension raises the lowest frequency under a flat meniscus, for a pinned contact line, and for a free $90^\circ$ contact line on walls that meet the surface orthogonally and do not curve inward.
+\item \emph{Porous baffles (Theorem~\ref{thm:law3}).} Take a surface potential and compare two kinetic energies: that of the liquid without the baffle, and that of the liquid with a solid baffle in its place. Let $\kappa_{\max}$ be the largest ratio of the first to the second. Every oscillating mode has a damping ratio
+\[
+\zeta\;\le\;\frac{\sqrt{\kappa_{\max}}-1}{2},
+\]
+whatever the resistance of the baffle, and also if the resistance varies along the baffle. Inertia of the baffle can only lower this ceiling. If the baffle is submerged and $\kappa_{\max}<9$, there is no overdamped sloshing mode outside the relaxation spectrum of the baffle, which belongs to the flow through the pores alone. Real decaying modes can still exist, but they are of the relaxation type; Theorem~\ref{thm:law3} tells the two kinds apart by a sign. The number $9$ is sharp. If the baffle lies below a top layer of thickness $d_0$ in which the walls do not overhang, then $\kappa_{\max}\le1+1/(d_0\lambda_1^{\mathrm{rigid}})$, where $\lambda_1^{\mathrm{rigid}}$ is the lowest eigenvalue with a solid baffle. So $d_0\lambda_1^{\mathrm{rigid}}>1/8$ is deep enough to exclude overdamping. A baffle that cuts through the free surface and separates it locally has $\kappa_{\max}=\infty$. If its inertia is uniformly positive, the theorem still applies, with a smaller and finite number $\kappa_{\max}^{\mathrm{slit}}$ that takes the inertia into account.
+\item \emph{Moving tanks (Theorem~\ref{thm:law4}).} Let the tank move freely along $\mathbf e$ together with a rigid vehicle of mass $M_s$. Let $\omega_k$ be the distinct frequencies of the fixed tank that respond to this motion, and $\tilde\omega_k$ the coupled frequencies. Then
+\[
+\prod_{k}\frac{\tilde\omega_k^2}{\omega_k^2}=\frac{M_s+M}{M_s+M_\infty(\mathbf e)},\qquad
+\sum_{k}\Big(\frac1{\omega_k^2}-\frac1{\tilde\omega_k^2}\Big)=\frac{\rho I_F(\mathbf e)}{g(M_s+M)} .
+\]
+For free horizontal motion with yaw, determinants of inertia matrices take the place of the masses. The yaw inertia must be that of an ideal liquid (Zhukovsky); the inertia of a frozen liquid gives wrong values. When the vehicle is statically stable, a product formula also holds for all six degrees of freedom. It contains in addition the three lowest coupled frequencies, which have no counterpart in the fixed tank.
+\item \emph{Dissipation (Theorem~\ref{thm:law5}).} Shake a tank with a porous baffle along $\mathbf e$ at the frequency $\omega$, and let $M_{\mathrm{add}}(\omega)$ be the complex effective mass of the liquid. Its imaginary part measures the dissipation. If every mode feels the baffle, and the baffle is submerged or has uniformly positive inertia, then
+\[
+\frac2\pi\int_0^\infty\frac{\im M_{\mathrm{add}}(\omega)}{\omega}\dd\omega=M-M_\infty(\mathbf e;L_p),\qquad
+\frac2\pi\int_0^\infty\frac{\im M_{\mathrm{add}}(\omega)}{\omega^{3}}\dd\omega=\frac{\rho I_F(\mathbf e)}{g},
+\]
+where $L_p$ describes the inertia of the baffle. Neither value depends on the resistance, and the second does not depend on the baffle at all. Modes that do not feel the baffle lower both values by explicit amounts. If a baffle without inertia becomes very resistant, a fixed part of the first integral moves to frequencies proportional to the resistance, with an explicit profile. The dissipation does not disappear.
+\end{enumerate}
+The proofs are analytical and do not depend on a computer. Section~\ref{sec:numerics} illustrates the laws with simulations and compares Laws~1 and~3 with published data.
+
+\subsection{Idea of the proof}\label{sec:idea}
+One orthogonal splitting and one formula for porous baffles carry the five laws. Together they form Master Lemma~\ref{lem:master0}.
+
+\emph{The splitting.} Every potential is the sum of a part that vanishes on the free surface and the harmonic extension of its surface values, and the two parts are orthogonal in the Dirichlet inner product. We apply this to the potential $x_e$ of a uniform motion along $\mathbf e$. The first part gives $M_\infty(\mathbf e)$. The second part, expanded in sloshing modes, gives the modal masses $m_n$, with $\sum_n m_n=M-M_\infty(\mathbf e)$ and $\sum_n m_n/\lambda_n=\rho I_F(\mathbf e)$. Every eigenvalue in these sums is at least $\lambda_1(\mathbf e)$, and Law~1 follows by comparing the two sums. For Law~2 we use the dual (Thomson) principle. A divergence-free flow with a prescribed flux through the free surface, and none through the wall, has at least the energy of the potential flow with the same flux. We build such a flow explicitly, by spreading a horizontal flux over the depth with a hyperbolic-cosine profile, and its energy bounds every eigenvalue from below.
+
+\emph{The formula.} For a time dependence $e^{st}$ and a surface potential $\psi$, let $a_s(\psi)$ be the quadratic form of the Dirichlet-to-Neumann operator with the porous baffle, and $a_{\mathrm{rigid}}(\psi)$ the one with a solid baffle. We prove
+\[
+a_s(\psi)=a_{\mathrm{rigid}}(\psi)+\int\frac{s}{s+\tau}\dd\nu_\psi(\tau)
+\]
+with a positive measure $\nu_\psi$ of total mass at most $(\kappa_{\max}-1)\,a_{\mathrm{rigid}}(\psi)$. A mode satisfies $s^2\|\psi\|_F^2+g\,a_s(\psi)=0$. For complex $s$, the real part, the imaginary part and the total mass fix the first three moments of a positive measure. The Cauchy--Schwarz inequality for these moments reads $4\alpha\zeta^2\le(1-\alpha)(\kappa_\psi\alpha-1)$, where $\alpha=g\,a_{\mathrm{rigid}}(\psi)/(|s|^2\|\psi\|_F^2)$ and $\kappa_\psi\le\kappa_{\max}$. The largest value over $\alpha$ is the damping ceiling. For real $s<0$, the same argument shows that an overdamped mode requires $\kappa_\psi\alpha^2-(\kappa_\psi-3)\alpha+1\le0$. The discriminant is $(\kappa_\psi-9)(\kappa_\psi-1)$, so no $\alpha>0$ satisfies this when $\kappa_\psi<9$. For the sharpness of $9$ we take a horizontal porous disk that fills the cross-section of a cylinder. There the problem separates into cubic equations, which have three distinct real roots for suitable resistances as soon as the ratio exceeds $9$. A small hole in the disk connects the liquid above and below and moves the roots only slightly.
+
+\emph{Laws 4 and 5.} In Law~4, the squared frequencies of the fixed tank are poles, and the squared coupled frequencies are zeros, of the determinant of a matrix function of $z=\omega^2$ that maps the upper half-plane into matrices with nonnegative imaginary part. After normalization it tends to the identity as $z\to-\infty$. Its logarithm is an integral over a function that counts frequencies. The limit $z\to0$ gives the products, and in one and three degrees of freedom the derivative at $z=0$ gives the sums. In Law~5, the effective mass is itself such a function of $z=\omega^2$. Its values at $z=0$ and at $z\to-\infty$ and its slope at $z=0$ give the two sum rules. Without inertia of the baffle, multiplying the resistance by a factor rescales $s$ in the formula for $a_s$ by the same factor, and this moves dissipation to high frequencies.
+
+\subsection{Earlier work and what is new}\label{sec:earlier}
+We distinguish classical foundations from new results, law by law.
+
+\emph{Law 1.} The modal-mass sum rules~\cite{Moiseev1964,Abramson1966,FaltinsenTimokha2009}, Troesch's bound $\lambda_1 \le V/I_F$ and the potential of the inverse hyperboloids~\cite{Troesch1960,Troesch1965} are classical. Theorem~\ref{thm:law1} draws their exact spectral consequences: the ceilings on frequency and added mass from which the impulsive mass is subtracted, the two-sided enclosure of the modal mass with its cases of equality, the identification of the hyperboloids as cases of equality via~\cite{Kulczycki2012}, and the parallel-axis law for compartments.
+
+\emph{Law 2.} Monotonicity in the domain for a fixed free surface~\cite{Banuelos2010} and the Rayleigh quotient for capillary--gravity waves under a flat meniscus~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2017,Tan2023} are classical. Earlier lower bounds and inverse constructions~\cite{TroeschWeidman1972,Girouard2017,Colbois2024} do not give a bound at all depths that is exact on vertical cylinders and positive at vanishing shorelines. The flux-lifting operator bound for all depths and the closed-form enclosure for Lipschitz bottoms are, to our knowledge, new.
+
+\emph{Law 3.} We idealize porous screens by a linear thin-interface law in the tradition of Darcy and of Sollitt and Cross~\cite{SollittCross1972,Chwang1983,Turner2024,KuznetsovMotygin2025,Pramod2025}, as distinct from quadratic pressure-drop laws for perforated structures~\cite{Molin2011,MolinRemy2013}. The critical ratio $9$ of the scalar cubic appears in the literature on the Moore--Gibson--Thompson equation and the standard linear solid~\cite{PellicerSolaMorales2019}. The damping ceiling for the three-dimensional partial differential equation, the positive signature of its regular real spectrum below $9$, the sharpness $\inf\kappa_{\max}=9$ on connected domains, the contrast between submerged and surface-piercing baffles, and the mass-drop law for rigid baffles are, to our knowledge, new.
+
+\emph{Law 4.} Interlacing for one degree of freedom and the hydrodynamic equations for six~\cite{Moiseev1964,FaltinsenTimokha2009} are classical. The infinite-dimensional factorizations for three degrees of freedom and for statically stable vehicles with six, with their matrix-valued Herglotz functions, are, to our knowledge, new.
+
+\emph{Law 5.} Kramers--Kronig relations of Cummins and Ogilvie describe the radiation of waves by ships in open water~\cite{Cummins1962,Ogilvie1964}. Sum rules for passive systems~\cite{Bernland2011} and the radial modes without flux through a porous baffle~\cite{KuznetsovMotygin2025} are the foundation of our sum rules for closed tanks, of the deficit from the dark subspace, and of the migration theorem for resistive baffles.
+
+\emph{Scope.} All results hold for linear, inviscid, irrotational three-dimensional flow with a flat equilibrium free surface and for the linear thin-interface law~\eqref{eq:porous_bc}. Outside the hypotheses lie nonlinear and breaking waves, viscous boundary layers and vortex shedding~\cite{Miles1958} (see~\cite{Kirar2026} for numerical benchmarks in horizontal cylinders), curved menisci in microgravity~\cite{Cassoni2026}, sidewalls that curve inward under a free contact line~\cite{Myshkis1987}, and elastic walls. The ring baffles in the NASA measurements are solid. Our comparison with them only shows where the measured damping exceeds the calculated ceiling for a linear porous ring in the sector $m=1$.
+
+\section{Geometric Framework and Master Lemma 0}
+\label{sec:framework}
+
+We fix global geometric, functional-analytic, and physical conventions used across all theorems. Whenever complex spectral parameters $s$ or $\omega$ appear, all Sobolev and $L^2$ spaces are taken over $\C$ with sesquilinear inner products (linear in the first argument, antilinear in the second); for real self-adjoint operators ($\Lambda_F^{\mathrm{unbaff}}$, $\Lambda_F^{\mathrm{rigid}}$, $\ASig$), orthonormal eigenbases are chosen real-valued.
+
+\begin{definition}[Admissible 3D Container, Connected Slit Domain, and Function Spaces]
+\label{def:setup}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Container $(\Omega, F, W)$:} $\Omega \subset \R^3_-$ is a bounded connected Lipschitz domain of volume $V := |\Omega| > 0$, filled with an incompressible, inviscid, irrotational fluid of constant density $\rho > 0$ (total mass $M := \rho V$) under uniform vertical gravity $g > 0$ along $-\mathbf{e}_z$. The undisturbed flat free surface $F := \mathrm{int}_{\partial\Omega}(\partial\Omega \cap \{z = 0\})$ is a nonempty bounded open Lipschitz subset of $\{z = 0\}$ with area $|F| > 0$. The rigid wetted wall is $W := \partial\Omega \setminus \overline{F}$.
+\item \textbf{Thin baffle $\Sigma$ and connected slit domain $\Omega_\Sigma$:} A thin internal baffle $\Sigma \subset \Omega$ is a finite union of orientable Lipschitz ($C^{1,1}$ away from edges) two-dimensional hypersurfaces of positive finite area $0 < |\Sigma| < \infty$ (unbaffled containers omit $\Sigma$) extendable to a finite Lipschitz partition of $\Omega$ into bounded Lipschitz subdomains $\Omega_1, \dots, \Omega_m$, with finite one-dimensional intersection measure $\mathcal{H}^1(\overline{\Sigma}\cap\overline{F}) < \infty$. Set $\Omega_\Sigma := \Omega \setminus \overline{\Sigma}$. Our standing connectedness hypothesis across Master Lemma~\ref{lem:master0} and Theorems~\ref{thm:law1}, \ref{thm:law3}, \ref{thm:law4}, and~\ref{thm:law5} is that \emph{$\Omega_\Sigma$ is connected} (so its boundary contains $F \setminus \overline{\Sigma}$ of full 2D area $|F| > 0$). Fix a unit normal $\mathbf{n}$ on $\Sigma$ from the $-$ side to the $+$ side; for $u \in H^1(\Omega_\Sigma)$, write two-sided traces $u^\pm \in L^2(\Sigma)$ and jump $\jump{u} := u^+ - u^- \in L^2(\Sigma)$. By the finite Lipschitz partition property, $u \in H^1(\Omega_\Sigma)$ lies in $H^1(\Omega)$ iff $\jump{u} = 0$ a.e.\ on $\Sigma$.
+\item \textbf{Zero-mean spaces and quadratic forms:} Define
+\begin{align*}
+V_0(\Omega) &:= \Big\{\phi \in H^1(\Omega) : \int_F \phi \dd S = 0\Big\}, \\
+H^{1/2}_*(F) &:= \Big\{\psi \in H^{1/2}(F) : \int_F \psi \dd S = 0\Big\}, \qquad
+L^2_*(F) := \Big\{\psi \in L^2(F) : \int_F \psi \dd S = 0\Big\},
+\end{align*}
+with $\ipF{\psi}{\eta} := \int_F \psi\bar{\eta}\dd S$ and $\|\psi\|_F := \ipF{\psi}{\psi}^{1/2}$. \emph{(The subscript $*$ always denotes zero mean on $F$, never vanishing trace on $\partial F$.)} On connected $\Omega_\Sigma$, define $V_0(\Omega_\Sigma) := \{\phi \in H^1(\Omega_\Sigma) : \int_F \phi \dd S = 0\}$ and, with $\gamma_F$ denoting the trace on $F$ (the letter $\gamma$ without this index is the resistance defined below), the slit trace space $\mathcal{T}_*(F;\Sigma) := \gamma_F(V_0(\Omega_\Sigma)) \subset L^2_*(F)$ (satisfying $H^{1/2}_*(F) \subseteq \mathcal{T}_*(F;\Sigma)$, with equality whenever $\overline{\Sigma}\cap\overline{F} = \emptyset$). We distinguish closed sesquilinear quadratic forms $a_{\mathrm{unbaff}}(\psi,\eta)$ (domain $H^{1/2}_*(F)$) and $a_{\mathrm{rigid}}(\psi,\eta)$ (domain $\mathcal{T}_*(F;\Sigma)$) from their operator pairings $\ipF{\Lambda_F\psi}{\eta}$, abbreviating $a(\psi) := a(\psi,\psi)$.
+\item \textbf{Laplace convention and porous transmission idealization:} Linearized velocity is $\mathbf{u} = \nabla\phi$ and dynamic pressure is $p = -\rho \partial_t\phi$. Under $\phi(\mathbf{x},t) = \hat{\phi}(\mathbf{x}) e^{st}$ (with $s = -i\omega$, so decaying oscillatory modes satisfy $\re(s) < 0$), $p = -\rho s \phi$ and the free-surface condition is $s^2 \phi + g \partial_z \phi = 0$ on $F$. Across a thin porous baffle $\Sigma_p$, we adopt a linear thin-interface reduction of the Darcy / Sollitt--Cross permeable-structure tradition~\cite{SollittCross1972,Chwang1983,Turner2024,KuznetsovMotygin2025} (as distinct from nonlinear quadratic pressure-drop models for perforated structures~\cite{Molin2011,MolinRemy2013}): for a stationary screen, normal velocity $u_n = \partial_n\phi$ is continuous and the fundamental undivided pressure-drop law is
+\begin{equation}
+p^- - p^+ = R_p(\mathbf{x}) u_n + \rho L_p(\mathbf{x}) \partial_t u_n
+\quad \Longleftrightarrow \quad
+\big(\gamma(\mathbf{x}) + s L_p(\mathbf{x})\big)\partial_n \phi = s \jump{\phi} \quad \text{on } \Sigma_p,
+\label{eq:porous_bc}
+\end{equation}
+where $\gamma(\mathbf{x}) := R_p(\mathbf{x})/\rho \in L^\infty(\Sigma_p)$ satisfies $0 < \gamma_{\min} \le \gamma(\mathbf{x}) \le \gamma_{\max} < \infty$ a.e.\ and the inertial length $L_p(\mathbf{x}) \in L^\infty(\Sigma_p)$ satisfies $0 \le L_p(\mathbf{x}) \le L_{p,\max} < \infty$ a.e.\ ($L_p \equiv 0$ is pure linear Darcy resistance). Whenever $\operatorname*{ess\,inf}_{\Sigma_p}|\gamma + s L_p| > 0$ (i.e., $s$ lies outside the essential-range multiplication singularity set $\mathcal{S}_{\mathrm{mul}} := \{s \in (-\infty,0) : \operatorname*{ess\,inf}_{\Sigma_p}|\gamma + s L_p| = 0\}$), \eqref{eq:porous_bc} takes the bounded divided form $\partial_n\phi = \frac{s}{\gamma(\mathbf{x}) + s L_p(\mathbf{x})}\jump{\phi}$; on the negative real axis, the continuation of the Dirichlet-to-Neumann (DtN) operator is defined intrinsically via the bounded operator $K$ in Master Lemma~\ref{lem:master0}(0.3), which remains holomorphic on $\C\setminus(-\sigma(K^{-1}))$ (a set distinct in general from $\mathcal{S}_{\mathrm{mul}}$). For a thin screen rigidly attached to a tank translating at horizontal velocity $U(t)\mathbf{e}$ ($\hat{U} = s\hat{X}$, used in Law~5), we adopt the corresponding relative-velocity, relative-acceleration constitutive hypothesis
+\begin{equation}
+p^- - p^+ = R_p(\mathbf{x})(u_n - U\mathbf{e}\cdot\mathbf{n}) + \rho L_p(\mathbf{x})\partial_t(u_n - U\mathbf{e}\cdot\mathbf{n}) \quad \text{on } \Sigma_p,
+\label{eq:porous_bc_moving}
+\end{equation}
+so $L_p$ acts on relative fluid acceleration across the zero-thickness screen.
+\item \textbf{Free-surface moment:} For any horizontal unit vector $\mathbf{e}$ ($\mathbf{e}\cdot\mathbf{e}_z = 0$, $|\mathbf{e}| = 1$), define $x_e(\mathbf{x}) := \mathbf{e}\cdot\mathbf{x} - |F|^{-1}\int_F (\mathbf{e}\cdot\mathbf{y})\dd S(\mathbf{y}) \in V_0(\Omega)$ and $I_F(\mathbf{e}) := \int_F x_e^2 \dd S > 0$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Disconnected Sealed Compartments and Sealed Lower Chambers]
+\label{rem:disconnected}
+If full-depth vertical rigid bulkheads split $\Omega_\Sigma$ into $c \ge 2$ connected components $\Omega^{(1)}, \dots, \Omega^{(c)}$ whose boundaries meet $F$ in positive-area open subsets $F^{(j)}$, the global rigid Steklov operator acquires a $(c-1)$-dimensional kernel spanned by componentwise constants on $F$ of zero global mean; the connected theory then applies independently to each compartment $(\Omega^{(j)}, F^{(j)})$ under its local constraint $\int_{F^{(j)}}\phi\dd S = 0$ (Theorem~\ref{thm:law1}(1.4)). Conversely, if a full horizontal porous disk seals a lower chamber away from $F$ (Proposition~\ref{prop:disk_sharpness}), projecting onto nonconstant horizontal Neumann eigenmodes automatically factors out the isolated lower-chamber constant.
+\end{remark}
+
+\paragraph{Further symbols and abbreviations.}
+$\mathbf n$ is the outward unit normal on $\partial\Omega$ and $n_z$ its vertical component, $\partial_{n_F}$ is the outward normal derivative on $\partial F$, $\nabla_h$ is the horizontal gradient, $\sigma(\cdot)$ is the spectrum, $\mathcal B(X)$ is the space of bounded operators on $X$, $\preceq$ is the order of self-adjoint operators, and $P_D$ is the orthogonal projection onto a subspace $D$. $\ipS{\cdot}{\cdot}$ is the inner product of $L^2(\Sigma_p)$, and $\Sigma_p^\circ$ is the relative interior of $\Sigma_p$.
+
+The labels \emph{unbaff}, \emph{rigid} and \emph{inert} stand for the container without the baffle, with a solid baffle in its place, and for the limit $s\to+\infty$, in which only the inertia of the baffle resists. For $\psi$ on $F$, $\mathcal{E}_{\mathrm{unbaff}}\psi$ is the harmonic extension of $\psi$ to $\Omega$ with vanishing normal derivative on $W$, and $\mathcal{E}_{\mathrm{rigid}}\psi$ is the harmonic extension to the slit domain $\Omega_{\Sigma_p}$ with vanishing normal derivative on $W$ and on both faces of $\Sigma_p$. With the porous baffle and $s\in\C\setminus(-\infty,0]$, let $\phi_s$ solve the transmission problem~\eqref{eq:porous_bc} with surface values $\psi$. Then $\Lambda_F(s;\gamma,L_p)\psi := \partial_z\phi_s|_F$, understood weakly, is the DtN operator, and its quadratic form is
+\[
+a_s(\psi)=\int_{\Omega_{\Sigma_p}}|\nabla\phi_s|^2\dd V+\int_{\Sigma_p}\frac{s}{\gamma+sL_p}\,|\jump{\phi_s}|^2\dd S .
+\]
+$\mathcal J(\Sigma_p)'$ is the dual of the space $\mathcal J(\Sigma_p)$ of jumps in Lemma~\ref{lem:master0}(0.2). The normal flux $g=\partial_n(\mathcal{E}_{\mathrm{unbaff}}\psi)|_{\Sigma_p}$ is the element of this dual with $\langle g,\jump{w}\rangle=-\int_{\Omega_{\Sigma_p}}\nabla(\mathcal{E}_{\mathrm{unbaff}}\psi)\cdot\overline{\nabla w}\dd V$ for all $w\in H^1(\Omega_{\Sigma_p})$ that vanish on $F$.
+
+$\mu_n^N(F)$ is the $n$-th nonzero eigenvalue of the Neumann Laplacian on $F$, $\lambda_1^D(F)$ is the first eigenvalue of the Dirichlet Laplacian, and $j'_{1,1}\approx 1.8411838$ is the first positive zero of the derivative of the Bessel function $J_1$. In Theorem~\ref{thm:law2}(2.2), $c_0:=\tanh(kH_{\max})/(kH_{\max})$, and $c_0:=1$ for $k=0^+$. In Theorem~\ref{thm:law4}, $m_k^{\mathrm{tot}}(\mathbf e)$ is the total mass of the modes with the frequency $\omega_k$. DOF means degree of freedom; the six are surge $X$, sway $Y$, yaw $\theta_z$, heave $Z$ and the rotations $\theta_x$, $\theta_y$ about the horizontal axes. The index \emph{cyc} marks the $3\times3$ block of a $6\times6$ matrix that belongs to $X$, $Y$ and $\theta_z$. FEM means finite-element method.
+
+\setcounter{lemma}{-1}
+\begin{lemma}[Master Lemma 0: Stokes--Joukowski--Steklov Split, Bounded-Operator Complete-Bernstein Representation, and Analytic Fredholmness]
+\label{lem:master0}
+Let $(\Omega, F, W, \Sigma_p)$ satisfy Definition~\ref{def:setup} (in particular, $\Omega_{\Sigma_p}$ is connected).
+\begin{enumerate}[label=\textup{(0.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Orthogonal Split and Strictly Positive Steklov Operators.} Under the Dirichlet inner product $\langle u, v\rangle_\nabla := \int_\Omega \nabla u \cdot \overline{\nabla v} \dd V$, $\|\nabla\cdot\|_{L^2(\Omega)}$ is an equivalent norm on $V_0(\Omega)$ and
+\begin{equation}
+V_0(\Omega) = \mathcal{H}_{\mathrm{imp}}(\Omega) \oplus_\nabla \mathcal{H}_{\mathrm{conv}}(\Omega),
+\label{eq:ortho_split}
+\end{equation}
+where $\mathcal{H}_{\mathrm{imp}}(\Omega) := \{\phi \in H^1(\Omega) : \gamma_F\phi = 0\}$ and $\mathcal{H}_{\mathrm{conv}}(\Omega) := \mathcal{H}_{\mathrm{imp}}(\Omega)^{\perp_\nabla}$ consists of weakly harmonic potentials with $\partial_n\phi|_W = 0$. The harmonic extension $\mathcal{E}_{\mathrm{unbaff}} : H^{1/2}_*(F) \xrightarrow{\sim} \mathcal{H}_{\mathrm{conv}}(\Omega)$ induces the closed strictly coercive quadratic form $a_{\mathrm{unbaff}}(\psi) := \int_\Omega |\nabla\mathcal{E}_{\mathrm{unbaff}}\psi|^2\dd V$ and strictly positive self-adjoint DtN operator $\Lambda_F^{\mathrm{unbaff}} \succeq \lambda_1^{\mathrm{unbaff}} I > 0$ on $L^2_*(F)$ with compact resolvent and discrete eigenvalues $0 < \lambda_1^{\mathrm{unbaff}} \le \lambda_2^{\mathrm{unbaff}} \le \dots \to \infty$. Because $\Omega_{\Sigma_p}$ is connected, the identical construction on $V_0(\Omega_{\Sigma_p}) = \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}} \oplus_\nabla \mathcal{H}_{\mathrm{conv}}^{\mathrm{slit}}$ defines the strictly positive self-adjoint rigid-baffle DtN operator $\Lambda_F^{\mathrm{rigid}} \succeq \lambda_1^{\mathrm{rigid}} I > 0$ with form domain $\mathcal{T}_*(F;\Sigma_p) \supseteq H^{1/2}_*(F)$, compact resolvent, trivial kernel, and quadratic-form ordering $a_{\mathrm{rigid}}(\psi) \le a_{\mathrm{unbaff}}(\psi)$ on $H^{1/2}_*(F)$.
+\item \textbf{Dense Jump Space and Jump-to-Flux Operator $\ASig$.} Let $\mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}} := \{w \in H^1(\Omega_{\Sigma_p}) : \gamma_F w = 0\}$ and $\mathcal{J}(\Sigma_p) := \{\jump{w} : w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}\} \subset L^2(\Sigma_p)$. Then $\mathcal{J}(\Sigma_p)$ is dense in $L^2(\Sigma_p)$, and
+\begin{equation*}
+a_\Sigma(v) := \min_{\substack{w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}} \\ \jump{w} = v}} \int_{\Omega_{\Sigma_p}} |\nabla w|^2 \dd V, \qquad v \in \mathcal{J}(\Sigma_p),
+\end{equation*}
+defines a closed, densely defined, strictly positive self-adjoint operator $\ASig \ge c_\Sigma I > 0$ on $L^2(\Sigma_p)$ whose inverse $\ASig^{-1} \in \mathcal{B}(L^2(\Sigma_p))$ is compact, self-adjoint, and strictly positive.
+\item \textbf{Bounded-Operator Complete-Bernstein Representation and Exact $L_p$-Tightening.} Define the bounded, self-adjoint, strictly positive (injective) operator on $L^2(\Sigma_p)$:
+\begin{equation*}
+K := \gamma^{-1/2}\big(\ASig^{-1} + L_p\big)\gamma^{-1/2} \;\in\; \mathcal{B}(L^2(\Sigma_p)), \qquad \|K\| \le \gamma_{\min}^{-1}(c_\Sigma^{-1} + L_{p,\max}) < \infty.
+\end{equation*}
+For every $s \in \C \setminus (-\infty, 0]$ and $\psi \in \mathcal{T}_*(F;\Sigma_p)$, the complex transmission problem~\eqref{eq:porous_bc} has a unique weak solution $\phi_s \in V_0(\Omega_{\Sigma_p})$ with $\gamma_F\phi_s = \psi$, depending holomorphically on $s$, whose sectorial DtN form $a_s(\psi) := a_{\Lambda_F(s;\gamma, L_p)}(\psi)$ admits the exact complete-Bernstein representation (equivalently, Stieltjes representation of $s^{-1}(a_s(\psi)-a_{\mathrm{rigid}}(\psi))$)
+\begin{equation}
+a_s(\psi) = a_{\mathrm{rigid}}(\psi) + s\ipS{(I + sK)^{-1} x_\psi}{x_\psi} = a_{\mathrm{rigid}}(\psi) + \int_{[1/\|K\|,\infty)} \frac{s}{s + \tau} \dd \nu_\psi(\tau),
+\label{eq:stieltjes}
+\end{equation}
+where $u_0 := \jump{\mathcal{E}_{\mathrm{rigid}}\psi} \in L^2(\Sigma_p)$, $x_\psi := \gamma^{-1/2} u_0 \in L^2(\Sigma_p)$, and $\nu_\psi$ is the positive Borel measure on $[1/\|K\|,\infty)$ defined as the weighted pushforward of the spectral measure of $K$ under $t \mapsto 1/t$, i.e.\ $\nu_\psi(E) := \int_{E^{-1}} t^{-1}\dd\langle E_K(t)x_\psi, x_\psi\rangle_{\Sigma_p}$ for Borel $E \subseteq [1/\|K\|,\infty)$ ($E^{-1} := \{1/\tau : \tau \in E\} \subseteq (0, \|K\|]$). When $L_p \equiv 0$, $K = \gamma^{-1/2}\ASig^{-1}\gamma^{-1/2}$ is compact with eigenvalues $t_j = \tau_j^{-1} \downarrow 0$ ($0 < \tau_1 \le \tau_2 \le \dots \to \infty$), so~\eqref{eq:stieltjes} reduces to $a_s(\psi) = a_{\mathrm{rigid}}(\psi) + \sum_{j=1}^\infty \frac{s}{s+\tau_j} c_j(\psi)$ ($c_j(\psi) \ge 0$). Setting $a_{\mathrm{inert}}(\psi; L_p) := \lim_{\sigma\to+\infty} a_\sigma(\psi)$, every $\psi \in H^{1/2}_*(F)$ satisfies $u_0 = \jump{\mathcal{E}_{\mathrm{rigid}}\psi - \mathcal{E}_{\mathrm{unbaff}}\psi} \in \mathcal{J}(\Sigma_p) = \mathrm{Dom}(\ASig^{1/2}) \subseteq \mathrm{Dom}((\ASig^{-1}+L_p)^{-1/2})$, and the total spectral mass satisfies
+\begin{equation}
+\int_{[1/\|K\|,\infty)} \dd\nu_\psi(\tau) = a_{\mathrm{inert}}(\psi; L_p) - a_{\mathrm{rigid}}(\psi) = \big\|(\ASig^{-1} + L_p)^{-1/2} u_0\big\|_{\Sigma_p}^2 \le a_{\mathrm{unbaff}}(\psi) - a_{\mathrm{rigid}}(\psi),
+\label{eq:stieltjes_mass}
+\end{equation}
+with $a_{\mathrm{inert}}(\psi; 0) = a_{\mathrm{unbaff}}(\psi)$. Defining the extended-valued inertial penalty $\int_{\Sigma_p} L_p^{-1}|v|^2\dd S \in [0,\infty]$ (with integrand $0$ where $v=0$ and $+\infty$ where $L_p = 0$ and $v \neq 0$) and the admissible jump subspace $\mathcal{W}_{L_p} := \{w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}} : \int_{\Sigma_p} L_p^{-1}|\jump{w}|^2\dd S < \infty\}$, strict inequality $a_{\mathrm{inert}}(\psi; L_p) < a_{\mathrm{unbaff}}(\psi)$ holds iff the unbaffled normal flux $g_\psi^{\mathrm{unbaff}} := \partial_n(\mathcal{E}_{\mathrm{unbaff}}\psi)|_{\Sigma_p} \in \mathcal{J}(\Sigma_p)'$ is nonvanishing on $\mathcal{W}_{L_p}$ (in particular, when $g_\psi^{\mathrm{unbaff}} \in L^2(\Sigma_p)$ and $\{L_p > 0\}$ agrees up to a null set with an open subset of $\Sigma_p^\circ$ on which $L_p$ is locally bounded away from zero---for example, lower semicontinuous, piecewise continuous, or uniformly positive $L_p$---strict inequality holds iff $L_p^{1/2} g_\psi^{\mathrm{unbaff}} \not\equiv 0$). Moreover, whenever $L_p$ is uniformly positive, i.e.\ $L_{p,\min} := \operatorname*{ess\,inf}_{\Sigma_p} L_p > 0$ (note that pointwise $L_p > 0$ a.e.\ with $\operatorname*{ess\,inf}_{\Sigma_p} L_p = 0$ does not in general guarantee a finite slit spread on surface-piercing barriers),
+\begin{equation}
+\begin{aligned}
+a_{\mathrm{inert}}(\psi; L_p) - a_{\mathrm{rigid}}(\psi) &\le \frac{a_{\mathrm{unbaff}}(\psi) - a_{\mathrm{rigid}}(\psi)}{1 + L_{p,\min} c_\Sigma} &&\quad \forall \psi \in H^{1/2}_*(F), \\
+a_{\mathrm{inert}}(\psi; L_p) - a_{\mathrm{rigid}}(\psi) &\le \frac{C_{\mathrm{tr}}^2}{L_{p,\min}} a_{\mathrm{rigid}}(\psi) &&\quad \forall \psi \in \mathcal{T}_*(F;\Sigma_p),
+\end{aligned}
+\label{eq:lp_tight}
+\end{equation}
+where $C_{\mathrm{tr}} := \sup_{\phi\in V_0(\Omega_{\Sigma_p})\setminus\{0\}} \|\jump{\phi}\|_{L^2(\Sigma_p)}/\|\nabla\phi\|_{L^2(\Omega_{\Sigma_p})} < \infty$.
+\item \textbf{Analytic Fredholm Property on $\mathcal{T}_*(F;\Sigma_p)$.} Suppose $\Omega_{\Sigma_p}$ is connected and \emph{either} \textup{(i)} $\overline{\Sigma_p} \cap \overline{F} = \emptyset$ (submerged baffle, so $\mathcal{T}_*(F;\Sigma_p) = H^{1/2}_*(F)$) \emph{or} \textup{(ii)} $L_p(\mathbf{x}) \ge L_{p,\min} > 0$ a.e.\ on $\Sigma_p$. Then
+\begin{equation*}
+\kappa_{\max}^{\mathrm{slit}}(\Omega, \Sigma_p; L_p) := \sup_{\psi \in \mathcal{T}_*(F;\Sigma_p)\setminus\{0\}} \frac{a_{\mathrm{inert}}(\psi; L_p)}{a_{\mathrm{rigid}}(\psi)} < \infty,
+\end{equation*}
+and the rescaled sloshing pencil $\widetilde{\mathcal{P}}(s) := (\Lambda_F^{\mathrm{rigid}})^{-1/2}(s^2 I + g\Lambda_F(s;\gamma, L_p))(\Lambda_F^{\mathrm{rigid}})^{-1/2}$ (understood in the form sense, with $p_s(\psi,\eta) := s^2\ipF{\psi}{\eta} + g a_s(\psi,\eta)$, via $p_s((\Lambda_F^{\mathrm{rigid}})^{-1/2}\cdot, (\Lambda_F^{\mathrm{rigid}})^{-1/2}\cdot)$ on $L^2_*(F)$) is a holomorphic Fredholm family of index $0$ on $\C\setminus(-\infty,0]$ whose spectrum there consists solely of isolated eigenvalues of finite algebraic multiplicity. When $L_p \equiv 0$ and $\overline{\Sigma_p}\cap\overline{F}=\emptyset$, $\widetilde{\mathcal{P}}(s)$ extends meromorphically as a Fredholm family of index $0$ to all of $\C$ with poles only at $\{-\tau_j\} = -\sigma(K^{-1})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(0.1)--(0.2) On $D \in \{\Omega, \Omega_{\Sigma_p}\}$ (bounded, connected, partitioned into finitely many bounded Lipschitz pieces with $|F| > 0$), Rellich--Kondrachov compactness and compact trace $\gamma_F : H^1(D) \to L^2(F)$~\cite{Necas2012,McLean2000,Grisvard2011} yield the Friedrichs--Poincar\'e inequality by contradiction: if $\|\phi_k\|_{L^2(D)} = 1$ and $\|\nabla\phi_k\|_{L^2(D)} \to 0$ in $V_0(D)$, a subsequence converges strongly in $L^2(D)$ to a constant $c$ (by connectedness of $D$), while $0 = \int_F\phi_k\dd S \to c|F|$ forces $c = 0$. Continuity of $\gamma_F$ makes $\mathcal{H}_{\mathrm{imp}}(D) = \ker\gamma_F$ closed in $(V_0(D), \langle\cdot,\cdot\rangle_\nabla)$, giving~\eqref{eq:ortho_split}, and Kato's First Representation Theorem~\cite{Kato1976} (Ch.~VI Thm.~2.1) yields strictly positive self-adjoint $\Lambda_F^{\mathrm{unbaff}}, \Lambda_F^{\mathrm{rigid}}$ with compact resolvents and $a_{\mathrm{rigid}} \le a_{\mathrm{unbaff}}$. For density of $\mathcal{J}(\Sigma_p)$, let $\Sigma_p^{\mathrm{reg}} \subset \Sigma_p^\circ$ denote the union of regular $C^{1,1}$ face interiors away from baffle edges, partition junctions, and $\overline{F}$ (whose complement in $\Sigma_p$ has zero 2D surface measure); any $\varphi \in C^\infty_c(\Sigma_p^{\mathrm{reg}})$ extends into a one-sided collar $U_+ \subset \Omega_{\Sigma_p}$ away from $\overline{F}$ (and $0$ outside $U_+$) to $w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$ with $\jump{w} = \varphi$, so $\overline{\mathcal{J}(\Sigma_p)}^{L^2(\Sigma_p)} = L^2(\Sigma_p)$. Because $\mathcal{K}_0 := \{w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}} : \jump{w} = 0\} = \mathcal{H}_{\mathrm{imp}}(\Omega)$ is closed in $(\mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}, \|\nabla\cdot\|_{L^2})$, the jump map identifies $(\mathcal{J}(\Sigma_p), a_\Sigma^{1/2})$ isometrically with the Hilbert quotient $\mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}/\mathcal{K}_0$, which injects continuously and compactly into $L^2(\Sigma_p)$ on the finite Lipschitz partition; hence $a_\Sigma$ is closed and defines $\ASig \ge c_\Sigma I > 0$ with compact strictly positive inverse $\ASig^{-1} \in \mathcal{B}(L^2(\Sigma_p))$.
+
+(0.3) For $s = r e^{i\theta} \in \C\setminus(-\infty, 0]$ ($\theta \in (-\pi, \pi)$), set
+\begin{equation*}
+B_s(\phi, v) := \int_{\Omega_{\Sigma_p}}\nabla\phi\cdot\overline{\nabla v}\dd V + \int_{\Sigma_p}\frac{s}{\gamma + s L_p}\jump{\phi}\overline{\jump{v}}\dd S.
+\end{equation*}
+Since $\re(e^{-i\theta/2}\frac{s}{\gamma + s L_p}) = \frac{(\gamma r + r^2 L_p)\cos(\theta/2)}{|\gamma + s L_p|^2} \ge 0$ a.e.\ on $\Sigma_p$, $\re(e^{-i\theta/2}B_s(w,w)) \ge \cos(\theta/2)\|\nabla w\|_{L^2}^2$ on $\mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$; Lax--Milgram yields a unique holomorphic weak solution $\phi_s = \mathcal{E}_{\mathrm{rigid}}\psi + w_s \in V_0(\Omega_{\Sigma_p})$ for every $\psi \in \mathcal{T}_*(F;\Sigma_p)$. For real $s > 0$, minimizing $B_s(\mathcal{E}_{\mathrm{rigid}}\psi + w, \mathcal{E}_{\mathrm{rigid}}\psi + w)$ over $w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$ gives $a_s(\psi) - a_{\mathrm{rigid}}(\psi) = \min_{v\in\mathcal{J}(\Sigma_p)}\{a_\Sigma(v) + s\ipS{Z_s^{-1}(u_0+v)}{u_0+v}\}$ with $Z_s := \gamma + s L_p$. Its unique minimizer $v_*$ satisfies $\ASig v_* + q_* = 0$ with $q_* := s Z_s^{-1}(u_0 + v_*) \in L^2(\Sigma_p)$, i.e.\ $v_* = -\ASig^{-1} q_*$ and $(\gamma + s(\ASig^{-1} + L_p))q_* = s u_0$. Setting $\tilde{q}_* := \gamma^{1/2} q_*$ and $K := \gamma^{-1/2}(\ASig^{-1} + L_p)\gamma^{-1/2} \in \mathcal{B}(L^2(\Sigma_p))$ gives $(I + sK)\tilde{q}_* = s x_\psi$ and
+\begin{equation*}
+a_s(\psi) - a_{\mathrm{rigid}}(\psi) = \ipS{q_*}{u_0} = s\ipS{(I + sK)^{-1}x_\psi}{x_\psi} = \int_{[1/\|K\|,\infty)} \frac{s}{s + \tau}\dd\nu_\psi(\tau),
+\end{equation*}
+by the Spectral Theorem for bounded injective $K$~\cite{Kato1976}, extending holomorphically to $\C\setminus(-\infty, 0]$. For $\psi \in H^{1/2}_*(F)$, $u_0 = \jump{\mathcal{E}_{\mathrm{rigid}}\psi - \mathcal{E}_{\mathrm{unbaff}}\psi} \in \mathcal{J}(\Sigma_p) = \mathrm{Dom}(\ASig^{1/2}) \subseteq \mathrm{Dom}(B^{-1/2})$ where $B := \ASig^{-1} + L_p \in \mathcal{B}(L^2(\Sigma_p))$. Setting $T := B^{1/2}\gamma^{-1/2} \in \mathcal{B}(L^2(\Sigma_p))$ (injective with dense range) gives $K = T^*T$, so the polar decomposition $T = U K^{1/2}$ ($U$ unitary on $L^2(\Sigma_p)$) yields $T^* = K^{1/2}U^*$ and hence $\mathrm{Dom}(K^{-1/2}) = \mathrm{Ran}(K^{1/2}) = \mathrm{Ran}(T^*) = \gamma^{-1/2}\mathrm{Ran}(B^{1/2}) = \gamma^{-1/2}\mathrm{Dom}(B^{-1/2})$; for every $x = \gamma^{-1/2} u \in \mathrm{Dom}(K^{-1/2})$ ($u = B^{1/2}w$), $x = T^*w = K^{1/2}U^*w$ gives $K^{-1/2}x = U^*B^{-1/2}u$ and therefore $\|K^{-1/2}x\|_{\Sigma_p}^2 = \|B^{-1/2}\gamma^{1/2}x\|_{\Sigma_p}^2$ (if $L_{p,\min} > 0$, then $B \succeq L_{p,\min}I$, so $B^{-1/2}$ and $K^{-1/2}$ are bounded and this identity holds for all $x \in L^2(\Sigma_p)$). Applying this to $x_\psi = \gamma^{-1/2}u_0 \in \mathrm{Dom}(K^{-1/2})$ and taking $s = \sigma \to +\infty$ by Monotone Convergence yields~\eqref{eq:stieltjes_mass}. To identify $a_{\mathrm{inert}}(\psi; L_p)$ variationally for general $0 \le L_p \in L^\infty(\Sigma_p)$, note $\frac{\sigma}{\gamma+\sigma L_p} \uparrow L_p^{-1}$ a.e.\ on $\Sigma_p$, so $a_\sigma(\psi) \le I_{\mathrm{inert}}(\psi; L_p) := \inf\{\|\nabla\phi\|_{L^2(\Omega_{\Sigma_p})}^2 + \int_{\Sigma_p}L_p^{-1}|\jump{\phi}|^2\dd S : \phi\in V_0(\Omega_{\Sigma_p}),\,\gamma_F\phi=\psi\}$. Conversely, if $a_{\mathrm{inert}}(\psi; L_p) < \infty$, the minimizers $\phi_\sigma$ satisfy $\|\nabla\phi_\sigma\|_{L^2}^2 \le a_{\mathrm{inert}}(\psi; L_p)$, so a subsequence converges weakly in $V_0(\Omega_{\Sigma_p})$ to some $\phi_*$ with $\gamma_F\phi_* = \psi$ and strongly in $L^2(\Sigma_p)$ on jumps; for every fixed $\sigma_0 > 0$, weak lower semicontinuity gives $B_{\sigma_0}(\phi_*,\phi_*) \le \liminf_{\sigma\to\infty} B_\sigma(\phi_\sigma,\phi_\sigma) = a_{\mathrm{inert}}(\psi; L_p)$, and letting $\sigma_0\to+\infty$ by Monotone Convergence yields $I_{\mathrm{inert}}(\psi; L_p) \le a_{\mathrm{inert}}(\psi; L_p)$. Writing $\phi = \mathcal{E}_{\mathrm{unbaff}}\psi + w$ ($w \in \mathcal{W}_{L_p}$) gives $a_{\mathrm{inert}}(\psi; L_p) - a_{\mathrm{unbaff}}(\psi) = \inf_{w\in\mathcal{W}_{L_p}}\{\|\nabla w\|^2 + \int_{\Sigma_p}L_p^{-1}|\jump{w}|^2 - 2\re\langle g_\psi^{\mathrm{unbaff}}, \jump{w}\rangle_{\mathcal{J}',\mathcal{J}}\} \le 0$, proving the exact strictness criterion. When $g_\psi^{\mathrm{unbaff}} \in L^2(\Sigma_p)$ and $\{L_p > 0\}$ agrees up to a null set with an open subset $U_+ \subset \Sigma_p^\circ$ on which $L_p$ is locally bounded away from zero, every $\varphi \in C^\infty_c(U_+ \cap \Sigma_p^{\mathrm{reg}})$ extends into a one-sided collar away from $\overline{F}$ to a competitor $w \in \mathcal{W}_{L_p}$ with $\jump{w} = \varphi$, so density of $C^\infty_c(U_+\cap\Sigma_p^{\mathrm{reg}})$ in $L^2(U_+)$ yields the $L^2$ equivalence $L_p^{1/2}g_\psi^{\mathrm{unbaff}} \not\equiv 0$ (for arbitrary measurable $L_p \ge 0$, the exact condition remains nonvanishing of $g_\psi^{\mathrm{unbaff}}$ on $\mathcal{W}_{L_p}$, since an arbitrary positive-measure subset $E = \{L_p > 0\}$ need not support any nonzero admissible jump $v \in \mathcal{J}(\Sigma_p)$ vanishing a.e.\ outside $E$). Finally, $L_p \ge L_{p,\min} > 0$ implies $\ASig^{-1} + L_p \succeq (1 + L_{p,\min} c_\Sigma)\ASig^{-1}$ and $\ASig^{-1} + L_p \succeq L_{p,\min} I$; operator monotonicity of inversion on positive operators yields both bounds in~\eqref{eq:lp_tight}.
+
+(0.4) Under~(i), $\kappa_{\max}^{\mathrm{slit}} \le \kappa_{\max} < \infty$ (Theorem~\ref{thm:law3}(3.3a)); under~(ii), $\kappa_{\max}^{\mathrm{slit}} \le 1 + C_{\mathrm{tr}}^2/L_{p,\min} < \infty$ by~\eqref{eq:lp_tight}. In both cases $\mathcal{C}v := K^{-1/2}\gamma^{-1/2}\jump{\mathcal{E}_{\mathrm{rigid}}(\Lambda_F^{\mathrm{rigid}})^{-1/2}v}$ defines a bounded operator $\mathcal{C} : L^2_*(F) \to L^2(\Sigma_p)$ with $\|\mathcal{C}\|^2 \le \kappa_{\max}^{\mathrm{slit}} - 1 < \infty$, and $\widetilde{\mathcal{P}}(s) = g M(s) + s^2(\Lambda_F^{\mathrm{rigid}})^{-1}$ with $M(s) := I + \mathcal{C}^* sK(I+sK)^{-1}\mathcal{C}$. For $s = r e^{i\theta} \in \C\setminus(-\infty,0]$ and $t \in (0,\|K\|]$, $\re(e^{-i\theta/2}\frac{st}{1+st}) = \frac{rt(1+rt)\cos(\theta/2)}{|1+st|^2} > 0$, so $\re(e^{-i\theta/2}\ipF{M(s)v}{v}) \ge \cos(\theta/2)\|v\|_F^2 > 0$ and $M(s)$ is boundedly invertible and holomorphic on $\C\setminus(-\infty,0]$ by Lax--Milgram. Factoring $\widetilde{\mathcal{P}}(s) = g M(s)[I + \frac{s^2}{g}M(s)^{-1}(\Lambda_F^{\mathrm{rigid}})^{-1}]$ with compact $(\Lambda_F^{\mathrm{rigid}})^{-1}$ and invertible $\widetilde{\mathcal{P}}(1) \succ 0$, the Analytic Fredholm Theorem~\cite{ReedSimon1980,GohbergSigal1971} proves~(0.4) (and when $L_p \equiv 0$, compactness of $K$ makes $\mathcal{C}^* sK(I+sK)^{-1}\mathcal{C}$ compact and meromorphic on $\C$ with poles only at $-\sigma(K^{-1})$).
+\end{proof}
+
+\section{Law 1: Impulsive--Convective Mass--Frequency Trade-Off}
+\label{sec:law1}
+
+Let $(\Omega, F, W, \Sigma)$ satisfy Definition~\ref{def:setup} (unbaffled or rigid-baffled with connected $\Omega_\Sigma$), write $a_F \in \{a_{\mathrm{unbaff}}, a_{\mathrm{rigid}}\}$ for its Steklov quadratic form and $\Lambda_F$ for the associated self-adjoint DtN operator, and let $\{\psi_n\}_{n=1}^\infty$ be a real $L^2_*(F)$-orthonormal eigenbasis of $\Lambda_F$ ($\Lambda_F\psi_n = \lambda_n \psi_n$, $0 < \lambda_1(\Omega_\Sigma) \le \lambda_2 \le \dots \to \infty$). Along a horizontal unit direction $\mathbf{e}$, let $\phi_{\mathrm{imp}} \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$ be the impulsive projection of $x_e$ and $\phi_{\mathrm{conv}} := x_e - \phi_{\mathrm{imp}}$ its convective part, with impulsive mass $M_\infty(\mathbf{e}) := \rho\int_{\Omega_\Sigma} |\nabla\phi_{\mathrm{imp}}|^2\dd V$, convective mass $M_{\mathrm{conv}}(\mathbf{e}) := M - M_\infty(\mathbf{e})$, and $n$-th modal slosh mass $m_n(\mathbf{e}) := \rho\lambda_n (\int_F x_e \psi_n \dd S)^2 \ge 0$. Define the lowest active eigenvalue, its basis-independent eigenspace mass, and the next distinct active eigenvalue (with $\lambda_2(\mathbf{e}) := +\infty$ if $m_n(\mathbf{e}) = 0$ for all $\lambda_n > \lambda_1(\mathbf{e})$):
+\begin{align*}
+\lambda_1(\mathbf{e}) &:= \inf\{\lambda_n : m_n(\mathbf{e}) > 0\}, \qquad
+m_1^{\mathrm{tot}}(\mathbf{e}) := \sum_{\lambda_n = \lambda_1(\mathbf{e})} m_n(\mathbf{e}), \\
+\lambda_2(\mathbf{e}) &:= \inf\{\lambda_n > \lambda_1(\mathbf{e}) : m_n(\mathbf{e}) > 0\}.
+\end{align*}
+
+\begin{theorem}[Law 1: Impulsive-Discounted Ceiling, Modal-Mass Enclosure, and Troesch Saturation]
+\label{thm:law1}
+Under Definition~\ref{def:setup} ($\Omega_\Sigma$ connected), for every horizontal unit vector $\mathbf{e}$:
+\begin{enumerate}[label=\textup{(1.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Impulsive-Discounted Frequency and Impulsive-Mass Ceilings.} Strictly $M_\infty(\mathbf{e}) > 0$, and
+\begin{equation}
+\lambda_1(\Omega_\Sigma) \le \lambda_1(\mathbf{e}) \le \frac{M - M_\infty(\mathbf{e})}{\rho I_F(\mathbf{e})} < \frac{V}{I_F(\mathbf{e})}, \qquad
+M_\infty(\mathbf{e}) \le M - \lambda_1(\mathbf{e})\rho I_F(\mathbf{e}).
+\label{eq:law1_freq}
+\end{equation}
+Equality $\lambda_1(\mathbf{e}) = (M - M_\infty(\mathbf{e}))/(\rho I_F(\mathbf{e}))$ (and $M_\infty(\mathbf{e}) = M - \lambda_1(\mathbf{e})\rho I_F(\mathbf{e})$) holds iff $x_e|_F$ is an eigenfunction of $\Lambda_F$ with eigenvalue $\lambda_1(\mathbf{e})$; equality $\lambda_1(\Omega_\Sigma) = \lambda_1(\mathbf{e})$ holds in addition iff $\lambda_1(\mathbf{e})$ is the global fundamental eigenvalue of $\Omega_\Sigma$.
+\item \textbf{Two-Sided Fundamental Modal-Mass Enclosure.}
+\begin{equation}
+m_1^{\mathrm{tot}}(\mathbf{e}) \le \lambda_1(\mathbf{e})\rho I_F(\mathbf{e}) \le M_{\mathrm{conv}}(\mathbf{e}),
+\label{eq:law1_m1_hi}
+\end{equation}
+with equality in either (hence both) inequalities iff $x_e|_F$ is a $\lambda_1(\mathbf{e})$-eigenfunction (equivalently $\lambda_2(\mathbf{e}) = \infty$, in which case $m_1^{\mathrm{tot}}(\mathbf{e}) = M_{\mathrm{conv}}(\mathbf{e}) = \lambda_1(\mathbf{e})\rho I_F(\mathbf{e})$). Whenever $\lambda_2(\mathbf{e}) < \infty$,
+\begin{equation}
+m_1^{\mathrm{tot}}(\mathbf{e}) \ge \frac{\lambda_1(\mathbf{e})\big(\lambda_2(\mathbf{e})\rho I_F(\mathbf{e}) - M_{\mathrm{conv}}(\mathbf{e})\big)}{\lambda_2(\mathbf{e}) - \lambda_1(\mathbf{e})},
+\label{eq:law1_m1_lo}
+\end{equation}
+with equality iff all active modal mass above $\lambda_1(\mathbf{e})$ is supported exclusively at $\lambda_2(\mathbf{e})$ ($m_n(\mathbf{e}) = 0$ for all $\lambda_n > \lambda_2(\mathbf{e})$).
+\item \textbf{Exact 1-Parameter 3D Saturation (Troesch Hyperboloid Family).} For every $\lambda R \in (0, 1]$ (depth ratio $H/R = (1-\sqrt{1-\lambda^2 R^2})/(\lambda R) \in (0,1]$, spanning shallow paraboloids to the $45^\circ$ cone), the bounded convex axisymmetric container
+\begin{equation*}
+\Omega_{\lambda,R} := \big\{(x,y,z)\in\R^3_- : 1+\lambda z > 0 \;\text{ and }\; (1+\lambda z)^2 - \lambda^2(x^2+y^2) > 1 - \lambda^2 R^2\big\}
+\end{equation*}
+satisfies $\lambda_1(\Omega_{\lambda,R}) = \lambda_1(\mathbf{e}) = \lambda$, $M_\infty(\mathbf{e}) > 0$ ($M_\infty/M = 1/4$ on the $45^\circ$ cone $\lambda R = 1$), $\lambda_2(\mathbf{e}) = \infty$, and exact saturation $m_1^{\mathrm{tot}}(\mathbf{e}) = M_{\mathrm{conv}}(\mathbf{e}) = \lambda \rho I_F(\mathbf{e})$, whereas Troesch's $V/I_F$ is strictly slack ($4/(3R)$ vs.\ $1/R$ on the $45^\circ$ cone).
+\item \textbf{Compartmentalization Parallel-Axis Collapse.} Partitioning $\Omega$ by $N-1$ parallel full-depth sealed vertical rigid bulkheads orthogonal to $\mathbf{e}$ ($N \ge 2$) into $N$ sealed connected Lipschitz compartments $\Omega^{(1)}, \dots, \Omega^{(N)}$ with positive-area free surfaces $F^{(j)}$ ($|F^{(j)}| > 0$, centroids $\bar{x}_j := |F^{(j)}|^{-1}\int_{F^{(j)}}(\mathbf{e}\cdot\mathbf{y})\dd S$, and $\bar{x}$ the same for $F$) reduces total local free-surface second moment via the exact parallel-axis identity
+\begin{equation*}
+I_{F,\mathrm{comp}}(\mathbf{e}) := \sum_{j=1}^N \int_{F^{(j)}} (\mathbf{e}\cdot\mathbf{y} - \bar{x}_j)^2\dd S = I_F(\mathbf{e}) - \sum_{j=1}^N |F^{(j)}|(\bar{x}_j - \bar{x})^2 < I_F(\mathbf{e}),
+\end{equation*}
+collapsing total local spectral compliance $\sum_{j=1}^N \sum_n m_n^{(j)}(\mathbf{e})/\lambda_n^{(j)} = \rho I_{F,\mathrm{comp}}(\mathbf{e})$ and forcing $\sum_{j=1}^N m_1^{\mathrm{tot},(j)}(\mathbf{e})/\lambda_1^{(j)}(\mathbf{e}) \le \rho I_{F,\mathrm{comp}}(\mathbf{e})$. For a rectangular free surface partitioned into $N$ equal strips orthogonal to $\mathbf{e}$, $I_{F,\mathrm{comp}}(\mathbf{e}) = N^{-2} I_F(\mathbf{e})$ identically (whereas bisecting a circular cylinder by a diametral bulkhead yields $I_{F,\mathrm{comp}}/I_F = 1 - 64/(9\pi^2) \approx 0.27949$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1.1) Applying Lemma~\ref{lem:master0}(0.1) to $x_e = \phi_{\mathrm{imp}} + \phi_{\mathrm{conv}}$ ($\nabla x_e = \mathbf{e}$) gives $M = \rho\int_{\Omega_\Sigma} |\nabla x_e|^2 \dd V = M_\infty(\mathbf{e}) + \rho a_F(x_e|_F)$. If $M_\infty(\mathbf{e}) = 0$, then $\phi_{\mathrm{imp}} \equiv 0$, so $\phi_{\mathrm{conv}} = x_e$ and $\mathbf{e}\cdot\mathbf{n}|_W = 0$, contradicting $\int_W (\mathbf{e}\cdot\mathbf{x})(\mathbf{e}\cdot\mathbf{n})\dd S = \int_\Omega \nabla\cdot((\mathbf{e}\cdot\mathbf{x})\mathbf{e})\dd V = V > 0$. Because $\Omega_\Sigma$ is connected, $\{\psi_n\}$ is a complete orthonormal basis of $L^2_*(F)$ with $\lambda_n > 0$; expanding $x_e|_F = \sum_n c_n \psi_n$ reproduces~\cite{Moiseev1964,FaltinsenTimokha2009}
+\begin{equation*}
+\sum_{n=1}^\infty m_n(\mathbf{e}) = M_{\mathrm{conv}}(\mathbf{e}) = M - M_\infty(\mathbf{e}), \qquad
+\sum_{n=1}^\infty \frac{m_n(\mathbf{e})}{\lambda_n} = \rho I_F(\mathbf{e}).
+\end{equation*}
+Every nonzero term satisfies $\lambda_n \ge \lambda_1(\mathbf{e})$, so $\rho I_F(\mathbf{e}) \le \lambda_1(\mathbf{e})^{-1} M_{\mathrm{conv}}(\mathbf{e})$, yielding~\eqref{eq:law1_freq} and its equality criteria.
+
+(1.2) Retaining only $\lambda_n = \lambda_1(\mathbf{e})$ gives $m_1^{\mathrm{tot}}/\lambda_1(\mathbf{e}) \le \rho I_F(\mathbf{e}) \le M_{\mathrm{conv}}/\lambda_1(\mathbf{e})$. When $\lambda_2(\mathbf{e}) < \infty$, splitting the compliance sum at $\lambda_2(\mathbf{e})$ yields $\rho I_F(\mathbf{e}) \le m_1^{\mathrm{tot}}/\lambda_1(\mathbf{e}) + (M_{\mathrm{conv}} - m_1^{\mathrm{tot}})/\lambda_2(\mathbf{e})$, rearranging to~\eqref{eq:law1_m1_lo}, with equality iff $m_n(\mathbf{e}) = 0$ for all $\lambda_n > \lambda_2(\mathbf{e})$.
+
+(1.3) With $1+\lambda z > 0$, $\Omega_{\lambda,R} = \{(x,y,z) : r < R,\; -h(r) < z < 0\}$ where $h(r) = (1 - \sqrt{1 - \lambda^2(R^2-r^2)})/\lambda$ satisfies $h' \le 0$ and $h'' \le 0$, so $\Omega_{\lambda,R}$ is a bounded convex axisymmetric container inside $F\times(-H,0)$. For $\mathbf{e} = \mathbf{e}_x$, $\phi_*(x,y,z) := x(1+\lambda z)$ satisfies $\Delta\phi_* = 0$, $\phi_*|_F = x$, $\partial_z\phi_*|_F = \lambda\phi_*|_F$, and $\nabla\phi_*\cdot\nabla[(1+\lambda z)^2 - \lambda^2(x^2+y^2)] \equiv 0$ on $W$~\cite{Troesch1960}. Since $\phi_* > 0$ on $\{x > 0\}\cap\Omega_{\lambda,R}$, Kulczycki--Kwa\'snicki~\cite{Kulczycki2012} (Theorem~1.1) identifies $\lambda = \lambda_1(\Omega_{\lambda,R})$. Direct integration at $\lambda R = 1$ yields $V = \frac{1}{3}\pi R^3$, $I_F = \frac{1}{4}\pi R^4$, and $M_\infty/M = 1/4$.
+
+(1.4) Expanding $\int_{F^{(j)}}(\mathbf{e}\cdot\mathbf{y}-\bar{x})^2\dd S = \int_{F^{(j)}}(\mathbf{e}\cdot\mathbf{y}-\bar{x}_j)^2\dd S + |F^{(j)}|(\bar{x}_j-\bar{x})^2$ and summing over $j$ gives the parallel-axis identity; for $N$ equal rectangular strips each has moment $N^{-3}I_F(\mathbf{e})$ (sum $N^{-2}I_F$), while for a bisected disk $\bar{x}_{1,2} = \pm 4R/(3\pi)$ gives $1 - 64/(9\pi^2)$.
+\end{proof}
+
+\section{Law 2: All-Depth 3D Thomson--Dirichlet Enclosure and Capillary Floor}
+\label{sec:law2}
+
+Consider a variable-bathymetry 3D basin $\Omega = \{(x,y,z) : (x,y)\in F,\; -h(x,y) < z < 0\}$ forming a bounded connected Lipschitz domain over a bounded connected Lipschitz free surface $F \subset \R^2$ with continuous depth $h : \overline{F} \to [0, H_{\max}]$, $h > 0$ on $F$ (allowing vanishing shorelines $h|_{\partial F} = 0$). There is no baffle in this section: $\Lambda_F := \Lambda_F^{\mathrm{unbaff}}$, with eigenvalues $\lambda_n(\Omega)$. If $\Omega$ is axisymmetric, $\Lambda_F^{(m)}$ and $\lambda_{m,n}(\Omega)$ belong to the azimuthal sector $m$.
+
+\begin{theorem}[Law 2: All-Depth Complementary Thomson Lower Bound and Capillary--Gravity Floor]
+\label{thm:law2}
+Let $\Omega$ be a bounded connected Lipschitz variable-bathymetry basin as above.
+\begin{enumerate}[label=\textup{(2.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Primal Shallow-Water Upper Bound.} Define $H^1_h(F) := \{u \in L^2_*(F) : a_{\mathrm{SW}}(u) := \int_F h|\nabla_h u|^2\dd S < \infty\}$. Because vertical extension $u \mapsto u(x,y)$ embeds $H^1_h(F)$ continuously into $V_0(\Omega)$ and $H^1(\Omega) \hookrightarrow L^2(F)$ is compact, $a_{\mathrm{SW}}$ is closed, strictly coercive, and has compact resolvent on $L^2_*(F)$, defining $T_{\mathrm{SW}} = -\nabla_h\cdot(h\nabla_h)$ (natural Neumann BC $h\partial_{n_F} u = 0$ on $\partial F\cap\{h>0\}$) with eigenvalues $0 < \lambda_1^{\mathrm{SW}}(F,h) \le \lambda_2^{\mathrm{SW}}(F,h) \le \dots \to \infty$, and $\lambda_n(\Omega) \le \lambda_n^{\mathrm{SW}}(F, h)$ for all $n \ge 1$.
+\item \textbf{Exact Complementary Thomson Operator Lower Bound.} Fix $k > 0$ (or $k = 0^+$) and weight $w \in \{h, w_k(h) := \tanh(kh)/k\}$ ($w_{0^+} = h$). Since $c_0 h \le w_k(h) \le h$ on $\overline{F}$, $T_w := -\nabla_h\cdot(w\nabla_h)$ has form domain $H^1_h(F)$ and compact resolvent on $L^2_*(F)$ with eigenvalues $0 < \sigma_1(w) \le \sigma_2(w) \le \dots \to \infty$. For $\psi \in L^2_*(F)$, set $u := T_w^{-1}\psi$, $\mathbf{j} := w\nabla_h u$, $\beta_k(x,y,z) := \frac{\sinh(k(z+h(x,y)))}{\sinh(kh(x,y))}$ ($\beta_{0^+} = 1 + z/h$), and define the 3D flux lifting
+\begin{equation}
+\mathbf{q}_h[\psi] := (\partial_z\beta_k)\mathbf{j}, \qquad q_z[\psi] := -\nabla_h\cdot(\beta_k\mathbf{j}) = \beta_k\psi - (\nabla_h\beta_k)\cdot\mathbf{j}.
+\label{eq:thomson_lift}
+\end{equation}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Case (i) (Global Lipschitz bathymetry):} If $h \in W^{1,\infty}(F)$ ($S := \|\nabla_h h\|_{L^\infty(F)} < \infty$), then $\mathbf{q}[\psi] \in H(\mathrm{div};\Omega)$ obeys $\int_\Omega \mathbf{q}[\psi]\cdot\overline{\nabla v}\dd V = \int_F \psi\bar{v}\dd S$ for all $v \in V_0(\Omega)$. The bounded positive self-adjoint operator $\ipF{\mathcal{Q}_{w,k}\psi}{\psi} := \int_\Omega |\mathbf{q}[\psi]|^2\dd V$ on $L^2_*(F)$ satisfies
+\begin{equation}
+\Lambda_F^{-1} \preceq \mathcal{Q}_{w,k} \quad \Longrightarrow \quad \lambda_n(\Omega) \ge \frac{1}{\mu_n^\downarrow(\mathcal{Q}_{w,k})} \qquad \forall n \ge 1,
+\label{eq:law2_op}
+\end{equation}
+where $\mu_n^\downarrow(\mathcal{Q}_{w,k}) := \inf_{\dim U = n-1}\sup_{\psi\in U^\perp\setminus\{0\}} \ipF{\mathcal{Q}_{w,k}\psi}{\psi}/\|\psi\|_F^2$ is the $n$-th descending min-max variational level of $\mathcal{Q}_{w,k}$.
+\item \textbf{Case (ii) (Power-law vanishing shorelines, sector-by-sector):} Assume $h \in W^{1,\infty}_{\mathrm{loc}}(F)$ and either \textup{(a)} $F = B_R(0)$ is a disk with radial depth $h(d) \asymp d^\alpha$, $|h'(d)| \lesssim d^{\alpha-1}$ as $d := R-r \to 0^+$ for $\alpha \in [1/2, 1)$ (covering hemispheres at $\alpha=1/2$), or \textup{(b)} $\Omega = \{(x,z)\in(-R,R)\times\R_- : -h(x) < z < 0\}$ is a 2D cross-sectional canal over the 1D interval $F = (-R,R)$ with the same shoreline law (governing the transverse modes, constant along the axis, of horizontal cylinders at $\alpha=1/2$). In~\textup{(a)}, on each fixed azimuthal harmonic sector $L^2_{*,m}(F)$ ($m \ge 0$), the restricted lifting defines a bounded self-adjoint operator $\mathcal{Q}_{w,k}^{(m)}$ obeying $(\Lambda_F^{(m)})^{-1} \preceq \mathcal{Q}_{w,k}^{(m)}$ and $\lambda_{m,n}(\Omega) \ge 1/\mu_n^\downarrow(\mathcal{Q}_{w,k}^{(m)})$ for all $n \ge 1$; in~\textup{(b)}, $\mathcal{Q}_{w,k}$ is bounded globally on $L^2_*((-R,R))$ and~\eqref{eq:law2_op} holds on $L^2_*((-R,R))$.
+\end{itemize}
+\item \textbf{Closed-Form All-Depth Spectral Enclosure (Lipschitz Bathymetry).} Under Case~\textup{(i)} ($S = \|\nabla_h h\|_\infty < \infty$) with $w = w_k(h)$ and $T_k := T_{w_k}$ (eigenvalues $\sigma_n(k)$), for every $n \ge 1$, $k > 0$, and $\epsilon > 0$:
+\begin{equation}
+\frac{1}{\lambda_n(\Omega)} \le \frac{\sup_{x \in [k H_{\min}, k H_{\max}]} \big[A_1(x) + (1+\epsilon) S^2 A_2(x)\big]}{\sigma_n(k)} + \frac{1 + \epsilon^{-1}}{k} A_0(k H_{\max}),
+\label{eq:law2_closed}
+\end{equation}
+where $H_{\min} := \inf_F h \ge 0$ and the three universal dimensionless functions on $[0,\infty)$ satisfy
+\begin{align*}
+A_1(x) &:= \frac{1}{2}\!\left(1 + \frac{2x}{\sinh 2x}\right) \in \left(\frac{1}{2}, 1\right], \qquad
+A_0(x) := \frac{\sinh 2x - 2x}{4\sinh^2 x} \in \left[0, \frac{1}{2}\right), \\
+A_2(x) &:= \frac{\sinh 2x - 2x}{4\sinh^4 x}\tanh x \in \left(0, \frac{1}{3}\right].
+\end{align*}
+In particular, \eqref{eq:law2_closed} stays finite at vanishing shorelines ($H_{\min} = 0$); for fixed $n \ge 1$ and shallow family $h_\delta = \delta h_0$ ($\delta \to 0^+$), setting $k = \delta^{-1/2}$ and $\epsilon = 1$ recovers $\lambda_n^{\mathrm{SW}}(F,h_\delta)$ to $1 - O(\delta)$; and for every vertical cylinder ($S=0$, $h\equiv H > 0$) and every $n \ge 1$, setting $k = k_n := \sqrt{\mu_n^N(F)}$ and $\epsilon \to \infty$ gives \emph{exact equality} $\lambda_n(\Omega) = k_n\tanh(k_n H)$ (converging to $k_n$ as $H \to \infty$).
+\item \textbf{Overhanging Containers.} For any bounded connected Lipschitz container $\Omega \subset \R^3_-$ with flat free surface $F$ (including $>50\%$-filled spheres and horizontal cylinders), if $\Omega_{\mathrm{in}} \subseteq \Omega \subseteq \Omega_{\mathrm{out}}$ share $F$, then $\lambda_n(\Omega_{\mathrm{in}}) \le \lambda_n(\Omega) \le \lambda_n(\Omega_{\mathrm{out}})$ for all $n \ge 1$~\cite{Banuelos2010} (Proposition~3.2.1); applying~\eqref{eq:law2_closed} to any inscribed $S$-Lipschitz sub-tank $h_S \le h$ yields an explicit closed-form lower bound.
+\item \textbf{Flat-Meniscus Capillary--Gravity Floor (General Containers).} Let $\Omega \subset \R^3_-$ be any bounded connected Lipschitz container with flat equilibrium free surface $F$ (not restricted to graph bathymetry) under surface tension $\sigma > 0$, with lowest sloshing frequency $\omega_1(\sigma)$, capillary length $\ell_c := \sqrt{\sigma/(\rho g)}$, and Bond number $\Bo := \rho g L^2/\sigma$ for a reference length $L$. Under \emph{either} \textup{(a)} a free $90^\circ$ contact angle on a piecewise $C^2$ sidewall collar $\{-\delta < z < 0\}$ (vertically $C^2$ at a.e.\ point of $\partial F$) meeting $F$ orthogonally with bounded nonpositive meridional wall curvature $\kappa_w \in L^\infty(\partial F)$, $\kappa_w \le 0$ a.e.\ on $\partial F$, where $\kappa_w > 0$ means that the wall curves inward beneath $F$ around a convex fluid collar (in particular, cylindrical vertical sidewalls $\kappa_w = 0$~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2017} or locally flared walls $\kappa_w < 0$, with energy space $\mathcal{E}_{\mathrm{free}} := H^1_*(F)$ and bounded Robin boundary form $-\int_{\partial F}\kappa_w|\eta|^2\dd s \ge 0$) \emph{or} \textup{(b)} a pinned contact line along $\partial F$ (valid for any bounded connected Lipschitz container of arbitrary wall slope and regularity, with energy space $\mathcal{E}_{\mathrm{pin}} := H^1_0(F)\cap L^2_*(F)$ and capillary energy $\frac{\sigma}{2}\|\nabla_h\eta\|_F^2$ directly on $H^1_0(F)$~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2023}),
+\begin{equation}
+\omega_1^2(\sigma) \ge \omega_1^2(0)\big(1 + \ell_c^2 \mu_1^{\mathrm{BC}}(F)\big) = \omega_1^2(0)\!\left(1 + \frac{\tilde{\mu}_1^{\mathrm{BC}}(F)}{\Bo}\right),
+\label{eq:law2_cap}
+\end{equation}
+where $\mu_1^{\mathrm{free}}(F) = \mu_1^N(F)$ (first nonzero 2D Neumann eigenvalue on $F$) and $\mu_1^{\mathrm{pin}}(F) = \inf_{\eta\in \mathcal{E}_{\mathrm{pin}}\setminus\{0\}} \|\nabla_h\eta\|^2/\|\eta\|^2 \ge \lambda_1^D(F)$ ($\tilde{\mu}_1^{\mathrm{BC}} := L^2 \mu_1^{\mathrm{BC}}$), with equality on every vertical cylinder under $90^\circ$ free contact and convergence $\omega_1^2(\sigma) \to \omega_1^2(0)$ as $\sigma \to 0^+$ under both~\textup{(a)} and~\textup{(b)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Effect of Positive Meridional Wall Curvature under Free $90^\circ$ Contact]
+\label{rem:wall_curvature}
+In Theorem~\ref{thm:law2}(2.5)(a), first-order vertical tangency at the equilibrium contact line ($r_w'(0) = 0$) does \emph{not} suffice when meridional wall curvature $\kappa_w = -r_w''(0)$ on a $C^2$ wall collar is strictly positive (inward-curving sidewalls enclosing a convex fluid collar beneath $F$, $r_w''(0) < 0$): on a $C^2$ curved wall meeting $F$ at $90^\circ$, linearizing wall orthogonality yields the Myshkis--Slobozhanin Robin condition $\partial_n\eta - \kappa_w\eta = 0$ on $\partial F$ and bounded capillary potential energy $\frac{\sigma}{2}(\int_F|\nabla_h\eta|^2\dd S - \int_{\partial F}\kappa_w|\eta|^2\dd s)$ on $H^1_*(F)$~\cite{Myshkis1987} (Ch.~4). When $\kappa_w \le 0$, the boundary integral $-\int_{\partial F}\kappa_w|\eta|^2\dd s \ge 0$ reinforces the Neumann floor~\eqref{eq:law2_cap}. By contrast, on an equatorial hemisphere ($r_w(z) = \sqrt{R^2-z^2}$, $\kappa_w = 1/R > 0$), this form is nonnegative on $H^1_*(B_R)$ (scaling $R=1$: nonradial harmonics $m \ge 1$ obey the unit-disk Steklov bound $\int_{B_1}|\nabla_h u|^2\dd S \ge m\int_{\partial B_1}|u|^2\dd s \ge \int_{\partial B_1}|u|^2\dd s$, while mean-zero radial modes $m=0$ obey $u(1) = \int_0^1 r^2 u'(r)\dd r \implies |u(1)|^2 \le \frac{1}{4}\int_0^1 r|u'(r)|^2\dd r$ and hence $\int_{B_1}|\nabla_h u|^2\dd S \ge 4\int_{\partial B_1}|u|^2\dd s$) and vanishes identically on planar great-circle tilts $\eta = a x + b y$, giving exact ground-state Robin eigenvalue $\mu_1^{\mathrm{Robin}} = 0$ and breaking the Neumann floor~\eqref{eq:law2_cap}. Under pinned contact~(2.5)(b), the capillary energy is $\frac{\sigma}{2}\int_F|\nabla_h\eta|^2\dd S$ directly on $\mathcal{E}_{\mathrm{pin}} = H^1_0(F)\cap L^2_*(F)$ with no boundary curvature term for any Lipschitz container.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law2}]
+(2.1) Vertical extension $u(x,y) \in V_0(\Omega)$ has $\|\nabla u\|_{L^2(\Omega)}^2 = a_{\mathrm{SW}}(u)$ and $\|u\|_{L^2(\Omega)}^2 \le H_{\max}\|u\|_F^2$, so compactness of $V_0(\Omega) \hookrightarrow L^2_*(F)$ gives compact resolvent of $T_{\mathrm{SW}}$; Courant--Fischer min-max~\cite{ReedSimon1978} yields $\lambda_n(\Omega) \le \lambda_n^{\mathrm{SW}}(F,h)$.
+
+(2.2) Writing $y = z + h \in (0, h)$ and $x = kh$, exact $z$-integration gives
+\begin{equation*}
+\int_0^h (\partial_z\beta_k)^2\dd y = \frac{A_1(x)}{w_k(h)}, \qquad
+\int_0^h \beta_k^2\dd y = \frac{A_0(x)}{k}, \qquad
+\int_0^h (\partial_h\beta_k)^2\dd y = \frac{A_2(x)}{w_k(h)}.
+\end{equation*}
+Pointwise Cauchy--Schwarz in $y$ gives $\int_{-h}^0 |\mathbf{q}[\psi]|^2\dd z \le \frac{w^2}{w_k(h)}(A_1(x) + (1+\epsilon)|\nabla_h h|^2 A_2(x))|\nabla_h u|^2 + (1+\epsilon^{-1})\frac{A_0(x)}{k}|\psi|^2$. Under Case~(i) ($h \in W^{1,\infty}(F)$), boundedness of $A_0, A_1, A_2$, $w/w_k(h) \le 1 + k H_{\max}$, and $S < \infty$ directly bounds $\mathcal{Q}_{w,k}$ on $L^2_*(F)$. Under Case~(ii) ($h \in W^{1,\infty}_{\mathrm{loc}}(F)$), the interior $\{d > \delta\}$ is bounded as in Case~(i). On the shoreline collar $\{0 < d < \delta\}$ for fixed azimuthal harmonic $m \ge 0$ (or 2D canal), testing the weighted variational equation $\int_0^R r(w u'\bar{\varphi}' + \frac{m^2}{r^2} w u\bar{\varphi})\dd r = \int_0^R r\psi\bar{\varphi}\dd r$ against radial ramps $\varphi_\eta$ equal to $0$ on $[0, r_0-\eta]$ and $1$ on $[r_0, R]$ (which lie in $H^1_h$ because $\varphi_\eta' \equiv 0$ near $R$; mean-centered for $m=0$) and letting $\eta \to 0^+$ yields $r_0 j_r(r_0) = \int_{r_0}^R (r\psi - \frac{m^2}{r} w u)\dd r$ for a.e.\ $r_0 \in (R-\delta, R)$ without invoking pointwise endpoint traces, hence $|j_r(d)| \le C_m\int_0^d (|\psi| + m^2 w|u|)\dd t$. Since $\frac{A_2(kh)}{w_k(h)}|h'(d)|^2 j_r^2 \lesssim d^{-(2-\alpha)}|j_r(d)|^2$ and $p := 2-\alpha \in (1, 3/2] > 1$, the 1D weighted Hardy inequality~\cite{HardyLittlewoodPolya1952} (Theorem~330) bounds $\int_0^\delta d^{-(2-\alpha)}(\int_0^d |f|\dd t)^2\dd d \le \frac{4}{(1-\alpha)^2}\int_0^\delta d^\alpha |f|^2\dd d \le C\|f\|_{L^2}^2$, proving boundedness of $\mathcal{Q}_{w,k}^{(m)}$ on $L^2_{*,m}(F)$.
+
+To prove the weak $H(\mathrm{div})$ identity $\int_\Omega \mathbf{q}[\psi]\cdot\overline{\nabla v}\dd V = \int_F \psi\bar{v}\dd S$ without 1D boundary traces of $\mathbf{j}$, fix any $v \in C^\infty(\overline{\Omega})$ and define $\Phi(x,y) := \int_{-h(x,y)}^0 \beta_k(x,y,z)\partial_z\bar{v}(x,y,z)\dd z$ on $F$. Because $\beta_k|_{z=-h} = 0$ and $\beta_k|_{z=0} = 1$, vertical integration by parts and differentiation under the integral sign (with vanishing lower-limit Leibniz term) give $\int_{-h}^0 (\partial_z\beta_k)\overline{\nabla_h v}\dd z = \nabla_h(\bar{v}|_{z=0}) - \nabla_h\Phi + \int_{-h}^0 (\nabla_h\beta_k)\partial_z\bar{v}\dd z$, so pointwise a.e.\ on $F$,
+\begin{equation*}
+\int_{-h(x,y)}^0 \mathbf{q}[\psi]\cdot\overline{\nabla v}\dd z = \mathbf{j}\cdot\nabla_h(\bar{v}|_{z=0}) + \psi\Phi - \mathbf{j}\cdot\nabla_h\Phi.
+\end{equation*}
+Because $0 \le \beta_k \le 1$ and $\int_{-h}^0 |\nabla_h\beta_k|\dd z = |\nabla_h h|/(\cosh(kh)+1) \le \frac{1}{2}|\nabla_h h|$, we have $|\nabla_h\Phi| \le \frac{1}{2}|\nabla_h h|\|\partial_z v\|_\infty + H_{\max}\|\nabla_h\partial_z v\|_\infty$ a.e.\ on $F$. Thus $\Phi - \bar{\Phi}_F \in H^1_h(F)$ in both Case~(i) ($\Phi \in W^{1,\infty}(F)$) and Case~(ii) ($h|\nabla_h\Phi|^2 \lesssim d^\alpha(1+d^{2\alpha-2}) \lesssim d^{3\alpha-2} \in L^1(0,\delta)$ for all $\alpha \in [1/2, 1)$), while $\bar{v}|_{z=0} - \bar{v}_F \in H^1_h(F)$. Integrating over $F$ via Fubini's theorem and applying the weak variational definition $\int_F \mathbf{j}\cdot\nabla_h\varphi\dd S = \int_F \psi\varphi\dd S$ ($\forall\varphi \in H^1_h(F)$, with $\int_F\psi\dd S = 0$) cancels $\int_F(\psi\Phi - \mathbf{j}\cdot\nabla_h\Phi)\dd S = 0$ identically and yields $\int_\Omega \mathbf{q}[\psi]\cdot\overline{\nabla v}\dd V = \int_F \psi\bar{v}|_{z=0}\dd S$. By density of $C^\infty(\overline{\Omega})$ in $H^1(\Omega)$, the identity holds for all $v \in V_0(\Omega)$. Taking the harmonic extension $v := \mathcal{E}_{\mathrm{unbaff}}(\Lambda_F^{-1}\psi) \in \mathcal{H}_{\mathrm{conv}}(\Omega)$ (satisfying $\int_\Omega|\nabla v|^2\dd V = \ipF{\Lambda_F^{-1}\psi}{\psi}$) gives $\ipF{\Lambda_F^{-1}\psi}{\psi} = \int_\Omega |\mathbf{q}[\psi]|^2\dd V - \int_\Omega |\mathbf{q}[\psi]-\nabla v|^2\dd V \le \ipF{\mathcal{Q}_{w,k}\psi}{\psi}$, and min-max yields~\eqref{eq:law2_op}.
+
+(2.3)--(2.5) Taking the supremum of $A_1(x) + (1+\epsilon)S^2 A_2(x)$ over $[kH_{\min}, kH_{\max}]$ and using $A_0'(x) > 0$ yields the commuting operator majorant $c_1 T_k^{-1} + c_0 I$, proving~\eqref{eq:law2_closed} and its shallow-water ($k=\delta^{-1/2}$) and vertical-cylinder ($A_1(kH)/(k\tanh kH) + A_0(kH)/k \equiv 1/(k\tanh kH)$) identities. Fixed-$F$ monotonicity is~\cite{Banuelos2010} (Proposition~3.2.1). Under $90^\circ$ free contact on a piecewise $C^2$ orthogonal wall collar with bounded $\kappa_w \le 0$ ($\mathcal{E}_{\mathrm{free}} = H^1_*(F)$, bounded boundary form $-\int_{\partial F}\kappa_w|\eta|^2\dd s \ge 0$~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2017}), the Rayleigh quotient $\omega_1^2(\sigma) = \inf_{\eta\in\mathcal{E}_{\mathrm{free}}\setminus\{0\}} \frac{g\|\eta\|_F^2 + (\sigma/\rho)(\|\nabla_h\eta\|_F^2 - \int_{\partial F}\kappa_w|\eta|^2\dd s)}{\ipF{\Lambda_F^{-1}\eta}{\eta}}$ directly yields~\eqref{eq:law2_cap}; under pinned contact ($\mathcal{E}_{\mathrm{pin}} = H^1_0(F)\cap L^2_*(F)$~\cite{Myshkis1987,KopachevskiiKrein2001,Tan2023}), the capillary Rayleigh quotient $\inf_{\eta\in\mathcal{E}_{\mathrm{pin}}\setminus\{0\}} \frac{g\|\eta\|_F^2 + (\sigma/\rho)\|\nabla_h\eta\|_F^2}{\ipF{\Lambda_F^{-1}\eta}{\eta}}$ (with no boundary curvature term) likewise yields~\eqref{eq:law2_cap}, and because $C^\infty_c(F)$ is dense in $H^{1/2}(F)$ on bounded Lipschitz $F$~\cite{McLean2000,Grisvard2011}, $\mathcal{E}_{\mathrm{pin}}$ is dense in $H^{1/2}_*(F)$ and hence in $L^2_*(F)$, on which $\Lambda_F^{-1/2}$ is bounded, so $\omega_1^2(\sigma) \to \omega_1^2(0)$ as $\sigma \to 0^+$ under both boundary conditions.
+\end{proof}
+
+\section{Law 3: Universal 3D Porous-Baffle Damping Ceiling and \texorpdfstring{$\kappa_{\max} = 9$}{kappa\_max = 9} Overdamping Barrier}
+\label{sec:law3}
+
+For any porous baffle $(\Omega, F, W, \Sigma_p)$ satisfying Definition~\ref{def:setup} ($\Omega_{\Sigma_p}$ connected), define the geometry-and-inertia DtN stiffness-spread ratios
+\begin{equation*}
+\kappa_{\max}^{\mathrm{slit}}(\Omega, \Sigma_p; L_p) := \sup_{\psi \in \mathcal{T}_*(F;\Sigma_p)\setminus\{0\}} \frac{a_{\mathrm{inert}}(\psi; L_p)}{a_{\mathrm{rigid}}(\psi)}, \qquad
+\kappa_{\max}(\Omega, \Sigma_p) := \sup_{\psi \in H^{1/2}_*(F)\setminus\{0\}} \frac{a_{\mathrm{unbaff}}(\psi)}{a_{\mathrm{rigid}}(\psi)},
+\end{equation*}
+noting $\kappa_{\max}^{\mathrm{slit}}(\Omega,\Sigma_p;L_p) \le \kappa_{\max}(\Omega,\Sigma_p)$ whenever $\overline{\Sigma_p}\cap\overline{F} = \emptyset$, and $\kappa_{\max}^{\mathrm{slit}}(\Omega,\Sigma_p;L_p) - 1 \le (1 + L_{p,\min}c_\Sigma)^{-1}(\kappa_{\max}(\Omega,\Sigma_p) - 1)$ whenever $L_p \ge L_{p,\min} > 0$ a.e.\ on $\Sigma_p$. Indeed, either $\mathcal{T}_*(F;\Sigma_p) = H^{1/2}_*(F)$ (where the first inequality of~\eqref{eq:lp_tight} applies on the full form domain) or $\mathcal{T}_*(F;\Sigma_p) \supsetneq H^{1/2}_*(F)$, in which case $\kappa_{\max}(\Omega,\Sigma_p) = +\infty$ directly under Definition~\ref{def:setup}(2) while $\kappa_{\max}^{\mathrm{slit}} \le 1 + C_{\mathrm{tr}}^2/L_{p,\min} < \infty$ by the second inequality of~\eqref{eq:lp_tight}: because $E := \overline{\Sigma_p}\cap\overline{F}$ is compact with $\mathcal{H}^1(E) < \infty$, it has zero $H^1(\R^3)$-capacity, so approximating any real-valued $\phi = \mathcal{E}_{\mathrm{rigid}}\psi \in V_0(\Omega_{\Sigma_p})$ (real and imaginary parts are treated separately) by bounded truncations $\phi_M = \max(-M,\min(M,\phi)) - c_M \in V_0(\Omega_{\Sigma_p})\cap L^\infty$ and multiplying by smooth zero-capacity cutoffs $\chi_\varepsilon \in C^\infty(\R^3;[0,1])$ vanishing near $E$ ($\chi_\varepsilon \to 1$ a.e., $\|\nabla\chi_\varepsilon\|_{L^2(\R^3)}\to 0$, then mean-centering) produces traces in $H^{1/2}_*(F)$ converging to $\psi$ in $a_{\mathrm{rigid}}^{1/2}$; thus $H^{1/2}_*(F)$ is dense in $(\mathcal{T}_*(F;\Sigma_p), a_{\mathrm{rigid}}^{1/2})$, whereas $\kappa_{\max}(\Omega,\Sigma_p) < \infty$ would make $a_{\mathrm{unbaff}}$ and $a_{\mathrm{rigid}}$ equivalent on the Hilbert space $H^{1/2}_*(F)$ and hence $H^{1/2}_*(F)$ both closed and dense, forcing $\mathcal{T}_*(F;\Sigma_p) = H^{1/2}_*(F)$.
+
+\begin{theorem}[Law 3: Porosity-Independent Damping Ceiling, $\kappa_{\max}=9$ Barrier, Submergence Contrast, and Rigid Schur Law]
+\label{thm:law3}
+Let $(\Omega, F, W, \Sigma_p)$ satisfy Definition~\ref{def:setup} ($\Omega_{\Sigma_p}$ connected), let $p_s(\psi,\eta) := s^2\ipF{\psi}{\eta} + g a_s(\psi,\eta)$ denote the holomorphic sloshing sesquilinear form on $\mathcal{T}_*(F;\Sigma_p)$ (associated with $\mathcal{P}(s) := s^2 I + g\Lambda_F(s; \gamma, L_p)$ and rescaled bounded pencil $\widetilde{\mathcal{P}}(s)$ of Lemma~\ref{lem:master0}(0.4)).
+\begin{enumerate}[label=\textup{(3.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Universal Damping Ceiling and Modulus Pinching.} Every oscillatory eigenmode $s = -\sigma \pm i\omega_r$ ($\omega_r > 0$, $r := |s|$, $\zeta := \sigma/r \in [0, 1)$) with eigenfunction $\psi \in \mathcal{T}_*(F;\Sigma_p)\setminus\{0\}$ (setting $\kappa_\psi(L_p) := a_{\mathrm{inert}}(\psi;L_p)/a_{\mathrm{rigid}}(\psi) \in [1,\infty]$ and $\alpha := g a_{\mathrm{rigid}}(\psi)/(|s|^2\|\psi\|_F^2)$) obeys, whenever $\kappa_\psi(L_p) < \infty$,
+\begin{equation}
+4\alpha\zeta^2 \le (1-\alpha)\big(\kappa_\psi(L_p)\alpha - 1\big).
+\label{eq:law3_master}
+\end{equation}
+Consequently, whenever $\zeta > 0$:
+\begin{equation}
+\begin{aligned}
+g\frac{a_{\mathrm{rigid}}(\psi)}{\|\psi\|_F^2} &< |s|^2 < g\frac{a_{\mathrm{inert}}(\psi; L_p)}{\|\psi\|_F^2}, \\
+\zeta &\le \frac{\sqrt{\kappa_\psi(L_p)} - 1}{2} \le \frac{\sqrt{\kappa_{\max}^{\mathrm{slit}}(\Omega, \Sigma_p; L_p)} - 1}{2}.
+\end{aligned}
+\label{eq:law3_ceil}
+\end{equation}
+In particular, uniformly positive Sollitt--Cross inertia $L_{p,\min} := \operatorname*{ess\,inf}_{\Sigma_p} L_p > 0$ strictly tightens the global damping ceiling whenever $\kappa_{\max}(\Omega,\Sigma_p) > 1$ (and keeps $\kappa_{\max}^{\mathrm{slit}} < \infty$ even on surface-piercing barriers, whereas pointwise $L_p > 0$ a.e.\ with $\operatorname*{ess\,inf}_{\Sigma_p} L_p = 0$ need not restore finite slit spread).
+\item \textbf{Infinite-Dimensional $\kappa_{\max} = 9$ Overdamping Barrier.} Suppose $\Omega_{\Sigma_p}$ is connected, \emph{either} $\overline{\Sigma_p}\cap\overline{F} = \emptyset$ \emph{or} $L_p \ge L_{p,\min} > 0$ a.e.\ on $\Sigma_p$, and $\kappa_{\max}^{\mathrm{slit}}(\Omega, \Sigma_p; L_p) < 9$. Then for every positive resistance profile $\gamma(\mathbf{x}) \in [\gamma_{\min}, \gamma_{\max}]$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=2pt]
+\item In the cut plane $\C\setminus(-\infty,0]$, both the open double wedge $\mathcal{W}_{\kappa_{\max}} := \{s \in \C\setminus(-\infty, 0] : \re(s) < 0,\; -\re(s)/|s| > \frac{1}{2}(\sqrt{\kappa_{\max}^{\mathrm{slit}}(\Omega,\Sigma_p;L_p)}-1)\}$ and the open cut-plane disk $\{s \in \C\setminus(-\infty,0] : |s| < \sqrt{g\lambda_1^{\mathrm{rigid}}}\}$ contain \emph{zero spectrum} of $\mathcal{P}(s)$, separating all oscillatory eigenvalues uniformly from $(-\infty, 0]$ in both angle and modulus.
+\item Every regular real negative eigenvalue $s = -u_0 \in (-\infty, 0) \setminus (-\sigma(K^{-1}))$ (where $\widetilde{\mathcal{P}}(s) \in \mathcal{B}(L^2_*(F))$ and the form $p_s$ are holomorphic and self-adjoint on a real neighborhood of $-u_0$) with eigenfunction $\psi_0 \in \mathcal{T}_*(F;\Sigma_p)\setminus\{0\}$ ($v_0 := (\Lambda_F^{\mathrm{rigid}})^{1/2}\psi_0 \in \ker\widetilde{\mathcal{P}}(-u_0)$) strictly satisfies the positive-signature inequality
+\begin{equation}
+p'_{-u_0}(\psi_0, \psi_0) = \ipF{\widetilde{\mathcal{P}}'(-u_0)v_0}{v_0} > 0,
+\label{eq:law3_pos_sig}
+\end{equation}
+where $p'_{-u_0}(\psi_0,\psi_0) := \frac{\dd}{\dd s}\big|_{s=-u_0} p_s(\psi_0,\psi_0)$. Because the symmetric form $\widetilde{\mathcal{P}}'(-u_0)$ is strictly positive definite on the entire kernel $\ker\widetilde{\mathcal{P}}(-u_0)$ (a Jordan chain $(v_0, v_1)$ of length $\ge 2$ requires $\widetilde{\mathcal{P}}'(-u_0)v_0 \perp \ker\widetilde{\mathcal{P}}(-u_0)$ and in particular the necessary directional condition $\ipF{\widetilde{\mathcal{P}}'(-u_0)v_0}{v_0} = 0$, although for $\dim\ker\widetilde{\mathcal{P}}(-u_0) > 1$ an indefinite derivative can have isotropic vectors without a Jordan chain), every such regular real negative eigenvalue of $\widetilde{\mathcal{P}}(s)$ is \emph{strictly semisimple} and purely of positive-signature pore-relaxation type; \emph{zero overdamped sloshing poles} (real roots admitting a nonpositive-signature direction $p'_{-u_0}(\psi_0,\psi_0) \le 0$ or any Jordan chain of length $\ge 2$) can exist outside $-\sigma(K^{-1})$ (note that every $L_p \not\equiv 0$, constant or not, generates essential spectrum of the relaxation operator $K^{-1}$, placing $-\sigma(K^{-1})$ outside this regular-point classification of $\widetilde{\mathcal{P}}$, independently of the multiplication-coefficient set $\mathcal{S}_{\mathrm{mul}}$ of Definition~\ref{def:setup}(4)). When $L_p \equiv 0$, $\widetilde{\mathcal{P}}(s)$ is meromorphic Fredholm of index $0$ on $\C\setminus(-\sigma(K^{-1}))$, so all regular real negative eigenvalues are isolated, of finite multiplicity, and strictly semisimple.
+\end{enumerate}
+\item \textbf{Submerged vs.\ Separating Surface-Piercing Contrast and Explicit Top-Layer Bound.}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=2pt]
+\item If $\overline{\Sigma_p}\cap\overline{F} = \emptyset$ and $\Omega_{\Sigma_p}$ is connected, then $\kappa_{\max}(\Omega,\Sigma_p) < \infty$.
+\item If $\Omega \cap \{-d_0 < z < 0\}$ ($d_0 > 0$) is disjoint from $\overline{\Sigma_p}$ and non-overhanging ($n_z \le 0$ a.e.\ on $W \cap \{-d_0 < z < 0\}$), then
+\begin{equation}
+a_{\mathrm{unbaff}}(\psi) \le a_{\mathrm{rigid}}(\psi) + \frac{1}{d_0} \|\psi\|_F^2 \quad \Longrightarrow \quad \kappa_{\max}(\Omega, \Sigma_p) \le 1 + \frac{1}{d_0 \lambda_1^{\mathrm{rigid}}(\Omega, \Sigma_p)}.
+\label{eq:law3_toplayer}
+\end{equation}
+\item If $\overline{\Sigma_p} \cap F$ contains an open curve $\Gamma$ admitting a local separating bi-Lipschitz chart mapping a neighborhood $U \cap \Omega$ onto $(-r,r)^2\times(-r,0)$ with $F\cap U \mapsto (-r,r)^2\times\{0\}$, $\Sigma_p\cap U \mapsto \{y_1=0\}$, and $\Gamma\cap U \mapsto \{y_1=0, y_3=0\}$, then $\kappa_{\max}(\Omega,\Sigma_p) = +\infty$.
+\end{enumerate}
+Borderline contacts meeting $\overline{F}$ only along the contact line $\partial F$ or at isolated points/tangencies without a local separating bi-Lipschitz chart are not classified by~\textup{(a)} and~\textup{(c)}.
+\item \textbf{Rigid-Baffle Schur-Complement Mass Drop and Zero-Flux Blindness.} For any rigid baffle $\Sigma$ ($\Omega_\Sigma$ connected) and horizontal unit vector $\mathbf{e}$, define the unbaffled normal flux $g_\Sigma := \partial_n \phi_{\mathrm{conv}}^{\mathrm{unbaff}}|_\Sigma \in \mathcal{J}(\Sigma)'$ weakly by $\langle g_\Sigma, \jump{w}\rangle_{\mathcal{J}',\mathcal{J}} := -\int_{\Omega_\Sigma} \nabla\phi_{\mathrm{conv}}^{\mathrm{unbaff}}\cdot\overline{\nabla w}\dd V$ for $w \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$. Then
+\begin{equation}
+\Delta M_{\mathrm{conv}}(\mathbf{e}) := M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) - M_{\mathrm{conv}}^{\mathrm{rigid}}(\mathbf{e}) = \rho \langle \ASig^{-1} g_\Sigma, g_\Sigma\rangle_{\mathcal{J},\mathcal{J}'} \ge 0,
+\label{eq:law3_schur}
+\end{equation}
+with $\Delta M_{\mathrm{conv}}(\mathbf{e}) = 0$ if and only if $g_\Sigma = 0$ in $\mathcal{J}(\Sigma)'$ (i.e.\ $\Sigma$ is a stream surface of the unbaffled convective flow).
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Exact 3D Continuum Sharpness at $\kappa = 9$ via Full Horizontal Porous Disk]
+\label{prop:disk_sharpness}
+Consider a vertical cylinder $\Omega = F \times (-H, 0)$ ($H > 0$) with a full horizontal porous disk $\Sigma_p = F \times \{-d\}$ ($0 < d < H$) of uniform Darcy resistance $\gamma > 0$ ($L_p \equiv 0$). Projecting onto any nonconstant 2D Neumann eigenmode $e_k$ of $-\Delta_h e_k = k^2 e_k$ on $F$ ($k > 0$, $\int_F e_k\dd S = 0$, which automatically factors out the isolated lower-chamber constant of Remark~\ref{rem:disconnected}) decouples the 3D continuum PDE into the exact single-pole dispersion cubic
+\begin{equation}
+s^3 + \frac{\gamma}{C_k} s^2 + g k\tanh(kH)\, s + \frac{\gamma}{C_k} g k\tanh(kd) = 0, \qquad C_k := \frac{\tanh(kd) + \coth(k(H-d))}{k},
+\label{eq:disk_cubic}
+\end{equation}
+with exact modal stiffness spread $\kappa_k := \tanh(kH)/\tanh(kd)$. Its $s$-discriminant is a quadratic polynomial in $(\gamma/C_k)^2$ whose own discriminant equals $(g k\tanh(kd))^4(\kappa_k - 9)^3(\kappa_k - 1)$ (recovering the classical scalar cubic critical ratio $9$; cf.\ Pellicer--Sol\`a-Morales~\cite{PellicerSolaMorales2019}, Section~2, where the equivalent reciprocal threshold $\alpha/\beta = 1/9$ corresponds to $\kappa_k^{-1} = \tanh(kd)/\tanh(kH) = 1/9$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em,itemsep=2pt]
+\item For $\kappa_k < 9$ (in a circular cylinder of radius $R$ and depth $H$ for the fundamental $m=1$ mode $k_1 = j'_{1,1}/R$, equivalently $d > d_* := k_1^{-1}\operatorname{arctanh}(\tanh(k_1 H)/9)$, which equals $0.0605959 R$ at $H/R = 3$ and approaches $\operatorname{arctanh}(1/9)/k_1 \approx 0.06060 R$ as $H/R \to \infty$), no overdamping occurs for any $\gamma > 0$.
+\item At $\kappa_k = 9$ and $\gamma/C_k = 3\sqrt{3 g k\tanh(kd)}$, the 3D continuum PDE exhibits the exact triple root $(s + \sqrt{3 g k\tanh(kd)})^3 = 0$.
+\item For every $\kappa_k > 9$, true 3D continuum overdamping (three distinct negative real roots) occurs across an explicit open interval of $\gamma > 0$: e.g.\ for $R = g = 1$, $H = 3$, $d = 0.04$, $k = j'_{1,1} \approx 1.8411838$, we have $\kappa_k = 13.60233 > 9$ and three distinct negative real roots across $1.45456 < \gamma < 1.58712$ (at $\gamma = 1.5$: $s = -1.499746, -0.772111, -0.300703$).
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[Exact Sharpness $\inf\kappa_{\max} = 9$ on Connected-Slit Submerged 3D Domains]
+\label{cor:connected_sharpness}
+Within the class of bounded connected 3D containers $(\Omega, F, W, \Sigma_p)$ with \emph{connected slit domain $\Omega_{\Sigma_p}$}, submerged porous baffle ($\overline{\Sigma_p}\cap\overline{F}=\emptyset$), and uniform pure-Darcy resistance $\gamma > 0$ ($L_p \equiv 0$), the threshold $\kappa_{\max}(\Omega, \Sigma_p) = 9$ of Theorem~\ref{thm:law3}(3.2b) is exact:
+\begin{equation}
+\begin{aligned}
+\inf\Big\{\kappa_{\max}(\Omega, \Sigma_p) :{}& \Omega_{\Sigma_p}\text{ connected, } \overline{\Sigma_p}\cap\overline{F}=\emptyset,\\
+& \exists\,\gamma > 0 \text{ with a regular negative-signature real pole}\Big\} = 9.
+\end{aligned}
+\label{eq:cor1_sharp}
+\end{equation}
+Explicitly, in the circular cylinder $\Omega = B_R(0)\times(-H,0)$ with connected annular porous disk $\Sigma_\varepsilon := \{(x,y,-d) : \varepsilon \le r \le R\}$ ($0 < d < H$, $0 < \varepsilon < R$), every depth $d$ with $\kappa_{k_1}(d) := \tanh(k_1 H)/\tanh(k_1 d) > 9$ ($k_1 := j'_{1,1}/R$) satisfies $\kappa_{\max}(\Omega,\Sigma_\varepsilon) \le \kappa_{k_1}(d)$ globally on $H^{1/2}_*(F)$ and admits an open interval of $\gamma > 0$ (and uniformly on any compact subinterval that avoids the finitely many $\gamma$ at which a higher radial mode of the $m=1$ sector shares a root with the fundamental one) for which the connected-slit PDE exhibits three distinct negative real $m=1$ eigenvalues---each simple within each of the two reducing $m=1$ harmonics $\mathcal{H}_{1,\cos}$ and $\mathcal{H}_{1,\sin}$ (hence global multiplicity at least $2$), regular outside the full-space spectrum $-\sigma((K_\varepsilon^{\mathrm{full}})^{-1})$, where $K_\varepsilon^{\mathrm{full}}$ is the operator $K$ of Lemma~\ref{lem:master0}(0.3) for $\Sigma_\varepsilon$ on all of $L^2(\Sigma_\varepsilon)$, and with the middle root of strictly negative signature---for all sufficiently small $\varepsilon > 0$.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law3}, Proposition~\ref{prop:disk_sharpness}, and Corollary~\ref{cor:connected_sharpness}]
+(3.1) Normalize $\|\psi\|_F = 1$. Testing $p_s(\psi,\psi) = 0$ via~\eqref{eq:stieltjes} yields $s^2 + a + \int_{[1/\|K\|,\infty)} \frac{s}{s+\tau}\dd\mu(\tau) = 0$, with $a = g a_{\mathrm{rigid}}(\psi) > 0$ and $\int \dd\mu = (\kappa_\psi - 1)a$. Dividing by $s = -\sigma + i\omega_r$ ($\omega_r > 0$) and separating imaginary and real parts gives $1 = \frac{a}{r^2} + \int \frac{\dd\mu}{|s+\tau|^2}$ and $2\sigma = \int \frac{\tau\dd\mu}{|s+\tau|^2}$. Putting $x := \tau/r$ and the nonnegative measure $\dd w(x) := \frac{r^{-2}\dd\mu(rx)}{x^2 - 2\zeta x + 1} \ge 0$, we obtain $\int \dd w = 1-\alpha$, $\int x\dd w = 2\zeta$, and $\int (x^2 - 2\zeta x + 1)\dd w = (\kappa_\psi - 1)\alpha \implies \int x^2\dd w = \kappa_\psi\alpha + 4\zeta^2 - 1$. Cauchy--Schwarz gives $4\zeta^2 \le (1-\alpha)(\kappa_\psi\alpha + 4\zeta^2 - 1)$; canceling $4\zeta^2$ yields~\eqref{eq:law3_master}. For $\zeta > 0$, $\alpha < 1$ forces $\kappa_\psi\alpha > 1$ (modulus pinching), and $(1-\alpha)(\kappa_\psi\alpha - 1)/\alpha = (\sqrt{\kappa_\psi}-1)^2 - (\sqrt{\kappa_\psi}\alpha - 1)^2/\alpha \le (\sqrt{\kappa_\psi}-1)^2$ yields~\eqref{eq:law3_ceil}.
+
+(3.2) Part~(a) follows from (3.1) and Lemma~\ref{lem:master0}(0.4) (spectrum in $\C\setminus(-\infty,0]$ consists solely of isolated eigenvalues, all obeying $|s|^2 \ge g a_{\mathrm{rigid}}(\psi)/\|\psi\|_F^2 \ge g\lambda_1^{\mathrm{rigid}}$, strictly when $\zeta > 0$; the identity for $2\sigma$ in~(3.1) excludes eigenvalues with $\re(s) > 0$ off the real axis, and $p_s(\psi,\psi) > 0$ for real $s > 0$). For~(b), let $-u_0 \in (-\infty, 0)\setminus(-\sigma(K^{-1}))$ be a regular real negative eigenvalue with normalized $\psi_0 \in \mathcal{T}_*(F;\Sigma_p)$ ($\|\psi_0\|_F = 1$) and $v_0 := (\Lambda_F^{\mathrm{rigid}})^{1/2}\psi_0 \in \ker\widetilde{\mathcal{P}}(-u_0)$. Since $u_0^{-1} \notin \sigma(K)$, the bounded rescaled pencil $\widetilde{\mathcal{P}}(s)$ and the form $p_s$ are holomorphic and self-adjoint on a real neighborhood of $-u_0$, with $\mathrm{dist}(u_0,\mathrm{supp}(\dd\nu_{\psi_0})) > 0$. Setting $f(s) := p_s(\psi_0,\psi_0) = \ipF{\widetilde{\mathcal{P}}(s)v_0}{v_0}$, suppose $f'(-u_0) = -2u_0 + \int \frac{\tau\dd\mu}{(\tau-u_0)^2} = (2-\delta)u_0 - 2u_0 \le 0$ ($\delta \ge 0$), set $\alpha_0 := a/u_0^2 > 0$, $x := \tau/u_0$, and $\dd w_0(x) := \frac{u_0^{-2}\dd\mu(u_0 x)}{(x-1)^2} \ge 0$. From $f(-u_0)/u_0^2 = 0$ we get $\int(x-1)\dd w_0 = 1+\alpha_0$, $\int x\dd w_0 = 2-\delta$, and $\int(x-1)^2\dd w_0 = (\kappa_{\psi_0}-1)\alpha_0$, giving $\int\dd w_0 = 1-\alpha_0-\delta$ and $\int x^2\dd w_0 = \kappa_{\psi_0}\alpha_0 + 3 - \delta$. Cauchy--Schwarz $(2-\delta)^2 \le (1-\alpha_0-\delta)(\kappa_{\psi_0}\alpha_0 + 3 - \delta)$ simplifies to $\kappa_{\psi_0}\alpha_0^2 - (\kappa_{\psi_0}-3)\alpha_0 + 1 + \delta(\kappa_{\psi_0}-1)\alpha_0 \le 0$, impossible for $1 \le \kappa_{\psi_0} < 9$ (discriminant $(\kappa_{\psi_0}-9)(\kappa_{\psi_0}-1) < 0$ for $\kappa_{\psi_0} > 1$, and $(\alpha_0+1)^2 > 0$ at $\kappa_{\psi_0}=1$). Thus $p'_{-u_0}(\psi_0,\psi_0) = \ipF{\widetilde{\mathcal{P}}'(-u_0)v_0}{v_0} > 0$ for every $v_0 \in \ker\widetilde{\mathcal{P}}(-u_0)\setminus\{0\}$. Because a Jordan chain $(v_0, v_1)$ of $\widetilde{\mathcal{P}}$ at $-u_0$ ($\widetilde{\mathcal{P}}(-u_0)v_1 + \widetilde{\mathcal{P}}'(-u_0)v_0 = 0$) requires $\widetilde{\mathcal{P}}'(-u_0)v_0 \in \mathrm{Ran}(\widetilde{\mathcal{P}}(-u_0)) \subseteq (\ker\widetilde{\mathcal{P}}(-u_0))^\perp$ by self-adjointness and hence in particular the necessary directional condition $\ipF{\widetilde{\mathcal{P}}'(-u_0)v_0}{v_0} = 0$, strict positive definiteness of $\widetilde{\mathcal{P}}'(-u_0)$ on $\ker\widetilde{\mathcal{P}}(-u_0)$ excludes every Jordan chain of length $\ge 2$; thus $-u_0$ is strictly semisimple.
+
+(3.3)--(3.4) For~(3.3a), with $d_0 := \mathrm{dist}(\Sigma_p, F) > 0$ and $\eta(\mathbf{x}) := \min(1, \mathrm{dist}(\mathbf{x},\Sigma_p)/d_0)$, $\tilde{\phi} := \eta\mathcal{E}_{\mathrm{rigid}}\psi \in V_0(\Omega)$ gives $\kappa_{\max} \le 2(1 + C_P^2 d_0^{-2}) < \infty$, where $C_P$ is the constant of the Poincar\'e inequality $\|\phi\|_{L^2} \le C_P\|\nabla\phi\|_{L^2}$ on $V_0(\Omega_{\Sigma_p})$. For~(3.3b), let $\psi$ be real-valued (real and imaginary parts add up), write $\phi_{\mathrm{rigid}} := \mathcal{E}_{\mathrm{rigid}}\psi$ and fix $0 < d_1 < d_0$. The function $\chi(z) := (1 + z/d_1)_+$ vanishes near $\overline{\Sigma_p}$, so $\chi\phi_{\mathrm{rigid}} \in V_0(\Omega)$ has the trace $\psi$ on $F$. Using $(\chi')^2\phi^2 + 2\chi\chi'\phi\partial_z\phi = \partial_z(\chi\chi'\phi^2)$ on $\{-d_1 < z < 0\}$ with the Divergence Theorem on $\Omega$ yields
+\begin{align*}
+a_{\mathrm{unbaff}}(\psi) \le \int_{\Omega} |\nabla(\chi\phi_{\mathrm{rigid}})|^2\dd V &= \int_{\Omega} \chi^2|\nabla\phi_{\mathrm{rigid}}|^2\dd V + \frac{1}{d_1}\|\psi\|_F^2 + \int_{W\cap\{-d_1<z<0\}} \chi\chi'|\phi_{\mathrm{rigid}}|^2 n_z \dd S \\
+&\le a_{\mathrm{rigid}}(\psi) + \frac{1}{d_1}\|\psi\|_F^2,
+\end{align*}
+since $n_z \le 0$ on $W\cap\{-d_1<z<0\}$; letting $d_1 \uparrow d_0$ proves~\eqref{eq:law3_toplayer}. For~(3.3c), in the local separating bi-Lipschitz chart coordinates $(y_1, y_2, y_3) \in (-r,r)^2\times(-r,0)$ ($\Sigma_p \mapsto \{y_1=0\}$, $\Gamma \mapsto \{y_1=0, y_3=0\}$), set $\rho := \sqrt{y_1^2 + y_3^2}$, pick a smooth radial ramp $s_\varepsilon(\rho) \in [0, 1]$ with $s_\varepsilon(0)=0$, $s_\varepsilon(\rho)=1$ for $\rho \ge \varepsilon$, and $|s_\varepsilon'(\rho)| \le 2/\varepsilon$, and fix $\zeta_0 \in C^\infty_c((-r,r)^2\times(-r,r))$ with $\zeta_0 = 1$ on $(-r/2,r/2)^2\times(-r/2,r/2)$. Define the slit extension $u_\varepsilon(y_1,y_2,y_3) := \operatorname{sgn}(y_1)\zeta_0(y) s_\varepsilon(\rho)$ on $U\setminus\Sigma_p$ (smooth on each side $y_1 > 0$ and $y_1 < 0$ independently, vanishing on $\partial U\cap\Omega$), extend it by zero, and subtract its mean $c_\varepsilon$ over $F$ ($|c_\varepsilon| \le C$). Because $\nabla_{(y_1,y_3)} s_\varepsilon(\rho)$ is supported in the $O(\varepsilon^2)$-area cross-section $\{\rho < \varepsilon\}$ where $|s_\varepsilon'| \le 2/\varepsilon$, the bi-Lipschitz equivalence gives uniformly bounded slit energy $a_{\mathrm{rigid}}(\psi_\varepsilon) \le C \int_{-r}^r\dd y_2\int_{\rho<\varepsilon} \varepsilon^{-2}\dd y_1\dd y_3 + C' \le C'' < \infty$, whereas on $F$ ($y_3=0$, $\rho = |y_1|$) the smooth jump transition from $-1$ to $+1$ across $|y_1| < \varepsilon$ yields $|\psi_\varepsilon|_{H^{1/2}(F)}^2 \ge c\int_{-r/2}^{r/2}\int_{-r/2}^{r/2}\int_\varepsilon^{r/2}\int_{-r/2}^{-\varepsilon} ((y_1-y_1')^2+(y_2-y_2')^2)^{-3/2}\dd y_1'\dd y_1\dd y_2'\dd y_2 \asymp |\ln\varepsilon| \to \infty$~\cite{Grisvard2011}, forcing $\kappa_{\max} = \infty$. For~(3.4), setting $\delta\phi := \phi_{\mathrm{conv}}^{\mathrm{rigid}} - \phi_{\mathrm{conv}}^{\mathrm{unbaff}} \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$, $\nabla$-orthogonality gives $\Delta M_{\mathrm{conv}}(\mathbf{e}) = \rho\|\nabla\delta\phi\|_{L^2(\Omega_\Sigma)}^2$ and $\int_{\Omega_\Sigma}\nabla\delta\phi\cdot\overline{\nabla w}\dd V = \langle g_\Sigma, \jump{w}\rangle_{\mathcal{J}',\mathcal{J}}$, so $\ASig\jump{\delta\phi} = g_\Sigma$ in $\mathcal{J}(\Sigma)'$, proving~\eqref{eq:law3_schur}.
+
+\emph{Proposition~\ref{prop:disk_sharpness}:} Writing $\phi_+(x,y,z) = (A\cosh(k(z+d)) + B\sinh(k(z+d)))e_k(x,y)$ in $(-d,0)$ and $\phi_-(x,y,z) = C\cosh(k(z+H))e_k(x,y)$ in $(-H,-d)$, matching $\partial_z\phi_\pm|_{z=-d} = kB$ and $kB = (s/\gamma)\jump{\phi}$ gives $\Lambda_k(s) = k\tanh(kd) + \operatorname{sech}^2(kd)\frac{s}{\gamma + C_k s}$, whence $s^2 + g\Lambda_k(s) = 0$ simplifies via $k\tanh(kd) + \operatorname{sech}^2(kd)/C_k = k\tanh(kH)$ to~\eqref{eq:disk_cubic}, and direct cubic discriminant algebra yields (i)--(iii).
+
+\emph{Corollary~\ref{cor:connected_sharpness}:} Fix $d \in (0, H)$ with $\kappa_{k_1}(d) > 9$ ($k_1 = j'_{1,1}/R$). Let $\Sigma_0 := B_R(0)\times\{-d\}$ and $\Sigma_\varepsilon := \{\varepsilon \le r \le R, z = -d\} \subset \Sigma_0$ (connected slit domain $\Omega_{\Sigma_\varepsilon}$, submerged at depth $d$). Restricting any $\phi \in V_0(\Omega_{\Sigma_\varepsilon})$ to the upper cylinder $\Omega_+ := B_R(0)\times(-d,0)$ gives $a_{\mathrm{rigid}}^{(\varepsilon)}(\psi) \ge a_{\mathrm{rigid}}^{(0)}(\psi)$ for all $\psi \in H^{1/2}_*(F)$. On the full orthonormal basis $\{e_{k_n}\}_{n=1}^\infty$ of nonconstant 2D Neumann eigenfunctions of $B_R(0)$, $a_{\mathrm{unbaff}}$ and $a_{\mathrm{rigid}}^{(0)}$ are simultaneously diagonalized with ratios $\tanh(k_n H)/\tanh(k_n d)$. Because $k \mapsto \tanh(kH)/\tanh(kd)$ is strictly decreasing on $(0,\infty)$ (since $d\sinh(2kH) > H\sinh(2kd)$) and $k_1 = j'_{1,1}/R$ is the smallest positive Neumann wavenumber of $B_R(0)$ (Laplacian eigenvalue $k_1^2$), we obtain the global bound $\kappa_{\max}(\Omega,\Sigma_\varepsilon) \le \sup_{n\ge 1}\tanh(k_n H)/\tanh(k_n d) = \kappa_{k_1}(d)$ for every $\varepsilon \in (0, R)$.
+
+We first control the \emph{full-space} relaxation spectrum $-\sigma((K_\varepsilon^{\mathrm{full}})^{-1}) = -\gamma\sigma(\ASig^{(\varepsilon)})$ on all of $L^2(\Sigma_\varepsilon)$ (including the $m=0$ lower-chamber aperture mode). For any $u \in \mathcal{J}(\Sigma_\varepsilon) \cap \mathrm{span}\{\mathbf{1}_{\Sigma_\varepsilon}\}^\perp$ (a subspace of codimension $1$ in the dense form domain $\mathcal{J}(\Sigma_\varepsilon)$ of $\ASig^{(\varepsilon)}$), its zero-extension $\widetilde{u} := u\mathbf{1}_{\Sigma_\varepsilon} \in L^2(\Sigma_0)$ satisfies $\int_{\Sigma_0}\widetilde{u}\dd S = 0$ and $\|\widetilde{u}\|_{L^2(\Sigma_0)} = \|u\|_{L^2(\Sigma_\varepsilon)}$. Since every $w \in \mathcal{H}_{\mathrm{imp}}^{(\varepsilon)}$ with $\jump{w}|_{\Sigma_\varepsilon} = u$ is also admissible in $\mathcal{H}_{\mathrm{imp}}^{(0)}$ with jump $\widetilde{u}$ across $\Sigma_0$, and on the full disk $a_{\Sigma_0}(v) = \sum_{n\ge 1} C_{k_n}^{-1}|\langle v, e_{k_n}\rangle_{L^2(\Sigma_0)}|^2$ vanishes on constants while $k \mapsto C_k$ is strictly decreasing on $(0,\infty)$, we obtain
+\begin{equation*}
+a_{\Sigma_\varepsilon}(u) \ge a_{\Sigma_0}(\widetilde{u}) \ge C_{k_1}^{-1}\|\widetilde{u}\|_{L^2(\Sigma_0)}^2 = C_{k_1}^{-1}\|u\|_{L^2(\Sigma_\varepsilon)}^2 \qquad \forall u \in \mathcal{J}(\Sigma_\varepsilon)\cap\mathrm{span}\{\mathbf{1}_{\Sigma_\varepsilon}\}^\perp.
+\end{equation*}
+By Courant--Fischer min-max on the form domain $\mathcal{J}(\Sigma_\varepsilon)$ (testing against this codimension-$1$ subspace), $\lambda_2(\ASig^{(\varepsilon)}) \ge C_{k_1}^{-1}$ across all azimuthal harmonics $m \ge 0$, hence $\tau_2^{(\varepsilon)} := \gamma\lambda_2(\ASig^{(\varepsilon)}) \ge \tau_{k_1} := \gamma/C_{k_1}$. Conversely, cutting off the lower-chamber constant $\mathbf{1}_{\Omega_-}$ smoothly inside $\Omega_- \cap B_{2\varepsilon}(0,0,-d)$ yields a trial function $w_\varepsilon \in \mathcal{H}_{\mathrm{imp}}^{(\varepsilon)}$ with $\|\nabla w_\varepsilon\|_{L^2}^2 = O(\varepsilon)$ and $\|\jump{w_\varepsilon}\|_{L^2(\Sigma_\varepsilon)}^2 \asymp 1$, so $\tau_1^{(\varepsilon)} := \gamma\lambda_1(\ASig^{(\varepsilon)}) = O(\varepsilon) \to 0^+$ as $\varepsilon \downarrow 0$. Consequently, the entire open interval $(-\tau_{k_1}, -\tau_1^{(\varepsilon)})$ is \emph{disjoint from the full-space spectrum} $-\sigma((K_\varepsilon^{\mathrm{full}})^{-1})$ for all sufficiently small $\varepsilon > 0$.
+
+Now restrict to the $m=1$ cosine subspace $\mathcal{H}_{1,\cos}$---a reducing subspace of the rotationally symmetric pencil (while general rotations mix $\mathcal{H}_{1,\cos}$ and its isometric sine copy $\mathcal{H}_{1,\sin}$, each is preserved by the axisymmetric operator $\Lambda_F^{(\varepsilon)}$ and automatically factors out the lower-chamber constant on $\Omega_{\Sigma_0}$), with fixed $\varepsilon$-independent reference operator $L_0 := \Lambda_F^{\mathrm{unbaff},(1,\cos)}$. Set $K_\varepsilon := \gamma^{-1}P_\varepsilon^*(\ASig^{(\varepsilon,1,\cos)})^{-1}P_\varepsilon \in \mathcal{B}(L^2_{1,\cos}(\Sigma_0))$ ($P_\varepsilon$ projection onto $L^2_{1,\cos}(\Sigma_\varepsilon)$) and $K_0 := \gamma^{-1}(\ASig^{(0,1,\cos)})^{-1}$. Because $\mathcal{J}^{(\varepsilon,1,\cos)} = \{v \in \mathcal{J}^{(0,1,\cos)} : v = 0\text{ on }D_\varepsilon\}$ increases as $\varepsilon\downarrow 0$, we have $0 \preceq K_\varepsilon \preceq K_0$ with $\|K_\varepsilon\| \le \|K_0\| = \tau_{k_1}^{-1} := C_{k_1}/\gamma$. Multiplying any finite eigenmode sum $w$ of $\mathcal{H}_{\mathrm{imp}}^{(0,1,\cos)}$ (whose $m=1$ modes vanish at $r=0$) by a smooth 3D radial cutoff $\eta_\varepsilon(\sqrt{r^2+(z+d)^2})$ vanishing on $B_\varepsilon(0,0,-d)$ and equal to $1$ outside $B_{2\varepsilon}(0,0,-d)$ yields $w_\varepsilon \in \mathcal{H}_{\mathrm{imp}}^{(\varepsilon,1,\cos)}$ with $\|\nabla(w_\varepsilon - w)\|_{L^2(\Omega_{\Sigma_0})} \to 0$; minimizing $a_\Sigma^{(0)}(v) - 2\re\ipS{f}{v}$ over $\mathcal{J}^{(\varepsilon,1,\cos)}$ therefore gives $K_\varepsilon \to K_0$ strongly on $L^2_{1,\cos}(\Sigma_0)$. Because $K_0$ is compact and $0 \preceq K_0 - K_\varepsilon \preceq K_0$, decomposing along any finite-rank spectral projection $P_N$ of $K_0$ yields $\|K_0 - K_\varepsilon\| \le 2\|(K_0-K_\varepsilon)P_N\| + 2\|(I-P_N)K_0(I-P_N)\| \to 0$, so $\|K_\varepsilon - K_0\| \to 0$ in operator norm.
+
+Writing $\phi_s = \mathcal{E}_{\mathrm{unbaff}}\psi + w$ in the variational formulation of $a_s^{(\varepsilon)}(\psi)$ for real $s > 0$ gives $a_s^{(\varepsilon)}(\psi) = a_{\mathrm{unbaff}}(\psi) - \gamma\ipS{K_\varepsilon(I + s K_\varepsilon)^{-1}g_\psi^{\mathrm{unbaff}}}{g_\psi^{\mathrm{unbaff}}}$. With the compact unbaffled normal-flux map $G v := \partial_n(\mathcal{E}_{\mathrm{unbaff}}L_0^{-1/2}v)|_{\Sigma_0} \in \mathcal{B}(\mathcal{H}_{1,\cos}, L^2_{1,\cos}(\Sigma_0))$, analytic continuation yields the holomorphic Fredholm family of index $0$ on $D_{\tau_{k_1}}(0) := \{|s| < \tau_{k_1}\}$:
+\begin{equation*}
+T_\varepsilon(s) := L_0^{-1/2}\big(s^2 I + g\Lambda_F^{(\varepsilon,1,\cos)}(s;\gamma,0)\big)L_0^{-1/2} = g I + s^2 L_0^{-1} - g\gamma\,G^* K_\varepsilon(I + s K_\varepsilon)^{-1} G.
+\end{equation*}
+By the resolvent identity, $\|T_\varepsilon(s) - T_0(s)\| \le g\gamma\|G\|^2 (1 - |s|\|K_0\|)^{-2}\|K_\varepsilon - K_0\| \to 0$ uniformly on compact subsets of $D_{\tau_{k_1}}(0)$. For $\gamma$ in the open overdamping interval $(\gamma_{\mathrm{low}},\gamma_{\mathrm{high}})$ of Proposition~\ref{prop:disk_sharpness}(iii), setting $f_k(s) := s^2 + g\Lambda_k(s) = p_k(s)/(s+\tau_k)$ ($\tau_k := \gamma/C_k$), the fundamental $m=1$ cubic $p_{k_1}$ has three distinct simple roots $s_1(\gamma) < s_2(\gamma) < s_3(\gamma) < 0$ obeying $s_1 + s_2 + s_3 = -\tau_{k_1}$, hence all three lie strictly inside $(-\tau_{k_1}, 0)$, with negative signature $f'_{k_1}(s_2) = (s_2-s_1)(s_2-s_3)/(s_2+\tau_{k_1}) < 0$ at $s_2$. Fix any compact subinterval $[\gamma_1, \gamma_2] \subset (\gamma_{\mathrm{low}},\gamma_{\mathrm{high}})$. Any negative real root $s$ of a higher radial $m=1$ mode $k_n$ ($n \ge 2$) obeys $-s = \tau_{k_n}\frac{s^2+gk_n\tanh(k_n d)}{s^2+gk_n\tanh(k_n H)} \ge \tau_{k_n}\kappa_{k_n}^{-1} \to \infty$ as $n\to\infty$, so only finitely many modes $k_n$ can have roots in $[-\tau_{k_1}(\gamma_2), 0)$ for $\gamma\in[\gamma_1,\gamma_2]$; for each such $k_n > k_1$, the rational functions $\gamma(s) = -C_k s(s^2+gk\tanh(kH))/(s^2+gk\tanh(kd))$ have distinct imaginary poles $\pm i\sqrt{gk\tanh(kd)}$ and therefore agree at only finitely many $s < 0$. Choosing $[\gamma_1,\gamma_2]$ disjoint from these finitely many coincidence values ensures $s_1(\gamma), s_2(\gamma), s_3(\gamma)$ are simple eigenvalues of $T_0(s)$ uniformly bounded away from both $0$ and $-\tau_{k_1}(\gamma)$. Applying the Gohberg--Sigal Operator Rouch\'e Theorem~\cite{GohbergSigal1971} on small disjoint circles around $s_1(\gamma), s_2(\gamma), s_3(\gamma)$ inside $D_{\tau_{k_1}}(0)$ (and using real symmetry $T_\varepsilon(\bar{s}) = T_\varepsilon(s)^*$) yields, uniformly for $\gamma\in[\gamma_1,\gamma_2]$ and all sufficiently small $\varepsilon > 0$, three distinct simple real negative eigenvalues $s_1^{(\varepsilon)}(\gamma) < s_2^{(\varepsilon)}(\gamma) < s_3^{(\varepsilon)}(\gamma) < 0$ of $T_\varepsilon(s)$ in $\mathcal{H}_{1,\cos}$ (and likewise in the isometric reducing copy $\mathcal{H}_{1,\sin}$, hence global multiplicity at least $2$), all lying in $(-\tau_{k_1}(\gamma), -\tau_1^{(\varepsilon)}(\gamma))$ and therefore \emph{regular outside the full-space spectrum $-\sigma((K_\varepsilon^{\mathrm{full}})^{-1})$}. Norm convergence $T_\varepsilon(s_2^{(\varepsilon)}) \to T_0(s_2)$ and $T_\varepsilon'(s_2^{(\varepsilon)}) \to T_0'(s_2)$ implies that the normalized eigenvector $v_\varepsilon \in \ker T_\varepsilon(s_2^{(\varepsilon)})$ converges (up to sign) to $e_{k_1,\cos}$, so $\ipF{T_\varepsilon'(s_2^{(\varepsilon)})v_\varepsilon}{v_\varepsilon} \to f'_{k_1}(s_2)/(k_1\tanh(k_1 H)) < 0$, establishing a regular negative-signature overdamped pole of the full 3D connected-slit pencil. Applying Theorem~\ref{thm:law3}(3.2b) to the full operator pencil forces $9 \le \kappa_{\max}(\Omega,\Sigma_\varepsilon) \le \kappa_{k_1}(d)$; sending $d \uparrow d_*$ ($\kappa_{k_1}(d_*) = 9$) and $\varepsilon \downarrow 0$ proves~\eqref{eq:cor1_sharp}.
+\end{proof}
+
+\section{Law 4: Coupled 1-DOF, 3-DOF Zhukovsky, and 6-DOF Spectral Invariants}
+\label{sec:law4}
+
+Let $(\Omega, F, W, \Sigma)$ satisfy Definition~\ref{def:setup} (unbaffled or with a rigid baffle $\Sigma$ rigidly attached to the moving vehicle such that $\Omega_\Sigma$ is connected, zero damping), with Cartesian origin at the free-surface centroid ($\int_F x\dd S = \int_F y\dd S = 0$) aligned with the principal axes of $F$ ($\int_F xy\dd S = 0$). For each rigid-body DOF $a \in \{1,\dots,6\}$ (velocity field $\mathbf{v}_a$), let $\Phi_{J,a} \in V_0(\Omega_\Sigma)$ be the Stokes--Joukowski potential solving $\Delta\Phi_{J,a} = 0$ in $\Omega_\Sigma$, $\partial_n\Phi_{J,a} = \mathbf{v}_a\cdot\mathbf{n}$ on $W$ and \emph{both faces of $\Sigma$}, and $\partial_z\Phi_{J,a} = \mathbf{v}_a\cdot\mathbf{e}_z$ on $F$; let $\Phi_{\infty,a} \in \mathcal{H}_{\mathrm{imp}}^{\mathrm{slit}}$ solve $\Delta\Phi_{\infty,a} = 0$ in $\Omega_\Sigma$, $\partial_n\Phi_{\infty,a} = \mathbf{v}_a\cdot\mathbf{n}$ on $W$ and both faces of $\Sigma$, and $\Phi_{\infty,a}|_F = 0$. Define $(\mathbf{M}_{\mathrm{Zhuk}})_{ab} := \rho\int_{\Omega_\Sigma}\nabla\Phi_{J,a}\cdot\nabla\Phi_{J,b}\dd V$ and $(\mathbf{M}_\infty)_{ab} := \rho\int_{\Omega_\Sigma}\nabla\Phi_{\infty,a}\cdot\nabla\Phi_{\infty,b}\dd V$.
+
+\begin{theorem}[Law 4: Coupled Tank--Vehicle Interlacing, Weinstein--Aronszajn Product, and Krein Sum Rules]
+\label{thm:law4}
+Under the standing hypotheses above ($\Omega_\Sigma$ connected):
+\begin{enumerate}[label=\textup{(4.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Free-Floating 1-DOF Horizontal Translation.} Couple $\Omega_\Sigma$ to a rigid vehicle of dry mass $M_s \ge 0$ translating freely along $\mathbf{e}$. Let $0 < \omega_1^2 < \omega_2^2 < \dots$ ($1 \le k \le K$, with $K = \infty$ or $1 \le K < \infty$, e.g.\ $K=1$ on Troesch hyperboloids) be the distinct \emph{active} fixed-tank squared frequencies ($\omega_k^2 = g\lambda_k$, $m_k^{\mathrm{tot}}(\mathbf{e}) > 0$; passive modes remain uncoupled). Then the active coupled squared frequencies strictly interlace $\omega_1^2 < \tilde{\omega}_1^2 < \dots < \omega_K^2 < \tilde{\omega}_K^2$, and unconditionally
+\begin{equation}
+\prod_{k=1}^K \frac{\tilde{\omega}_k^2}{\omega_k^2} = \frac{M_s + M}{M_s + M_\infty(\mathbf{e})}, \qquad
+\sum_{k=1}^K \left(\frac{1}{\omega_k^2} - \frac{1}{\tilde{\omega}_k^2}\right) = \frac{\rho I_F(\mathbf{e})}{g(M_s + M)}.
+\label{eq:law4_1dof}
+\end{equation}
+\item \textbf{Free-Floating 3-DOF Horizontal Motion (Surge, Sway, Yaw).} Couple $\Omega_\Sigma$ to a rigid vehicle with $3\times 3$ positive definite dry inertia $\mathbf{M}_s \succ 0$ moving freely in $(X, Y, \theta_z)$, and set $(\mathbf{G}_F)_{ab} := \int_F \Phi_{J,a}\Phi_{J,b}\dd S$ ($a,b\in\{1,2,3\}$). Listing all fixed-tank and nonzero coupled squared frequencies in ascending order with multiplicity ($\tilde{\omega}_n^2 \ge \omega_n^2$ for all $n \ge 1$), unconditionally
+\begin{equation}
+\prod_{n=1}^\infty \frac{\tilde{\omega}_n^2}{\omega_n^2} = \frac{\det(\mathbf{M}_s + \mathbf{M}_{\mathrm{Zhuk}})}{\det(\mathbf{M}_s + \mathbf{M}_\infty)}, \qquad
+\sum_{n=1}^\infty \left(\frac{1}{\omega_n^2} - \frac{1}{\tilde{\omega}_n^2}\right) = \frac{\rho}{g}\Tr\!\left((\mathbf{M}_s + \mathbf{M}_{\mathrm{Zhuk}})^{-1}\mathbf{G}_F\right).
+\label{eq:law4_3dof}
+\end{equation}
+\item \textbf{Statically Stable 6-DOF Vehicle.} Couple $\Omega_\Sigma$ to a 6-DOF rigid body (referenced to the free-surface centroid and principal $F$-axes) with dry inertia $\mathbf{M}_s \succ 0$ (allowing arbitrary off-diagonal cyclic--restored inertia coupling), zero stiffness on the 3 cyclic DOFs $(X, Y, \theta_z)$, and static restoring stiffness $\mathbf{K}_{\mathrm{dry+buoy}}$ on $(Z, \theta_x, \theta_y)$---comprising dry-vehicle restoring stiffness plus frozen-liquid gravitational/buoyancy restoring stiffness~\cite{FaltinsenTimokha2009} (\S\S5.3--5.4)---satisfying strict metacentric stability:
+\begin{equation*}
+\mathbf{K}_{\mathrm{rest,eff}} := \mathbf{K}_{\mathrm{dry+buoy}} - \rho g \mathbf{I}_F^{\mathrm{rot}} \succ 0, \qquad \mathbf{I}_F^{\mathrm{rot}} := \mathrm{diag}(0, I_{F,yy}, I_{F,xx}),
+\end{equation*}
+where $I_{F,yy} := \int_F y^2\dd S$ and $I_{F,xx} := \int_F x^2\dd S$. Then the coupled system has exact 3-fold zero eigenvalue and purely discrete positive spectrum $0 < \mu_1 \le \mu_2 \le \dots \to \infty$ (with multiplicity). Labeling $\tilde{\omega}_{0,a}^2 := \mu_a$ ($a = 1,2,3$) and $\tilde{\omega}_n^2 := \mu_{n+3}$ ($n \ge 1$), we have $\tilde{\omega}_n^2 \ge \omega_n^2$ for every $n \ge 1$, and unconditionally
+\begin{equation}
+\left(\prod_{a=1}^{3} \tilde{\omega}_{0,a}^2\right) \prod_{n=1}^\infty \frac{\tilde{\omega}_n^2}{\omega_n^2} = \frac{\det(\mathbf{M}_{s,\mathrm{cyc}} + \mathbf{M}_{\mathrm{Zhuk,cyc}})\det(\mathbf{K}_{\mathrm{rest,eff}})}{\det(\mathbf{M}_s + \mathbf{M}_\infty)}.
+\label{eq:law4_6dof}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(4.1) Setting $\Phi(z) := (M_s + M_\infty(\mathbf{e}))^{-1}(M_s + M_\infty(\mathbf{e}) + \sum_{k=1}^K \frac{m_k^{\mathrm{tot}}\omega_k^2}{\omega_k^2 - z})$ ($M_s + M_\infty > 0$ by Theorem~\ref{thm:law1}), $\Phi$ is Herglotz on $\C_+$ with $\lim_{t\to+\infty}\Phi(-t) = 1$, strictly increasing on each interval $(\omega_k^2, \omega_{k+1}^2)$ (and $(\omega_K^2,\infty)$ if $K < \infty$), giving strict interlacing $\omega_k^2 < \tilde{\omega}_k^2 < \omega_{k+1}^2$ and boundary argument $\xi(x) = \sum_{k=1}^K \mathbf{1}_{(\omega_k^2, \tilde{\omega}_k^2)}(x)$. By the Exponential Herglotz Representation Theorem~\cite{AronszajnDonoghue1956}, $\ln\Phi(z) = \int_0^\infty \frac{\xi(x)}{x-z}\dd x$; letting $z \to 0^-$ by Monotone Convergence and differentiating at $z = 0$ yields~\eqref{eq:law4_1dof}.
+
+(4.3) Let $\{\psi_n\}_{n=1}^\infty$ be a real $L^2_*(F)$-orthonormal eigenbasis of $\Lambda_F$ ($\omega_n^2 = g\lambda_n$), $\hat{\phi}_n := (\rho\lambda_n)^{-1/2}\mathcal{E}\psi_n$, and define the explicit coupling vectors $b_{n,a} := \sqrt{\rho\lambda_n}\int_F \Phi_{J,a}\psi_n\dd S$, $d_{n,a} := \sqrt{\rho\lambda_n}\int_F (\mathbf{v}_a\cdot\mathbf{e}_z)\psi_n\dd S$, and $\mathbf{c}_n := \omega_n\mathbf{b}_n - (g/\omega_n)\mathbf{d}_n \in \R^6$. By $\nabla$-orthogonality $\Phi_{J,a} - \Phi_{\infty,a} \perp_\nabla \Phi_{\infty,b}$ and Parseval (using centroid/principal-axis coordinates, so $d_{n,\mathrm{cyc}} = d_{n,Z} = b_{n,Z} = 0$), $\sum_n \mathbf{b}_n\mathbf{b}_n^\top = \mathbf{M}_{\mathrm{Zhuk}} - \mathbf{M}_\infty$, $\sum_n (g^2/\omega_n^2)\mathbf{d}_n\mathbf{d}_n^\top = \mathrm{diag}(\mathbf{0}_3, \rho g\mathbf{I}_F^{\mathrm{rot}})$, and $\sum_n \omega_n^{-2}\|\mathbf{c}_n\|^2 < \infty$. On $\mathcal{X} := \C^6 \oplus \ell^2(\mathbb{N})$ with rigid-body displacements $\mathbf{Q} = (X,Y,\theta_z,Z,\theta_x,\theta_y)^\top$ and normalized sloshing modal coordinates $\{\tilde{\beta}_n\}$ defined via the tank-relative free-surface elevation $\eta(x,y,t) = \sum_{n=1}^\infty \sqrt{\lambda_n/\rho}\,\tilde{\beta}_n(t)\psi_n(x,y)$ and absolute velocity potential $\phi = \sum_{a=1}^6 \dot{Q}_a\Phi_{J,a} + \sum_{n=1}^\infty \dot{\tilde{\beta}}_n\hat{\phi}_n$ ($\mathbf{q} = (\mathbf{Q}, \{\tilde{\beta}_n\})$, $\Omega_{\mathrm{diag}} := \mathrm{diag}(\omega_n)$), the linearized coupled kinetic energy is $\mathcal{T}(\dot{\mathbf{q}}) = \frac{1}{2}\dot{\mathbf{Q}}^*(\mathbf{M}_s+\mathbf{M}_\infty)\dot{\mathbf{Q}} + \frac{1}{2}\sum_n |\dot{\tilde{\beta}}_n + \mathbf{b}_n^\top\dot{\mathbf{Q}}|^2$, while adding the complexified Hermitian gravitational potential increment $\frac{1}{2}\rho g\int_F (|\eta|^2 + 2\re(\eta(y\bar{\theta}_x - x\bar{\theta}_y)))\dd S = \frac{1}{2}\sum_n \omega_n^2|\tilde{\beta}_n|^2 + \sum_n g\re(\tilde{\beta}_n\mathbf{d}_n^\top\overline{\mathbf{Q}})$ (obtained by complexifying the real increment $\frac{1}{2}\rho g\int_F(\eta^2 + 2\eta(y\theta_x - x\theta_y))\dd S$) to the frozen-liquid restoring energy $\frac{1}{2}\mathbf{Q}_{\mathrm{rest}}^*\mathbf{K}_{\mathrm{dry+buoy}}\mathbf{Q}_{\mathrm{rest}}$ and completing the square~\cite{FaltinsenTimokha2009} (\S\S5.3--5.4) yields $\mathcal{V}(\mathbf{q}) = \frac{1}{2}\mathbf{Q}_{\mathrm{rest}}^*\mathbf{K}_{\mathrm{rest,eff}}\mathbf{Q}_{\mathrm{rest}} + \frac{1}{2}\sum_n \omega_n^2|\tilde{\beta}_n + (g/\omega_n^2)\mathbf{d}_n^\top\mathbf{Q}|^2$ on energy domain $\C^6 \oplus \mathrm{Dom}(\Omega_{\mathrm{diag}})$. Because $\sum_n \|\mathbf{d}_n\|^2 = \rho(a_F(x|_F) + a_F(y|_F)) < \infty$ (hence also $\sum_n (g^2/\omega_n^2)\|\mathbf{d}_n\|^2 < \infty$), the bounded invertible shear $\tilde{\eta}_n := \tilde{\beta}_n + (g/\omega_n^2)\mathbf{d}_n^\top\mathbf{Q}$ preserves $\mathcal{X}$, the energy domain $\C^6\oplus\mathrm{Dom}(\Omega_{\mathrm{diag}})$, and the stiffness operator domain $\C^6\oplus\mathrm{Dom}(\Omega_{\mathrm{diag}}^2)$, making $\mathcal{V}$ exact block-diagonal: with $\mathbf{M}_{\mathrm{tot},\infty} := \mathbf{M}_s+\mathbf{M}_\infty \succ 0$, $\mathbf{R} := \mathrm{diag}(\mathbf{0}_3, \mathbf{K}_{\mathrm{rest,eff}}) \succeq 0$, and the rank-$\le 6$ Hilbert--Schmidt operator $(S\mathbf{Q})_n := \omega_n^{-1}\mathbf{c}_n^\top\mathbf{Q}$, the coupled pencil $\mathcal{K}\mathbf{q} = z\mathcal{M}\mathbf{q}$ has $\mathcal{K} = \mathrm{diag}(\mathbf{R}, \Omega_{\mathrm{diag}}^2)$ on $\mathrm{Dom}(\mathcal{K}) = \C^6 \oplus \mathrm{Dom}(\Omega_{\mathrm{diag}}^2)$ and $\mathcal{M} = \mathcal{M}_0 + (\text{rank }\le 12)$ where $\mathcal{M}_0 := \mathrm{diag}(\mathbf{M}_{\mathrm{tot},\infty}, I_{\ell^2})$. Thus $\mathcal{K}\mathbf{q} = z\mathcal{M}\mathbf{q}$ has exact 3-fold zero eigenvalue and discrete positive spectrum $0 < \mu_1 \le \mu_2 \le \dots \to \infty$; its finite-rank Weinstein--Aronszajn determinant $\Delta(z) := \det_{\mathcal{X}}((\mathcal{K}-z\mathcal{M})(\mathcal{K}-z\mathcal{M}_0)^{-1})$~\cite{Krein1953,Kato1976,SimonTrace2005} (in which all common eigenvalues of the uncoupled and coupled pencils cancel identically in meromorphic order) evaluates via Schur complement over $(\Omega_{\mathrm{diag}}^2 - zI)$ to $\Delta(z) = \det\mathbf{L}(z)/\det(\mathbf{R}-z\mathbf{M}_{\mathrm{tot},\infty})$, where
+\begin{equation}
+\begin{aligned}
+\mathbf{L}(z) &= \mathbf{R} - z\mathbf{M}_{\mathrm{tot},\infty} - z S^*\Omega_{\mathrm{diag}}^2(\Omega_{\mathrm{diag}}^2 - zI)^{-1}S \\
+&= \begin{pmatrix} \mathbf{0}_3 & \mathbf{0} \\ \mathbf{0} & \mathbf{K}_{\mathrm{dry+buoy}} \end{pmatrix} - z(\mathbf{M}_s + \mathbf{M}_{\mathrm{Zhuk}}) - \sum_{n=1}^\infty \frac{(z\mathbf{b}_n - g\mathbf{d}_n)(z\mathbf{b}_n - g\mathbf{d}_n)^\top}{\omega_n^2 - z}.
+\end{aligned}
+\label{eq:law4_L6}
+\end{equation}
+Now define the exact $6\times 6$ matrix-Herglotz function
+\begin{equation*}
+\mathbf{H}_6(z) := \frac{\mathbf{L}(z)}{-z} = \mathbf{M}_{\mathrm{tot},\infty} - \frac{\mathbf{R}}{z} + \sum_{n=1}^\infty \frac{\mathbf{c}_n\mathbf{c}_n^\top}{\omega_n^2 - z}, \qquad \mathbf{W}_6(z) := \mathbf{M}_{\mathrm{tot},\infty}^{-1/2}\mathbf{H}_6(z)\mathbf{M}_{\mathrm{tot},\infty}^{-1/2},
+\end{equation*}
+which satisfies $\im\mathbf{W}_6(z) \succeq 0$ on $\C_+$, $\mathbf{W}_6(-t) \succ 0$ on $(-\infty,0)$, and $\lim_{t\to+\infty}\mathbf{W}_6(-t) = \mathbf{I}_6$. Fixing the principal self-adjoint matrix logarithm $\ln\mathbf{W}_6(-t)$ on $(-\infty, 0)$ (continued analytically to $\C\setminus[0,\infty)$) and defining the analytically continued trace logarithm $\mathcal{L}_6(z) := \Tr\ln\mathbf{W}_6(z)$ (satisfying $\exp(\mathcal{L}_6(z)) = \det\mathbf{W}_6(z)$ and $\mathcal{L}_6(-t)\to 0$ as $t\to+\infty$, avoiding scalar-branch ambiguity), subtracting the Gesztesy--Tsekanovskii~\cite{Gesztesy2000} (Theorem~5.5(iii), Eq.~(5.32)) exponential Herglotz representation at $-t$ and sending $t \to +\infty$ yields the unsubtracted identity $\mathcal{L}_6(z) = \int_0^\infty \frac{\Xi(x)}{x-z}\dd x$ with $\Xi(x) \in [0,6]$. Since $\det\mathbf{W}_6(z) = \Delta(z)\frac{\det(\mathbf{R}-z\mathbf{M}_{\mathrm{tot},\infty})}{(-z)^6\det\mathbf{M}_{\mathrm{tot},\infty}}$ cancels the three bare positive eigenvalues of $\mathbf{R}-z\mathbf{M}_{\mathrm{tot},\infty}$ identically and has meromorphic order $m_{\mathrm{coup}}(x_0) - m_{\mathrm{slosh}}(x_0)$ at every $x_0 > 0$ (accounting identically for common fixed and coupled eigenvalues), and satisfies
+\begin{equation*}
+\lim_{z\to 0}(-z)^3\det\mathbf{W}_6(z) = \frac{\det(\mathbf{M}_{s,\mathrm{cyc}}+\mathbf{M}_{\mathrm{Zhuk,cyc}})\det\mathbf{K}_{\mathrm{rest,eff}}}{\det\mathbf{M}_{\mathrm{tot},\infty}}
+\end{equation*}
+(all off-diagonal cyclic--restored couplings drop out at $O(z^3)$), we have $\Xi(x) = 3 + N_{\mathrm{slosh}}(x) - N_{\mathrm{coup}}(x) \in \{0,\dots,6\}$ a.e.\ on $(0,\infty)$. Nonnegativity $\Xi(x) \ge 0$ forces $\tilde{\omega}_n^2 = \mu_{n+3} \ge \omega_n^2$ for all $n \ge 1$. Subtracting $\sum_{a=1}^3 \ln\frac{\tilde{\omega}_{0,a}^2 - z}{-z} = \int_0^\infty \frac{\sum_{a=1}^3 \mathbf{1}_{(0,\tilde{\omega}_{0,a}^2)}(x)}{x-z}\dd x$ (principal branch on $\C\setminus[0,\infty)$) leaves
+\begin{equation*}
+\mathcal{L}_6(z) - \sum_{a=1}^3 \ln\frac{\tilde{\omega}_{0,a}^2 - z}{-z} = \int_0^\infty \frac{\sum_{n=1}^\infty \mathbf{1}_{[\omega_n^2, \tilde{\omega}_n^2)}(x)}{x - z}\dd x \qquad \forall z \in \C\setminus[0,\infty).
+\end{equation*}
+Because the integrand is nonnegative, letting $z \to 0^-$ along $(-\infty,0)$ (where both $\mathcal{L}_6(z) = \ln\det\mathbf{W}_6(z)$ and the left-hand side equal $\ln((-z)^3\det\mathbf{W}_6(z)/\prod_{a=1}^3(\tilde{\omega}_{0,a}^2-z))$) by Monotone Convergence proves unconditional convergence and~\eqref{eq:law4_6dof}.
+
+(4.2) Restricting the proof of (4.3) to the 3 cyclic DOFs ($\mathbf{R} = \mathbf{0}_3$, $\mathbf{d}_n = \mathbf{0}$, $\mathbf{c}_n = \omega_n\mathbf{b}_n$, $\sum_n \omega_n^{-2}\mathbf{b}_n\mathbf{b}_n^\top = \frac{\rho}{g}\mathbf{G}_F$) yields $\Tr\ln\mathbf{W}_3(z) = \int_0^\infty \frac{\Xi_3(x)}{x-z}\dd x$ with $\Xi_3(x) = \sum_{n=1}^\infty \mathbf{1}_{[\omega_n^2,\tilde{\omega}_n^2)}(x) \in \{0,1,2,3\}$; letting $z \to 0^-$ along $(-\infty,0)$ and differentiating at $z = 0$ via Jacobi's formula proves both identities in~\eqref{eq:law4_3dof}.
+\end{proof}
+
+\section{Law 5: Broadband Kramers--Kronig Dissipation Sum Rules}
+\label{sec:law5}
+
+Under forced horizontal tank translation $X(t) = \hat{X} e^{st}$ ($s = -i\omega$) along $\mathbf{e}$ with $\Sigma_p$ rigidly attached to the moving tank and obeying the relative-velocity, relative-acceleration thin-screen constitutive hypothesis~\eqref{eq:porous_bc_moving} (which determines the inertial high-frequency limit $M_\infty(\mathbf{e}; L_p)$ below), let $\widetilde{M}_{\mathrm{add}}(s; \gamma, L_p)$ denote the Laplace-domain dynamic effective fluid mass ($F_{\mathrm{fluid}} = -s^2 \widetilde{M}_{\mathrm{add}}(s)\hat{X}$) and $M_{\mathrm{add}}(\omega; \gamma, L_p) := \widetilde{M}_{\mathrm{add}}(-i\omega; \gamma, L_p)$ its frequency-domain evaluation. In Theorem~\ref{thm:law5} and its proof, $F(z)$ is a function of a complex variable and not the free surface, and $R$ is an operator and not a radius.
+
+\begin{theorem}[Law 5: Distributional Kramers--Kronig Sum Rules, Dark Subspace, and Rescaled High-$\gamma$ Migration]
+\label{thm:law5}
+Let $(\Omega, F, W, \Sigma_p)$ satisfy Definition~\ref{def:setup} ($\Omega_{\Sigma_p}$ connected) with $\gamma \in [\gamma_{\min},\gamma_{\max}]$ and $L_p \in [0, L_{p,\max}]$.
+\begin{enumerate}[label=\textup{(5.\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \textbf{Operator Representation, Interior Herglotz Passivity, and Asymptotics.} With $\psi_0 := x_e|_F \in H^{1/2}_*(F)$,
+\begin{equation}
+\widetilde{M}_{\mathrm{add}}(s; \gamma, L_p) = M - \rho\left\langle\left(\Lambda_F(s;\gamma, L_p)^{-1} + \frac{g}{s^2} I\right)^{-1}\psi_0, \psi_0\right\rangle_F.
+\label{eq:law5_madd}
+\end{equation}
+Setting $F(z) := M_{\mathrm{add}}(\sqrt{z};\gamma, L_p) = \widetilde{M}_{\mathrm{add}}(-i\sqrt{z};\gamma, L_p)$ with principal square root $\sqrt{z} \in \{\re\omega > 0, \im\omega > 0\}$ for $z \in \C_+ := \{\im z > 0\}$: $F$ is a strict Herglotz function on $\C_+$ ($\im F(z) > 0$ for all $z \in \C_+$), while $\widetilde{M}_{\mathrm{add}}(s;\gamma,L_p)$ is holomorphic in a complex neighborhood of $s = 0$ with $R := (\Lambda_F^{\mathrm{rigid}})^{-1}$, $J v := \jump{\mathcal{E}_{\mathrm{rigid}} v}$, and exact low-frequency branch asymptotics ($z \to 0$, $\im z \ge 0$)
+\begin{equation*}
+F(z) = M + \frac{\rho I_F(\mathbf{e})}{g} z + \frac{\rho}{g^2}\ipF{R\psi_0}{\psi_0} z^2 + \frac{i\rho}{g^2}\|\gamma^{-1/2} J R\psi_0\|_{\Sigma_p}^2 z^{5/2} + O(z^3)
+\end{equation*}
+(so $F$ has a $z^{5/2}$ branch point at $z=0$ whenever $J R\psi_0 \neq 0$, with
+\begin{equation*}
+\im M_{\mathrm{add}}(\omega) = (\rho/g^2)\|\gamma^{-1/2}JR\psi_0\|_{\Sigma_p}^2 \omega^5 + O(\omega^6) \qquad (\omega \to 0^+),
+\end{equation*}
+and negative-axis asymptotics $F(-t) = M - (\rho I_F(\mathbf{e})/g)t + O(t^2)$ as $t \to 0^+$), and satisfies unconditionally (including surface-piercing $\Sigma_p$ with connected $\Omega_{\Sigma_p}$)
+\begin{equation*}
+\lim_{\sigma\to+\infty} \widetilde{M}_{\mathrm{add}}(\sigma;\gamma, L_p) = M_\infty(\mathbf{e}; L_p) := M - \rho\,a_{\mathrm{inert}}(\psi_0; L_p).
+\end{equation*}
+\item \textbf{Distributional Broadband Sum Rules and Basis-Independent Dark-Mode Deficit.} Let $\dd\nu_{\mathrm{add}}(\omega) := \lim_{\varepsilon\to 0^+} \frac{2}{\pi}\im M_{\mathrm{add}}(\omega+i\varepsilon;\gamma, L_p)\dd\omega$ be the nonnegative boundary spectral measure on $(0,\infty)$. For every $\gamma \in [\gamma_{\min},\gamma_{\max}]$ and $L_p \in [0, L_{p,\max}]$,
+\begin{equation}
+\int_0^\infty \omega^{-1} \dd\nu_{\mathrm{add}}(\omega) = M_{\mathrm{conv}}(\mathbf{e}; L_p) := M - M_\infty(\mathbf{e}; L_p), \qquad
+\int_0^\infty \omega^{-3} \dd\nu_{\mathrm{add}}(\omega) = \frac{\rho I_F(\mathbf{e})}{g}.
+\label{eq:law5_kk}
+\end{equation}
+Thus the $\omega^{-3}$ sum rule is invariant to both $\gamma(\mathbf{x})$ and $L_p(\mathbf{x})$, while the $\omega^{-1}$ sum rule equals $M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e})$ for pure Darcy ($L_p \equiv 0$) and decreases strictly to $M_{\mathrm{conv}}(\mathbf{e}; L_p)$ whenever $L_p$ is active on $\psi_0$ (meaning $a_{\mathrm{inert}}(\psi_0; L_p) < a_{\mathrm{unbaff}}(\psi_0)$, equivalently $g_{\psi_0}^{\mathrm{unbaff}}$ is nonvanishing on $\mathcal{W}_{L_p}$ in Lemma~\ref{lem:master0}(0.3)). Assume in addition the Analytic Fredholm hypothesis of Lemma~\ref{lem:master0}(0.4) ($\overline{\Sigma_p}\cap\overline{F} = \emptyset$ or $L_p \ge L_{p,\min} > 0$). For each unbaffled eigenvalue $\lambda \in \sigma(\Lambda_F^{\mathrm{unbaff}})$ with eigenspace $E_\lambda$, define the \emph{basis-independent dark subspace}~\cite{KuznetsovMotygin2025} and dark modal mass
+\begin{align*}
+D_\lambda &:= \big\{\psi \in E_\lambda : \partial_n(\mathcal{E}_{\mathrm{unbaff}}\psi)|_{\Sigma_p} = 0 \text{ in } \mathcal{J}(\Sigma_p)'\big\} = \big\{\psi \in E_\lambda : \jump{\mathcal{E}_{\mathrm{rigid}}\psi} = 0\big\}, \\
+m_{\lambda,D}(\mathbf{e}) &:= \rho\lambda\|P_{D_\lambda}\psi_0\|_F^2.
+\end{align*}
+Then $\dd\nu_{\mathrm{add}}$ has \emph{zero singular-continuous part} on $(0,\infty)$, its pure-point atoms occur precisely at $\omega_\lambda := \sqrt{g\lambda}$ with $m_{\lambda,D}(\mathbf{e}) > 0$ (weight $m_{\lambda,D}(\mathbf{e})\omega_\lambda\delta(\omega - \omega_\lambda)$), and the smooth Lebesgue integrals over $(0,\infty)\setminus\{\omega_\lambda : m_{\lambda,D}(\mathbf{e}) > 0\}$ obey
+\begin{equation}
+\begin{aligned}
+\frac{2}{\pi}\int_0^\infty \omega^{-1}\im M_{\mathrm{add}}(\omega)\dd\omega &= M_{\mathrm{conv}}(\mathbf{e}; L_p) - \sum_{\lambda} m_{\lambda,D}(\mathbf{e}), \\
+\frac{2}{\pi}\int_0^\infty \omega^{-3}\im M_{\mathrm{add}}(\omega)\dd\omega &= \frac{\rho I_F(\mathbf{e})}{g} - \sum_{\lambda} \frac{m_{\lambda,D}(\mathbf{e})}{g\lambda}.
+\end{aligned}
+\label{eq:law5_dark}
+\end{equation}
+\item \textbf{Exact High-$\gamma$ Rescaled Migration Theorem ($\omega = \Theta(\alpha)$).} Fix $L_p \equiv 0$ and rescale $\gamma \mapsto \alpha\gamma$ ($\alpha \to +\infty$). For every fixed cutoff $\Omega_0 > 0$,
+\begin{equation*}
+\limsup_{\alpha\to\infty} \int_{[0,\Omega_0]} \omega^{-1}\dd\nu_{\mathrm{add}}^{(\alpha)}(\omega) \le \int_{[0,\Omega_0]} \omega^{-1}\dd\nu_{\mathrm{add}}^{\mathrm{rigid}}(\omega) \le M_{\mathrm{conv}}^{\mathrm{rigid}}(\mathbf{e}) = M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) - \Delta M_{\mathrm{conv}}(\mathbf{e}),
+\end{equation*}
+where $\nu_{\mathrm{add}}^{\mathrm{rigid}}$ is the spectral measure for the solid baffle, that is, for $\Lambda_F^{\mathrm{rigid}}$ in place of $\Lambda_F(s;\gamma,L_p)$ in~\eqref{eq:law5_madd}.
+Moreover, defining the rescaled positive Borel measure $\rho_\alpha$ on $[0,\infty)$ by $\int_{[0,\infty)}\varphi(x)\dd\rho_\alpha(x) := \int_0^\infty \varphi(\omega/\alpha)\omega^{-1}\dd\nu_{\mathrm{add}}^{(\alpha)}(\omega)$, as $\alpha \to +\infty$ we have weak-$*$ convergence $\rho_\alpha \rightharpoonup \rho_\infty$ on $[0,\infty)$ to the exact Lorentzian mixture
+\begin{equation}
+\rho_\infty := M_{\mathrm{conv}}^{\mathrm{rigid}}(\mathbf{e})\,\delta_0 + \left(\frac{2\rho}{\pi}\int_{[1/\|K\|,\infty)} \frac{\tau}{x^2 + \tau^2}\dd\nu_{\psi_0}(\tau)\right)\mathbf{1}_{(0,\infty)}(x)\dd x,
+\label{eq:law5_lorentz}
+\end{equation}
+with $\rho_\infty((0,\infty)) = \rho\int\dd\nu_{\psi_0}(\tau) = \Delta M_{\mathrm{conv}}(\mathbf{e})$. Thus all of $\Delta M_{\mathrm{conv}}(\mathbf{e})$ migrates onto the exact pore-relaxation scale $\omega = \Theta(\alpha)$, whereas for every $c > 0$, $\int_{c\alpha}^\infty \omega^{-3}\dd\nu_{\mathrm{add}}^{(\alpha)}(\omega) \le (c\alpha)^{-2} M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) = O(\alpha^{-2}) \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(5.1) Introduce the unit-velocity normalized absolute potential $\hat{\phi}_{\mathrm{norm}} := \hat{\phi}/(s\hat{X})$, so fluid velocity is $s\hat{X}\nabla\hat{\phi}_{\mathrm{norm}}$, dynamic pressure is $\hat{p} = -\rho s^2\hat{X}\hat{\phi}_{\mathrm{norm}}$, $\partial_n\hat{\phi}_{\mathrm{norm}} = \mathbf{e}\cdot\mathbf{n}$ on $W$, and on the moving screen $\Sigma_p$ the relative normal velocity obeys $\partial_n\hat{\phi}_{\mathrm{norm}} - \mathbf{e}\cdot\mathbf{n} = \frac{s}{\gamma + s L_p}\jump{\hat{\phi}_{\mathrm{norm}}}$. Setting the relative potential $\hat{\chi} := x_e - \hat{\phi}_{\mathrm{norm}}$ ($\jump{x_e}=0$, $\partial_n x_e = \mathbf{e}\cdot\mathbf{n}$, $\partial_z x_e|_F = 0$) yields $\partial_n\hat{\chi}|_W = 0$, $\partial_n\hat{\chi}|_{\Sigma_p} = \frac{s}{\gamma + s L_p}\jump{\hat{\chi}}$, and $(s^2 + g\Lambda_F(s))(\hat{\chi}|_F) = s^2\psi_0$. Integrating dynamic pressure over $W$ and pressure jump across $\Sigma_p$ via the Divergence Theorem on $\Omega_{\Sigma_p}$ (using $\mathbf{e}\cdot\mathbf{e}_z = 0$ on $F$ and continuous $\partial_n\hat{\chi}$ across $\Sigma_p$) gives the horizontal fluid force $F_{\mathrm{fluid}} = \int_W \hat{p}(\mathbf{e}\cdot\mathbf{n}_{\mathrm{out}})\dd S + \int_{\Sigma_p}(\hat{p}^- - \hat{p}^+)(\mathbf{e}\cdot\mathbf{n})\dd S = -\rho s^2\hat{X}\int_{\Omega_{\Sigma_p}}\nabla\hat{\phi}_{\mathrm{norm}}\cdot\nabla x_e\dd V = -s^2\hat{X}(M - \rho\ipF{\Lambda_F(s)\hat{\chi}|_F}{\psi_0})$, proving~\eqref{eq:law5_madd}.
+
+Because $\Omega_{\Sigma_p}$ is connected, $\Lambda_F^{\mathrm{rigid}} \succeq \lambda_1^{\mathrm{rigid}} I > 0$ gives $\|\Lambda_F(s)^{-1}\| \le (\lambda_1^{\mathrm{rigid}})^{-1}$ throughout $\re s \ge 0$; since $\Lambda_F(s)^{-1} = R - s R J^*\gamma^{-1} J R + O(s^2)$ (holomorphic in a small disk $|s| < \delta_0$, where $\|\Lambda_F(s)^{-1}\| \le 2(\lambda_1^{\mathrm{rigid}})^{-1}$ by perturbation of $\Lambda_F(0) = \Lambda_F^{\mathrm{rigid}}$), expanding $(\Lambda_F(s)^{-1} + g s^{-2}I)^{-1} = \frac{s^2}{g}I - \frac{s^4}{g^2}\Lambda_F(s)^{-1} + O(|s|^6)$ yields holomorphicity of $\widetilde{M}_{\mathrm{add}}(s)$ at $s=0$ and the stated $z^{5/2}$ branch expansion of $F(z) = \widetilde{M}_{\mathrm{add}}(-i\sqrt{z})$. Along $s = \sigma \to +\infty$, monotonicity $a_\sigma \le a_{\mathrm{inert}}(\cdot; L_p)$ gives $\ipF{(\Lambda_F(\sigma)^{-1}+g\sigma^{-2}I)^{-1}\psi_0}{\psi_0} \le a_\sigma(\psi_0) \le a_{\mathrm{inert}}(\psi_0;L_p)$; conversely, for any fixed $\sigma_0 > 0$ and $\sigma \ge \sigma_0$, operator monotonicity $\Lambda_F(\sigma)^{-1}+g\sigma^{-2}I \preceq \Lambda_F(\sigma_0)^{-1}+g\sigma^{-2}I$ and the Spectral Theorem for self-adjoint $\Lambda_F(\sigma_0)$ (since $\psi_0 \in H^{1/2}_*(F) \subset \mathrm{Dom}(a_{\sigma_0})$) yield
+\begin{equation*}
+\liminf_{\sigma\to\infty}\left\langle\big(\Lambda_F(\sigma)^{-1} + g\sigma^{-2}I\big)^{-1}\psi_0, \psi_0\right\rangle_F \ge a_{\sigma_0}(\psi_0) \uparrow a_{\mathrm{inert}}(\psi_0; L_p) \qquad (\sigma_0 \to \infty),
+\end{equation*}
+proving $\lim_{\sigma\to\infty}\widetilde{M}_{\mathrm{add}}(\sigma) = M_\infty(\mathbf{e}; L_p)$ without assuming simultaneous form convergence. For interior Herglotz passivity, fix $z \in \C_+$, $\omega = \sqrt{z}$ ($\re\omega > 0, \im\omega > 0$), and $s := -i\omega$ ($\re s > 0, \im s < 0$). By~\eqref{eq:stieltjes}, $\im a_s(v) = \int \frac{\tau\im s}{|s+\tau|^2}\dd\nu_v(\tau) \le 0$, so $\im\ipF{\Lambda_F(s)^{-1}u}{u} = -\im a_s(\Lambda_F(s)^{-1}u) \ge 0$. Adding $\im(-g/z) = g\im z/|z|^2 > 0$ shows $A_z := \Lambda_F(s)^{-1} - (g/z)I$ satisfies $\im\ipF{A_z u}{u} \ge (g\im z/|z|^2)\|u\|_F^2 > 0$, whence $\im\ipF{A_z^{-1}\psi_0}{\psi_0} < 0$ and $\im F(z) = -\rho\im\ipF{A_z^{-1}\psi_0}{\psi_0} > 0$ for every $z \in \C_+$.
+
+(5.2) Since $F$ is Herglotz on $\C_+$ with $F(-t) \in \R$ and $F(-t) \to M_\infty(\mathbf{e}; L_p)$ as $t \to +\infty$, the Herglotz Representation Theorem~\cite{Bernland2011,Nussenzveig1972,Milton2002} yields $F(z) = M_\infty(\mathbf{e}; L_p) + \int_{[0,\infty)} \frac{\dd\mu_F(\lambda)}{\lambda - z}$ with $\dd\mu_F(\omega^2) = \omega\dd\nu_{\mathrm{add}}(\omega)$. Because $F(-t) \to M < \infty$ as $t \to 0^+$, the bound $F(-t) \ge M_\infty + \mu_F(\{0\})/t$ forces $\mu_F(\{0\}) = 0$. Monotone Convergence on $F(-t) - M_\infty = \int_{(0,\infty)} \frac{\dd\mu_F(\lambda)}{\lambda + t}$ and on the negative-axis difference quotient $\frac{M - F(-t)}{t} = \int_{(0,\infty)} \frac{\dd\mu_F(\lambda)}{\lambda(\lambda + t)} \to \frac{\rho I_F(\mathbf{e})}{g}$ as $t \to 0^+$ proves both sum rules in~\eqref{eq:law5_kk}. Under Lemma~\ref{lem:master0}(0.4), $M_{\mathrm{add}}(\omega)$ is meromorphic on an open neighborhood of $(0,\infty)$, ruling out any singular-continuous spectrum on $(0,\infty)$. If $\psi \in \ker\mathcal{P}(-i\omega_*)$ ($\omega_* > 0$, $\lambda_* := \omega_*^2/g$), taking the imaginary part of $0 = p_{-i\omega_*}(\psi,\psi)$ yields directly from the transmission weak form $B_{-i\omega_*}$ (without requiring finite spectral mass) $0 = \im a_{-i\omega_*}(\psi,\psi) = -\omega_*\int_{\Sigma_p}\frac{\gamma}{\gamma^2+\omega_*^2 L_p^2}|\jump{\phi}|^2\dd S$, forcing $\jump{\phi} = 0$ a.e.\ on $\Sigma_p$, hence $\psi \in H^{1/2}_*(F)$ and $\ker\mathcal{P}(-i\omega_*) = D_{\lambda_*}$. For every $\psi \in D_{\lambda_*}$ and $\eta \in \mathcal{T}_*(F;\Sigma_p)$, $\jump{\mathcal{E}_{\mathrm{rigid}}\psi} = 0$ implies $a_s(\psi,\eta) = \lambda_*\ipF{\psi}{\eta}$ and $a_s(\eta,\psi) = \overline{a_{\bar{s}}(\psi,\eta)} = \lambda_*\ipF{\eta}{\psi}$ for all $s$, so $L^2_*(F) = D_{\lambda_*}\oplus D_{\lambda_*}^\perp$ is a reducing decomposition for both $\mathcal{P}(-i\omega)$ and $\mathcal{P}(-i\omega)^*$ (acting as $(g\lambda_*-\omega^2)I$ on $D_{\lambda_*}$ and invertibly on $D_{\lambda_*}^\perp$ near $\omega_*$). Thus $F(z)$ has a scalar pole at $z_* = \omega_*^2$ iff $P_{D_{\lambda_*}}\psi_0 \neq 0$ (i.e.\ $m_{\lambda_*,D}(\mathbf{e}) > 0$), with exact singular part $m_{\lambda_*,D}(\mathbf{e})\omega_*^2/(\omega_*^2 - z)$, contributing $m_{\lambda_*,D}(\mathbf{e})\omega_*\delta(\omega-\omega_*)$ to $\dd\nu_{\mathrm{add}}$ and proving~\eqref{eq:law5_dark}.
+
+(5.3) Extend $F^{(\alpha)}(z) = \overline{F^{(\alpha)}(\bar{z})}$ across $(-\infty,0)$ to $\C\setminus[0,\infty)$ (taking the reflected branch $\sqrt{\bar{z}} = -\overline{\sqrt{z}}$ on $\C_-$, so $s = -i\sqrt{z}$ remains in $\{\re s > 0\}$). On any compact $K_0 \subset \C\setminus[0,\infty)$, $\re s \ge c_0 > 0$ and $|s| \le C_0$, so rescaling $\gamma\mapsto\alpha\gamma$ ($L_p\equiv 0$, $K_\alpha = \alpha^{-1}K$) in~\eqref{eq:stieltjes} gives the uniform form bound $|a_s^{(\alpha)}(\psi) - a_{\mathrm{rigid}}(\psi)| \le \frac{C_0 C_{\mathrm{tr}}^2}{\alpha\gamma_{\min}(1-C_0\|K\|/\alpha)}a_{\mathrm{rigid}}(\psi) = O(\alpha^{-1})a_{\mathrm{rigid}}(\psi)$ for $\alpha > 2C_0\|K\|$, hence $\|\Lambda_F^{(\alpha)}(s)^{-1} - (\Lambda_F^{\mathrm{rigid}})^{-1}\| = O(\alpha^{-1})$ and (by uniform invertibility of $(\Lambda_F^{\mathrm{rigid}})^{-1} - (g/z)I$ on $K_0$) $F^{(\alpha)}(z) \to F^{\mathrm{rigid}}(z)$ uniformly on $K_0$. Define the finite positive Borel measures $\dd\widehat{\mu}^{(\alpha)}(\lambda) := \lambda^{-1}\dd\mu_F^{(\alpha)}(\lambda)$ and $\dd\widehat{\mu}^{\mathrm{rigid}}(\lambda) := \lambda^{-1}\dd\mu_F^{\mathrm{rigid}}(\lambda)$ on $[0,\infty)$ (noting that unweighted $\mu_F^{(\alpha)}$ can have infinite total mass, whereas $\widehat{\mu}^{(\alpha)}([0,\infty)) = M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) < \infty$ uniformly in $\alpha$ and $\widehat{\mu}^{\mathrm{rigid}}([0,\infty)) = M_{\mathrm{conv}}^{\mathrm{rigid}}(\mathbf{e})$). Using $M = M_\infty + \int_{(0,\infty)}\lambda^{-1}\dd\mu_F(\lambda)$ and $\frac{1}{z}(\frac{1}{\lambda-z} - \frac{1}{\lambda}) = \frac{1}{\lambda(\lambda-z)}$, their Stieltjes transforms obey
+\begin{equation*}
+\int_{[0,\infty)}\frac{\dd\widehat{\mu}^{(\alpha)}(\lambda)}{\lambda - z} = \frac{F^{(\alpha)}(z) - M}{z} \longrightarrow \frac{F^{\mathrm{rigid}}(z) - M}{z} = \int_{[0,\infty)}\frac{\dd\widehat{\mu}^{\mathrm{rigid}}(\lambda)}{\lambda - z} \qquad \forall z \in \C\setminus[0,\infty).
+\end{equation*}
+Because $\{\widehat{\mu}^{(\alpha)}\}$ have uniformly bounded total mass $M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e})$, Helly selection and Stieltjes--Perron uniqueness yield vague convergence $\widehat{\mu}^{(\alpha)} \rightharpoonup \widehat{\mu}^{\mathrm{rigid}}$ on $[0,\infty)$ (moreover, the uniform low-frequency bound $\widehat{\mu}^{(\alpha)}((0,\epsilon^2]) = \int_0^\epsilon\omega^{-1}\dd\nu_{\mathrm{add}}^{(\alpha)} \le \epsilon^2\int_0^\epsilon\omega^{-3}\dd\nu_{\mathrm{add}}^{(\alpha)} \le \epsilon^2\frac{\rho I_F(\mathbf{e})}{g}$ rules out mass concentration at $\lambda=0$). By Portmanteau upper semicontinuity on the compact interval $[0,\Omega_0^2]$, $\limsup_{\alpha\to\infty}\int_{[0,\Omega_0]}\omega^{-1}\dd\nu_{\mathrm{add}}^{(\alpha)} = \limsup_{\alpha\to\infty}\widehat{\mu}^{(\alpha)}([0,\Omega_0^2]) \le \widehat{\mu}^{\mathrm{rigid}}([0,\Omega_0^2]) = \int_{[0,\Omega_0]}\omega^{-1}\dd\nu_{\mathrm{add}}^{\mathrm{rigid}} \le M_{\mathrm{conv}}^{\mathrm{rigid}}(\mathbf{e})$. For any $u > 0$, setting $z = -\alpha^2 u^2$ ($s = \alpha u$) in the Herglotz representation and using the exact scale invariance $\Lambda_F(\alpha u; \alpha\gamma, 0) \equiv \Lambda_F(u; \gamma, 0)$ gives
+\begin{align*}
+g_\alpha(u) := \int_{[0,\infty)} \frac{x^2}{x^2+u^2}\dd\rho_\alpha(x) &= \widetilde{M}_{\mathrm{add}}^{(\alpha)}(\alpha u) - M_\infty^{\mathrm{unbaff}}(\mathbf{e}) \\
+&= M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) - \rho\left\langle\left(\Lambda_F(u;\gamma,0)^{-1} + \frac{g}{\alpha^2 u^2}I\right)^{-1}\psi_0, \psi_0\right\rangle_F.
+\end{align*}
+Since $\Lambda_F(u;\gamma,0) \succeq \lambda_1^{\mathrm{rigid}}I > 0$ is self-adjoint and $\psi_0 \in H^{1/2}_*(F) \subset \mathrm{Dom}(a_u)$, the Spectral Theorem and Monotone Convergence yield $\lim_{\alpha\to\infty} g_\alpha(u) = g_\infty(u) := M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) - \rho a_u(\psi_0) = \rho\int_{[1/\|K\|,\infty)} \frac{\tau}{u+\tau}\dd\nu_{\psi_0}(\tau)$ for each fixed $u > 0$. Because $g_\infty(u) \to 0$ as $u \to \infty$, for any $\eta > 0$ choosing $u_0$ with $g_\infty(u_0) < \eta/4$ yields $g_\alpha(u_0) < \eta/2$ and hence $\rho_\alpha([u_0,\infty)) \le 2 g_\alpha(u_0) < \eta$ for all sufficiently large $\alpha$, establishing uniform tightness of $\{\rho_\alpha\}$ with constant total mass $M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e})$. By the Lorentzian identity $\frac{2}{\pi}\int_0^\infty \frac{x^2}{x^2+u^2}\frac{\tau}{x^2+\tau^2}\dd x = \frac{\tau}{u+\tau}$ and uniqueness of Stieltjes transforms on $[0,\infty)$, $\rho_\alpha \rightharpoonup \rho_\infty$ in~\eqref{eq:law5_lorentz}. Finally, $\int_{c\alpha}^\infty \omega^{-3}\dd\nu_{\mathrm{add}}^{(\alpha)} \le (c\alpha)^{-2} M_{\mathrm{conv}}^{\mathrm{unbaff}}(\mathbf{e}) = O(\alpha^{-2})$.
+\end{proof}
+
+\section{Simulations and comparison with published data}
+\label{sec:numerics}
+
+The proofs use none of the computations in this section. They illustrate the laws, show how sharp the bounds are, and compare Laws~1 and~3 with published data. We use
+\begin{itemize}
+\item axisymmetric finite elements ($P_1$ in the meridional plane) for single azimuthal sectors $e^{im\theta}$, mostly $m=1$, and three-dimensional finite elements ($Q_1$ and tetrahedral);
+\item Bessel and Fourier series for vertical cylinders and rectangular tanks, with analytical bounds for the tails, and truncated modal models for moving vehicles;
+\item published data: the 87 measurements with ring baffles in Table~4.1 of NASA SP-106~\cite{Abramson1966}, the slosh masses that Dodge~\cite{Dodge2000} predicts for spherical tanks in his Table~4.1, and the geometry and the driving frequency of a model tank for liquefied natural gas (LNG) with chamfered edges~\cite{Cheng2021Zenodo}.
+\end{itemize}
+These data test particular quantities. They do not test the infinite products of Law~4 or the sum rules of Law~5 experimentally. We also checked the finite-dimensional algebra of the proofs by computer algebra: the vertical integrals of Law~2, the discriminant of Proposition~\ref{prop:disk_sharpness} and the Lorentzian integrals of Law~5. In the tables, lengths of bodies of revolution are in units of the radius $R$ of the free surface (of the sphere, for spherical tanks), and lengths of the LNG tank are in meters.
+
+\subsection{Law 1: saturation, slosh masses and spherical tanks}
+Table~\ref{tab:law1} shows representative results from 28 combinations of a tank and an axis (26 geometries). On all six Troesch hyperboloids that we computed, the ceiling of Theorem~\ref{thm:law1} agrees with the computed eigenvalue, as Theorem~\ref{thm:law1}(1.3) requires. On the $45^\circ$ cone the finite-element value is $1.00010410$ instead of $1$, and the discrete ceiling differs from it by $3.93\times 10^{-8}$. (For the same reason the table shows the mass fraction $0.7501$ on the cone; the exact value is $0.75$.) Troesch's bound $V/I_F$ is too large by $0.39\%$ to $33.32\%$ on this family, and by $986.26\%$ in a cylinder of depth $H/R=5.0$, where the ceiling of Law~1 is within $3.08\%$.
+
+For spherical tanks we compare the enclosure of the slosh mass with the predictions of Dodge~\cite{Dodge2000}. His Table~4.1 lists the ``fill level'' in percent, which we read as volume. At $50\%$ the computed mass fraction $0.5797$, with the enclosure $[0.5779, 0.5851]$, agrees with his $0.580$. At $25\%$ the values are $0.7479$, with $[0.7474, 0.7504]$, and $0.745$, a difference of $0.39\%$. At $75\%$ our value $0.3828$, with $[0.3785, 0.3908]$, exceeds his $0.269$ by $42.3\%$. If the fill level is read as depth, we obtain $0.2873$ at $75\%$, which is closer. We cannot resolve this difference. Figure~\ref{fig:law1}(b) shows his predictions at all three fill levels.
+
+The LNG tank measures $0.840 \times 0.720 \times 0.270\,\mathrm{m}$ and has $45^\circ$ bottom chamfers of $82.4\,\mathrm{mm}$. The three-dimensional computation gives the lowest frequencies $f_{1,y}=0.8443\,\mathrm{Hz}$ along the chamfered span of $0.840\,\mathrm{m}$ and $f_{1,x}=0.9416\,\mathrm{Hz}$ across it. The published pressure record of $25\,\mathrm{s}$ shows the imposed drive at $0.80\,\mathrm{Hz}$, below both. It contains no free decay, so it does not measure an eigenfrequency.
+
+\begin{table}[t]
+\centering
+\caption{Law~1 for representative tanks. ``Ceiling'' is $(M-M_\infty)/(\rho I_F)$. The gaps are the excess of the ceiling and of Troesch's bound $V/I_F$ over $\lambda_1(\mathbf{e})$. The last column is the enclosure~\eqref{eq:law1_m1_hi}--\eqref{eq:law1_m1_lo} of the slosh mass. Values for the cylinders and the box come from series, all others from finite elements. For the sphere at $75\%$, $\lambda_1$ is the lowest eigenvalue in the sector $m=1$.}
+\label{tab:law1}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Container (axis) & $\lambda_1(\mathbf{e})$ & Ceiling & $V/I_F$ & Gap & Gap of $V/I_F$ & $m_1^{\mathrm{tot}}/M$ & Enclosure \\
+\midrule
+Cylinder $H/R=0.5$ & $1.3370$ & $1.3996$ & $2.0000$ & $4.68\%$ & $49.59\%$ & $0.6601$ & $[0.6579, 0.6685]$ \\
+Cylinder $H/R=5.0$ & $1.8412$ & $1.8979$ & $20.000$ & $3.08\%$ & $986.26\%$ & $0.0909$ & $[0.0906, 0.0921]$ \\
+Box $2\times 1\times 0.6$ ($\mathbf{e}_y$) & $3.0000$ & $3.1170$ & $7.2000$ & $3.90\%$ & $140.00\%$ & $0.4106$ & $[0.4091, 0.4167]$ \\
+Troesch, $\lambda R = 0.50$ & $0.5000$ & $0.5000$ & $0.5231$ & $0.00\%$ & $4.62\%$ & $0.9558$ & $[0.9558, 0.9558]$ \\
+Troesch, $45^\circ$ cone ($\lambda R=1$) & $1.0001$ & $1.0001$ & $1.3333$ & $0.00\%$ & $33.32\%$ & $0.7501$ & $[0.7501, 0.7501]$ \\
+Sphere, $25\%$ of the volume & $1.2938$ & $1.3100$ & $1.7242$ & $1.25\%$ & $33.27\%$ & $0.7479$ & $[0.7474, 0.7504]$ \\
+Sphere, $50\%$ of the volume & $1.5603$ & $1.6066$ & $2.6667$ & $2.97\%$ & $70.91\%$ & $0.5797$ & $[0.5779, 0.5851]$ \\
+Sphere, $75\%$ of the volume & $2.0213$ & $2.1425$ & $5.1725$ & $6.00\%$ & $155.90\%$ & $0.3828$ & $[0.3785, 0.3908]$ \\
+LNG tank ($\mathbf{e}_x$) & $3.5694$ & $3.7505$ & $6.0629$ & $5.08\%$ & $69.86\%$ & $0.5802$ & $[0.5674, 0.5887]$ \\
+LNG tank ($\mathbf{e}_y$) & $2.8696$ & $3.0161$ & $4.4544$ & $5.10\%$ & $55.23\%$ & $0.6354$ & $[0.6332, 0.6442]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_law1_enclosure.pdf}
+\caption{Law~1. (a)~On the hyperboloids of Troesch, from shallow paraboloids to the $45^\circ$ cone, the new ceiling $(M-M_\infty)/(\rho I_F)$ equals the lowest eigenvalue, while Troesch's bound $V/I_F$ is strictly larger. (b)~Two-sided enclosure~\eqref{eq:law1_m1_hi}--\eqref{eq:law1_m1_lo} of the slosh mass in a spherical tank, with the three values predicted in Table~4.1 of Dodge~\cite{Dodge2000}, read as $25\%$, $50\%$ and $75\%$ of the volume. $\Bo=\infty$ means without surface tension.}
+\label{fig:law1}
+\end{figure}
+
+\subsection{Law 2: lower bounds over uneven bottoms and with surface tension}
+Table~\ref{tab:law2} and Figure~\ref{fig:law2}(a) compare the two lower bounds of Theorem~\ref{thm:law2} with computed eigenvalues. For curved basins these are numerical estimates of the proved bounds and not certified enclosures, because the discrete fluxes are not exactly divergence-free.
+
+On the vertical cylinders that we computed, with $H/R$ from $0.2$ to $5.0$, the closed-form bound~\eqref{eq:law2_closed} with $k=j'_{1,1}$ equals the exact eigenvalue, while the shallow-water upper bound is $9.21$ times too large at $H/R=5.0$. On basins whose depth vanishes at the shore, in the sector $m=1$, the operator bound~\eqref{eq:law2_op} reaches $98.38\%$ to $99.80\%$ of the eigenvalue, and $99.29\%$ on the hemisphere. The closed-form bound is simpler and weaker: optimized over $k$ and $\epsilon$, it reaches $31.44\%$ to $74.00\%$ on the basins that are not cylinders. For the LNG tank, whose depth is at least $0.1876\,\mathrm{m}$, the best value occurs at the finite $k=10.0413$ (with $\epsilon=1.2863$) and gives $60.55\%$. For the other seven basins the best value is the limit $k\to0^+$.
+
+We computed the effect of surface tension in 24 cases with Bond numbers $\Bo\in[1,100]$ in the sector $m=1$ (Figure~\ref{fig:law2}(b)). The floor~\eqref{eq:law2_cap} is exact, up to discretization, for a cylinder with a free $90^\circ$ contact line. For a pinned contact line it reaches $78.6\%$ to $84.9\%$ on the cylinder, $76.7\%$ to $83.7\%$ on the hemisphere and $68.5\%$ to $78.4\%$ on the $45^\circ$ cone. For the hemisphere with a free $90^\circ$ contact line, whose wall curves inward, Remark~\ref{rem:wall_curvature} predicts that the floor fails. The computation confirms this: the lowest Robin eigenvalue vanishes up to rounding ($|\mu_1^{\mathrm{Robin}}| < 10^{-11}$), and $\omega_1^2$ stays between $1.5610$ and $1.5680$ for all $\Bo\in[1,100]$, whereas the floor for vertical walls would give $6.8370$ at $\Bo=1$. (The mesh for surface tension is coarser than that of Table~\ref{tab:law2} and gives $\omega_1^2=1.5574$ without surface tension.)
+
+\begin{table}[t]
+\centering
+\caption{Law~2 for basins with uneven bottoms. $S$ is the Lipschitz constant of the depth. ``Closed form'' is the bound~\eqref{eq:law2_closed}, optimized over $k$ and $\epsilon$; ``operator'' is the bound~\eqref{eq:law2_op}; the last column gives both as fractions of $\lambda_1$. Values for the cylinders and $\lambda_1$ for the $45^\circ$ cone are exact, all others are finite-element estimates. The bodies of revolution are computed in the sector $m=1$.}
+\label{tab:law2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Lower bounds} & & Shallow-water & Fractions \\
+Basin & $H_{\max}$ & $S$ & closed form & operator & $\lambda_1$ & upper bound & of $\lambda_1$ \\
+\midrule
+Cylinder $H=0.5$ & $0.500$ & $0.000$ & $1.3370$ & $1.3370$ & $1.3370$ & $1.6950$ & $1.0000$ / $1.0000$ \\
+Cylinder $H=5.0$ & $5.000$ & $0.000$ & $1.8412$ & $1.8412$ & $1.8412$ & $16.950$ & $1.0000$ / $1.0000$ \\
+Paraboloid $H=0.5$ & $0.500$ & $1.000$ & $0.5073$ & $0.8631$ & $0.8649$ & $1.0000$ & $0.5865$ / $0.9980$ \\
+Paraboloid $H=1.0$ & $1.000$ & $2.000$ & $0.4094$ & $1.2808$ & $1.3018$ & $2.0000$ & $0.3144$ / $0.9838$ \\
+$45^\circ$ cone & $1.000$ & $1.000$ & $0.5180$ & $0.9876$ & $1.0000$ & $1.3129$ & $0.5180$ / $0.9876$ \\
+$60^\circ$ cone & $0.577$ & $0.577$ & $0.5015$ & $0.6757$ & $0.6777$ & $0.7580$ & $0.7400$ / $0.9971$ \\
+Hemisphere & $1.000$ & $1.160^\dagger$ & $0.5226$ & $1.5492$ & $1.5603$ & $2.5638$ & $0.3349$ / $0.9929$ \\
+Tilted box & $0.500$ & $0.300$ & $1.8116$ & --- & $2.4523$ & $3.3443$ & $0.7388$ / --- \\
+Elliptic bowl & $0.500$ & $1.429$ & $0.4000$ & --- & $0.8746$ & $1.0101$ & $0.4573$ / --- \\
+LNG tank & $0.270$ & $1.000$ & $1.7377$ & --- & $2.8696$ & $3.7798$ & $0.6055$ / --- \\
+\bottomrule
+\multicolumn{8}{@{}p{0.94\textwidth}@{}}{\footnotesize $^\dagger$The closed-form bound uses an inscribed basin with Lipschitz depth (Theorem~\ref{thm:law2}(2.4)), with the slope optimized over $[0.5,4.0]$. The operator bound uses the hemisphere itself ($\alpha=1/2$). The tilted box has the plan $[0,1.0]\times[0,0.8]$ and the depth $0.5-0.3x$. The elliptic bowl has the depth $0.5\,(1-x^2/a^2-y^2/b^2)$ with $a=1.0$ and $b=0.7$.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_law2_thomson.pdf}
+\caption{Law~2. (a)~Lower bounds of Theorem~\ref{thm:law2}(2.3) (closed form) and (2.2) (operator bound), and the shallow-water upper bound, each divided by the computed eigenvalue. The value $3.687$ of the upper bound for the cylinder with $H=2.0$ is cut off at $2.6$; the cylinder with $H=5.0$ is not shown. (b)~Rise of the squared frequency with surface tension: floor~\eqref{eq:law2_cap} (dashed) and finite-element values (solid). The three dashed floors for pinned contact lines coincide. The green dotted line is the hemisphere with a free contact line, where the floor does not apply (Remark~\ref{rem:wall_curvature}).}
+\label{fig:law2}
+\end{figure}
+
+\subsection{Law 3: porous baffles}
+\emph{The ceiling and the barrier.} We computed the modes of 21 configurations with porous baffles, axisymmetric and three-dimensional (Table~\ref{tab:law3}), and of a sweep over 40 pairs of submergence and inertia, with 3,200 eigenvalue problems for different resistances and 369 more that refine the search for the largest damping ratio. In no case does a mode violate the damping ceiling~\eqref{eq:law3_ceil}, the bounds on $|s|$ or the exclusion of overdamping below $9$; the largest rounding error is $1.1\times 10^{-12}$ (Figure~\ref{fig:law3}(a)). We call a computed real root overdamped only if its signature is negative beyond rounding and if it is well separated from the discrete relaxation spectrum. The relative distance is at least $55.6\%$ for all submerged baffles and at least $27.0\%$ for the surface-piercing baffle and the full-depth divider described below.
+
+A full horizontal disk seals off the liquid below it, so it lies outside Definition~\ref{def:setup}. Proposition~\ref{prop:disk_sharpness} treats it mode by mode, and we compute it in the sector $m=1$. Full disks nearly attain the ceiling. For the submergences $d_0/R = 0.100$, $0.168$, $0.253$ and $0.400$ the largest damping ratios are $0.673955$, $0.414332$, $0.258854$ and $0.131573$, which is $99.998\%$ to $99.999\%$ of the ceiling.
+
+\emph{Beyond the barrier.} On the full disk at $d_0/R = 0.040$ with $H/R = 3$, the discrete spread is $13.669$ on a $24\times 24$ mesh, and at $\gamma = 1.519712$ there are three negative real roots, $-1.606193$, $-0.698258$ and $-0.316384$. The middle one has negative signature. At $\gamma = 1.500000$ the $22\times 22$ mesh of the sweep gives $-1.527682$, $-0.760915$ and $-0.301711$, close to the exact roots $-1.4997$, $-0.7721$ and $-0.3007$ of Proposition~\ref{prop:disk_sharpness}. At $d_0/R = 0.0606$ the exact spread is $8.9994$, just below $9$. The discretization raises it to $9.040$ and $9.050$ on two meshes, and there the discrete problems do have a root of negative signature. For a disk with a small hole ($d_0/R = 0.058$, $r_{\mathrm{in}}/R = 0.01$), so that the slit domain is connected, the discrete spread is $9.408$; the upper bound of Corollary~\ref{cor:connected_sharpness} is $9.3996$, and the difference of $0.09\%$ comes from the mesh. At $\gamma = 1.426909$ the roots are $-1.004167$, $-0.775199$ and $-0.598649$, and the middle one again has negative signature.
+
+\emph{Inertia removes overdamping.} On the disk at $d_0/R = 0.04$, on the mesh of the sweep, the inertial lengths $L_p = 0$, $0.05$ and $0.20$ give the spreads $13.69$, $12.68$ and $10.43$, and overdamped roots occur. For $L_p = 0.50$ and $1.50$ the spreads fall to $7.81$ and $4.53$, and there are none.
+
+\emph{Submerged and surface-piercing baffles.} In a rectangular tank ($L_x = 1.0, L_y = 0.6, H = 0.5$), submerged vertical baffles over $50\%$ and $83\%$ of the depth have the spreads $1.112$ and $1.611$, and their largest damping ratios $0.0266$ and $0.1240$ stay below the ceilings $0.0272$ and $0.1345$. For a baffle that pierces the surface and reaches down over $50\%$ of the depth, Theorem~\ref{thm:law3}(3.3c) gives $\kappa_{\max}=\infty$, so overdamping is not excluded, and real roots of negative signature do occur. If we admit only surface values that are continuous across the baffle, the discrete spread is finite and grows with refinement, $1.118 \to 1.185 \to 1.286 \to 1.435$ on four meshes. These small numbers do not contradict the barrier at $9$, because the supremum over all surface values is infinite. A divider over the full depth disconnects the liquid, so it lies outside Definition~\ref{def:setup} and Theorem~\ref{thm:law3}. We include it for comparison; it has $\lambda_1^{\mathrm{rigid}} = 0$ and overdamped roots.
+
+\emph{Mass drop.} The identity~\eqref{eq:law3_schur} holds with a relative error of at most $1.1\times 10^{-12}$ in all 8 test cases.
+
+\begin{table}[t]
+\centering
+\caption{Law~3 for porous baffles. $\kappa$ is $\kappa_{\max}^{\mathrm{slit}}$, which takes the inertial length $L_p$ into account and equals $\kappa_{\max}$ for submerged baffles with $L_p=0$. ``Ceiling'' is $\frac12(\sqrt{\kappa}-1)$, and ``largest $\zeta$'' is the largest damping ratio of an oscillating mode over all resistances $\gamma$. Rows marked $m=1$ are computed in this azimuthal sector. The rings are those of the NASA measurements, with area blockage $C=0.235$, on a $72\times 72$ mesh. The depth is $H/R=3$ for all disks, and $2.11\,R$ below the ring for the rings.}
+\label{tab:law3}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Baffle & $d_0/R$ & $L_p$ & $\kappa$ & Ceiling & Largest $\zeta$ & Overdamped? \\
+\midrule
+Full disk ($m=1$) & $0.0400$ & $0.00$ & $13.669$ & $1.3486$ & $1^*$ & \textbf{yes} \\
+Full disk ($m=1$) & $0.0606$ & $0.00$ & $9.040^\dagger$ & $1.0033$ & $1^*$ & \textbf{yes}$^\dagger$ \\
+Disk with hole ($r_{\mathrm{in}}/R=0.01$, $m=1$) & $0.0580$ & $0.00$ & $9.408$ & $1.0336$ & $1^*$ & \textbf{yes} \\
+Full disk ($m=1$) & $0.1680$ & $0.00$ & $3.344$ & $0.4143$ & $0.4143$ & no \\
+Full disk ($m=1$) & $0.4000$ & $0.00$ & $1.596$ & $0.1316$ & $0.1316$ & no \\
+Ring ($m=1$) & $0.1680$ & $0.00$ & $1.143$ & $0.0346$ & $0.0179$ & no \\
+Ring with inertia ($m=1$) & $0.1680$ & $0.20$ & $1.073$ & $0.0179$ & $0.0096$ & no \\
+Ring with inertia ($m=1$) & $0.1680$ & $1.50$ & $1.017$ & $0.0043$ & $0.0024$ & no \\
+Ring ($m=1$) & $0.5050$ & $0.00$ & $1.021$ & $0.0051$ & $0.0048$ & no \\
+Vertical, submerged, $50\%$ (3D) & $0.2500$ & $0.00$ & $1.112$ & $0.0272$ & $0.0266$ & no \\
+Vertical, submerged, $83\%$ (3D) & $0.0833$ & $0.00$ & $1.611$ & $0.1345$ & $0.1240$ & no \\
+Vertical, surface-piercing, $50\%$ (3D) & $0$ & $0.00$ & $\infty^\ddagger$ & --- & $1^*$ & \textbf{yes} \\
+Full-depth divider (3D)$^\S$ & $0$ & $0.00$ & --- & --- & $1^*$ & \textbf{yes} \\
+\bottomrule
+\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\footnotesize For the vertical baffles, $d_0$ is divided by the length $L_x=1.0$ of the tank. $^*$Supremum, approached where two complex roots meet on the negative real axis; the largest computed values are at least $0.9996$. $^\dagger$The mesh raises the exact value $8.9994$ above $9$. $^\ddagger$By Theorem~\ref{thm:law3}(3.3c); the discrete values for continuous surface traces grow with refinement, see the text. $^\S$Disconnected liquid, outside the hypotheses of Theorem~\ref{thm:law3}.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_law3_damping.pdf}
+\caption{Law~3. (a)~Damping ceiling $\zeta \le \frac{1}{2}(\sqrt{\kappa_{\max}}-1)$ and the barrier $\kappa_{\max} = 9$, with the largest computed damping ratios for full disks, the disk with a small hole (star), rings, baffles with inertia and vertical baffles in a rectangular tank. Orange circles mark the four overdamped cases of the parameter sweep; all have a discrete spread above $9$. (b)~The 87 measurements with solid rings from Table~4.1 of NASA SP-106~\cite{Abramson1966}, by experimental method and shifted sideways by $\pm 0.012$ for legibility, against the submergence $d_s=d_0$ of the ring, and the calculated ceiling for a linear porous ring in the sector $m=1$ (discretization error about $1\%$). The real rings are solid, so the ceiling does not apply to them.}
+\label{fig:law3}
+\end{figure}
+
+\emph{Comparison with 87 NASA measurements.} The NASA rings have the area blockage $C = 0.235$ and the relative width $w/R = 0.1254$. We computed the ceiling of a linear porous ring of this shape in the sector $m=1$ on four meshes, refined toward the edge of the ring. For the submergences $d_0/R = 0.168$, $0.253$ and $0.505$ the $72\times72$ mesh gives $0.034576$, $0.017865$ and $0.005137$, the finest mesh ($200\times 200$) gives $0.034772$, $0.017985$ and $0.005182$, and Richardson extrapolation gives $0.034814$, $0.018011$ and $0.005192$. At $d_0/R=0.168$ the sector $m=1$ has a larger spread than $m=2$ on all meshes but the coarsest. For the shallower rings in Figure~\ref{fig:law3}(a), at $d_0/R\le0.10$, the sectors $m=2$ and $3$ have slightly larger spreads, so the plotted values there belong to the sector $m=1$ only.
+
+Figure~\ref{fig:law3}(b) shows the calculated ceiling with the measured damping ratios. The following numbers of measurements lie below it, on every mesh and after extrapolation:
+\begin{itemize}
+\item all five experimental methods: $30/32$ at $d_0/R=0.168$, $17/27$ at $0.253$ and $7/28$ at $0.505$;
+\item without the method that uses large wave amplitudes: $30/30$, $17/25$ and $7/26$;
+\item free-decay methods only: $20/20$, $17/19$ and $7/16$.
+\end{itemize}
+At $0.505$ three measurements are tabulated as $0.0052$, which equals the extrapolated ceiling within rounding. Depending on their unrounded values, up to $10$ instead of $7$ measurements can lie below the ceiling there. The specimens are solid rings and not porous screens. The comparison therefore shows where measured damping exceeds the calculated ceiling for a linear porous ring, and it does not attribute the excess to vortex shedding, viscosity or any other single mechanism.
+
+\subsection{Law 4: moving tanks}
+Figure~\ref{fig:law4} checks the algebra of Law~4 on truncated modal models of 16 moving tanks; the infinite products themselves are proved in Theorem~\ref{thm:law4}. For one degree of freedom (cylinder, half-filled sphere and rectangular tank, $M_s/M \in [0.2, 10]$) the active frequencies interlace strictly, the product~\eqref{eq:law4_1dof} holds to a relative error of at most $1.3\times 10^{-13}$, and the sum to at most $6.0\times 10^{-14}$. For surge, sway and yaw of an off-center rectangular tank with 224 modes, the product~\eqref{eq:law4_3dof} holds to $1.5\times 10^{-14}$. The truncated sum differs from the value for infinitely many modes by $9.0\times 10^{-5}$ to $9.5\times 10^{-5}$. If the yaw inertia of a frozen liquid replaces $\mathbf{M}_{\mathrm{Zhuk}}$, the product is wrong by $1.20\%$ to $9.24\%$. For six degrees of freedom we use a cylindrical tank with 80 modes and synthetic, statically stable vehicle data that satisfy the hypotheses of Theorem~\ref{thm:law4}(4.3). The ordering $\tilde\omega_n^2\ge\omega_n^2$ of the theorem holds, and the product~\eqref{eq:law4_6dof} holds to a relative error of at most $2.2\times 10^{-13}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_law4_vehicle.pdf}
+\caption{Law~4. (a)~The product~\eqref{eq:law4_1dof} for one degree of freedom, for a cylinder, a half-filled sphere and a rectangular tank. (b)~Relative errors of the product identities~\eqref{eq:law4_3dof} and~\eqref{eq:law4_6dof} in truncated modal models (blue), and the error when the yaw inertia of a frozen liquid is used instead (orange).}
+\label{fig:law4}
+\end{figure}
+
+\subsection{Law 5: dissipation sum rules}
+We write $\mathrm{KK}_1$ and $\mathrm{KK}_3$ for the two integrals in~\eqref{eq:law5_kk}, with the weights $\omega^{-1}$ and $\omega^{-3}$, and use units with $\rho=g=R=1$. We computed them for 12 configurations, most of them with the NASA ring as a porous baffle, by integrating the discrete transfer function along quarter circles in the upper half-plane of complex frequency. Direct integration along the real axis over $[0.5, 4.0]$ agrees to $8.7\times 10^{-13}$. The contour integration uses the known limit at high frequency. A separate computation with the finite outer radius $10^9$, which does not use this limit, gives the same values to $6\times 10^{-6}\%$.
+
+\emph{Resistance.} For resistances $\gamma \in [0.05, 200]$ of the ring, $\mathrm{KK}_1=1.490596$ and $\mathrm{KK}_3=0.785398=\pi/4$ do not change (Figure~\ref{fig:law5}(a)). The solid ring blocks the mass $\Delta M_{\mathrm{conv}} = 0.12970547$. From the part of $\mathrm{KK}_1$ at $\omega>10$ we subtract the small value $0.0002584$ that the solid ring gives there. The rest rises from $1.66\%$ of $\Delta M_{\mathrm{conv}}$ at $\gamma = 0.05$ to $99.37\%$ at $\gamma = 200$, while at most $0.023\%$ of $\mathrm{KK}_3$ lies at $\omega>10$.
+
+\emph{Migration.} In the scaled frequency $\omega/\gamma$, the distribution of the migrating mass approaches the profile of Theorem~\ref{thm:law5}(5.3). The largest difference between the cumulative distributions is $0.02635$, $0.00637$ and $0.00126$ for $\gamma = 50, 200, 1000$ (Figure~\ref{fig:law5}(b)). More than $95\%$ of this difference comes from the fixed lower limit $\omega=10$ of the numerical integral.
+
+\emph{Inertia and dark modes.} When the inertial length $L_p$ of the ring rises from $0$ to $2.0$, $\mathrm{KK}_1$ falls from $1.4906$ to $1.3730$, as~\eqref{eq:law5_kk} predicts, and $\mathrm{KK}_3$ does not change. To test the deficit~\eqref{eq:law5_dark} we placed a porous baffle in a symmetry plane of a rectangular tank and rotated the direction of shaking by $\theta = 0^\circ, 60^\circ, 90^\circ$. The smooth part of $\mathrm{KK}_1$ is $0.1536$, $0.0384$ and $0.0000$, equal to the prediction to within $10^{-6}\%$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_law5_kk_rules.pdf}
+\caption{Law~5, for the NASA ring as a porous baffle. (a)~Both sum rules are independent of the resistance $\gamma$, while the mass that the solid ring blocks moves to frequencies $\omega > 10$. (b)~In the scaled frequency $\omega/\gamma$, the cumulative distribution of the migrating mass approaches the profile~\eqref{eq:law5_lorentz} (black). (c)~Inertia $L_p > 0$ lowers $\mathrm{KK}_1$ and leaves $\mathrm{KK}_3$ unchanged. The inset gives the test of the dark-mode deficit~\eqref{eq:law5_dark} in a rectangular tank.}
+\label{fig:law5}
+\end{figure}
+
+\section{Discussion, Physical Regimes, and Open Questions}
+\label{sec:discussion}
+
+The five theorems established here unify three-dimensional mixed Steklov spectral geometry, non-self-adjoint porous-baffle PDEs, coupled vehicle dynamics, and causal broadband dissipation around a single variational structure: the $\nabla$-orthogonal Stokes--Joukowski--Steklov decomposition and its bounded-operator complete-Bernstein porous-transmission extension.
+
+\paragraph{Physical scope and boundaries.}
+Every theorem holds strictly within the assumptions of this manuscript: linear inviscid irrotational 3D potential flow with a flat equilibrium free surface and the linear thin-interface Darcy/Sollitt--Cross porous idealization~\eqref{eq:porous_bc}--\eqref{eq:porous_bc_moving} (together with the stated connectedness, regularity, and contact-angle hypotheses). It is helpful to separate (a) \emph{regimes outside the assumptions and proved results of this manuscript} from (b) \emph{regimes strictly inside our linear porous-potential formulation that lie beyond the $\kappa_{\max} < 9$ regular-spectrum exclusion}. Outside the assumptions and proved results of this manuscript lie: (i) finite-amplitude nonlinear sloshing, sharp-edge vortex shedding~\cite{Miles1958}, and viscous wall boundary layers around impermeable solid baffles, where our comparison with NASA SP-106 identifies cases in which measured solid-ring damping exceeds the calculated $m=1$ linear-Darcy threshold (without isolating individual nonlinear or viscous mechanisms); (ii) curved equilibrium menisci under non-$90^\circ$ contact angles at small Bond numbers~\cite{Dodge2000,Cassoni2026} and $C^2$ inward-curving sidewalls enclosing a convex fluid collar ($\kappa_w = -r_w''(0) > 0$) under free $90^\circ$ contact (Remark~\ref{rem:wall_curvature}~\cite{Myshkis1987}), where extended linear potential formulations require Robin curvature corrections (whereas $\kappa_w \le 0$ preserves~\eqref{eq:law2_cap}); and (iii) flexible hydroelastic tank walls coupling structural elasticity to linear or nonlinear fluid modes. Strictly \emph{inside} our linear porous-potential formulation, three regimes lie beyond the $\kappa_{\max} < 9$ regular-spectrum exclusion: near-surface submerged porous barriers with $\kappa_{\max} \ge 9$ (as demonstrated by Proposition~\ref{prop:disk_sharpness} and connected-slit Corollary~\ref{cor:connected_sharpness}); surface-piercing pure-Darcy barriers, which have $\kappa_{\max} = \infty$ when they separate the free surface locally (Theorem~\ref{thm:law3}(3.3c)); and the relaxation spectrum itself for any $L_p \not\equiv 0$, because the relaxation operator $K^{-1}$ then has essential spectrum outside the regular-point classification of Theorem~\ref{thm:law3}(3.2b) (for constant $\gamma$ and $L_p$, the single accumulation point $-\gamma/L_p$ of $-\sigma(K^{-1})$). Note that Corollary~\ref{cor:connected_sharpness} resolves sharpness of the $\kappa_{\max} = 9$ barrier within the connected-slit submerged class; three open questions remain:
+
+\paragraph{Open Question 1 (Geometric bounds on $\kappa_{\max}$ in curved and overhanging 3D basins).}
+In a vertical cylinder of depth $H$ and radius $R$, the fundamental modal spread of a full horizontal porous disk at depth $d_0$ evaluates explicitly to $\tanh(j'_{1,1} H/R)/\tanh(j'_{1,1} d_0/R)$ (approaching $\coth(j'_{1,1} d_0/R)$ in deep water), whereas Theorem~\ref{thm:law3}(3.3b) provides the universal non-overhanging bound $1 + (d_0\lambda_1^{\mathrm{rigid}})^{-1}$. Can sharp geometric upper bounds on $\kappa_{\max}(\Omega,\Sigma_p)$ be established for curved and overhanging containers (e.g.\ spherical propellant tanks with annular ring baffles) purely from baffle area fraction and submergence?
+
+\paragraph{Open Question 2 (Nonlinear Forchheimer / Keulegan--Carpenter porous dissipation ceilings).}
+Perforated screens at finite wave amplitude are often modeled by a quadratic Forchheimer pressure-drop law $p^- - p^+ = \rho(\gamma u_n + \beta |u_n| u_n)$~\cite{Molin2011,MolinRemy2013}. Does an exact cycle-averaged energy-rate generalization of Law~3 and Law~5 exist for this nonlinear transmission model as a function of $\kappa_{\max}$ and Keulegan--Carpenter number?
+
+\paragraph{Open Question 3 (Curved-meniscus, curved-wall Robin, and hydroelastic extensions).}
+Extending the flat-meniscus capillary--gravity floor (Theorem~\ref{thm:law2}(2.5)) to general curved static menisci ($\theta_c \neq 90^\circ$, building on~\cite{Cassoni2026}) and inward-curving convex-collar Robin boundary conditions ($\kappa_w > 0$, Remark~\ref{rem:wall_curvature}), and extending the 6-DOF Weinstein--Aronszajn factorization (Theorem~\ref{thm:law4}(4.3)) to coupled elastic-shell tank walls, remain natural analytical extensions of this framework.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{52}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abramson(1966)]{Abramson1966}
+H.~Norman Abramson, editor.
+\newblock \emph{The Dynamic Behavior of Liquids in Moving Containers, with
+  Applications to Space Vehicle Technology}, volume SP-106 of \emph{NASA
+  Special Publication}.
+\newblock National Aeronautics and Space Administration, Washington, DC, 1966.
+\newblock NASA NTRS 19670006555.
+
+\bibitem[Dodge(2000)]{Dodge2000}
+Franklin~T. Dodge.
+\newblock \emph{The New ``Dynamic Behavior of Liquids in Moving Containers''}.
+\newblock Southwest Research Institute, San Antonio, TX, 2000.
+
+\bibitem[Sollitt and Cross(1972)]{SollittCross1972}
+Charles~K. Sollitt and Ralph~H. Cross.
+\newblock Wave transmission through permeable breakwaters.
+\newblock In \emph{Proceedings of the 13th Coastal Engineering Conference},
+  pages 1827--1846, 1972.
+\newblock \doi{10.1061/9780872620490.106}.
+
+\bibitem[Molin(2011)]{Molin2011}
+Bernard Molin.
+\newblock Hydrodynamic modeling of perforated structures.
+\newblock \emph{Applied Ocean Research}, 33\penalty0 (1):\penalty0 1--11, 2011.
+\newblock \doi{10.1016/j.apor.2010.11.003}.
+
+\bibitem[Pramod et~al.(2025)Pramod, Choudhury, Vijay, Ooi, and
+  Natarajan]{Pramod2025}
+A.~L.~N. Pramod, Aditi Choudhury, K.~G. Vijay, Ean~Tat Ooi, and Sundararajan
+  Natarajan.
+\newblock Sloshing reduction in a swaying tank with porous baffles using scaled
+  boundary finite element method.
+\newblock \emph{Physics of Fluids}, 37\penalty0 (7):\penalty0 077118, 2025.
+\newblock \doi{10.1063/5.0270425}.
+
+\bibitem[Lamb(1932)]{Lamb1932}
+Horace Lamb.
+\newblock \emph{Hydrodynamics}.
+\newblock Cambridge University Press, Cambridge, 6th edition, 1932.
+
+\bibitem[Moiseev(1964)]{Moiseev1964}
+N.~N. Moiseev.
+\newblock Introduction to the theory of oscillations of liquid-containing
+  bodies.
+\newblock In \emph{Advances in Applied Mechanics}, volume~8, pages 233--289.
+  Academic Press, 1964.
+\newblock \doi{10.1016/S0065-2156(08)70356-9}.
+
+\bibitem[Faltinsen and Timokha(2009)]{FaltinsenTimokha2009}
+Odd~M. Faltinsen and Alexander~N. Timokha.
+\newblock \emph{Sloshing}.
+\newblock Cambridge University Press, Cambridge, 2009.
+\newblock ISBN 978-0-521-88111-1.
+
+\bibitem[Ibrahim(2005)]{Ibrahim2005}
+Raouf~A. Ibrahim.
+\newblock \emph{Liquid Sloshing Dynamics: Theory and Applications}.
+\newblock Cambridge University Press, Cambridge, 2005.
+\newblock \doi{10.1017/CBO9780511536656}.
+
+\bibitem[Troesch(1960)]{Troesch1960}
+B.~Andreas Troesch.
+\newblock Free oscillations of a fluid in a container.
+\newblock In Rudolph~E. Langer, editor, \emph{Boundary Problems in Differential
+  Equations}, pages 279--299. University of Wisconsin Press, Madison, WI, 1960.
+
+\bibitem[Troesch(1965)]{Troesch1965}
+B.~Andreas Troesch.
+\newblock An isoperimetric sloshing problem.
+\newblock \emph{Communications on Pure and Applied Mathematics}, 18\penalty0
+  (1--2):\penalty0 319--338, 1965.
+\newblock \doi{10.1002/cpa.3160180124}.
+
+\bibitem[Troesch and Weidman(1972)]{TroeschWeidman1972}
+B.~Andreas Troesch and Patrick~D. Weidman.
+\newblock Containers with isochronous fluid oscillations.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 23\penalty0 (4):\penalty0
+  477--489, 1972.
+\newblock \doi{10.1137/0123051}.
+
+\bibitem[Weidman(2016)]{Weidman2016}
+Patrick Weidman.
+\newblock Analytical solutions of first-mode sloshing in new axisymmetric
+  containers.
+\newblock \emph{Wave Motion}, 66:\penalty0 45--55, 2016.
+\newblock \doi{10.1016/j.wavemoti.2016.04.015}.
+
+\bibitem[Kozlov et~al.(2004)Kozlov, Kuznetsov, and Motygin]{Kozlov2004}
+V.~Kozlov, N.~Kuznetsov, and O.~Motygin.
+\newblock On the two-dimensional sloshing problem.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  460\penalty0 (2049):\penalty0 2587--2603, 2004.
+\newblock \doi{10.1098/rspa.2004.1303}.
+
+\bibitem[Ba{\~n}uelos et~al.(2010)Ba{\~n}uelos, Kulczycki, Polterovich, and
+  Siudeja]{Banuelos2010}
+Rodrigo Ba{\~n}uelos, Tadeusz Kulczycki, Iosif Polterovich, and Bart{\l}omiej
+  Siudeja.
+\newblock Eigenvalue inequalities for mixed {S}teklov problems.
+\newblock In \emph{Operator Theory and Its Applications}, volume 231 of
+  \emph{American Mathematical Society Translations: Series 2}, pages 19--34.
+  American Mathematical Society, 2010.
+\newblock \doi{10.1090/trans2/231/04}.
+
+\bibitem[Kulczycki and Kwa{\'s}nicki(2012)]{Kulczycki2012}
+Tadeusz Kulczycki and Mateusz Kwa{\'s}nicki.
+\newblock On high spots of the fundamental sloshing eigenfunctions in axially
+  symmetric domains.
+\newblock \emph{Proceedings of the London Mathematical Society}, 105\penalty0
+  (5):\penalty0 921--952, 2012.
+\newblock \doi{10.1112/plms/pds015}.
+
+\bibitem[Kulczycki et~al.(2016)Kulczycki, Kwa{\'s}nicki, and
+  Siudeja]{Kulczycki2015}
+Tadeusz Kulczycki, Mateusz Kwa{\'s}nicki, and Bart{\l}omiej Siudeja.
+\newblock The shape of the fundamental sloshing mode in axisymmetric
+  containers.
+\newblock \emph{Journal of Engineering Mathematics}, 99\penalty0 (1):\penalty0
+  157--183, 2016.
+\newblock \doi{10.1007/s10665-015-9826-6}.
+
+\bibitem[Girouard and Polterovich(2017)]{Girouard2017}
+Alexandre Girouard and Iosif Polterovich.
+\newblock Spectral geometry of the {S}teklov problem.
+\newblock In \emph{Shape Optimization and Spectral Theory}, pages 120--148. De
+  Gruyter Open, 2017.
+\newblock \doi{10.1515/9783110550887-005}.
+
+\bibitem[Levitin et~al.(2022)Levitin, Parnovski, Polterovich, and
+  Sher]{Levitin2022}
+Michael Levitin, Leonid Parnovski, Iosif Polterovich, and David~A. Sher.
+\newblock Sloshing, {S}teklov and corners: Asymptotics of sloshing eigenvalues.
+\newblock \emph{Journal d'Analyse Math{\'e}matique}, 146:\penalty0 65--125,
+  2022.
+\newblock \doi{10.1007/s11854-021-0188-x}.
+
+\bibitem[Kuznetsov(2024)]{Kuznetsov2024}
+Nikolay Kuznetsov.
+\newblock Sloshing in containers with vertical walls: Isoperimetric
+  inequalities for the fundamental eigenvalue.
+\newblock \emph{Journal of Mathematical Sciences}, 279:\penalty0 472--477,
+  2024.
+\newblock \doi{10.1007/s10958-024-07026-y}.
+
+\bibitem[Colbois et~al.(2024)Colbois, Girouard, Gordon, and Sher]{Colbois2024}
+Bruno Colbois, Alexandre Girouard, Carolyn Gordon, and David Sher.
+\newblock Some recent developments on the {S}teklov eigenvalue problem.
+\newblock \emph{Revista Matem{\'a}tica Complutense}, 37:\penalty0 1--161, 2024.
+\newblock \doi{10.1007/s13163-023-00480-3}.
+
+\bibitem[Ghimenti et~al.(2026)Ghimenti, Micheletti, and Pistoia]{Ghimenti2026}
+Marco Ghimenti, Anna~Maria Micheletti, and Angela Pistoia.
+\newblock On the simplicity of the sloshing eigenvalues.
+\newblock arXiv:2603.09857, 2026.
+
+\bibitem[Myshkis et~al.(1987)Myshkis, Babskii, Kopachevskii, Slobozhanin, and
+  Tyuptsov]{Myshkis1987}
+Anatolii~D. Myshkis, Vitalii~G. Babskii, Nikolai~D. Kopachevskii, Lev~A.
+  Slobozhanin, and Anatolii~D. Tyuptsov.
+\newblock \emph{Low-Gravity Fluid Mechanics: Mathematical Theory of Capillary
+  Phenomena}.
+\newblock Springer, Berlin, Heidelberg, 1987.
+\newblock \doi{10.1007/978-3-642-70964-7}.
+\newblock Softcover reprint ISBN 978-3-642-70966-1.
+
+\bibitem[Kopachevsky and Krein(2001)]{KopachevskiiKrein2001}
+Nikolay~D. Kopachevsky and Selim~G. Krein.
+\newblock \emph{Operator Approach to Linear Problems of Hydrodynamics, Volume
+  1: Self-Adjoint Problems for an Ideal Fluid}.
+\newblock Birkh{\"a}user, Basel, 2001.
+\newblock ISBN 978-3-0348-9525-5.
+\newblock \doi{10.1007/978-3-0348-8342-9}.
+
+\bibitem[Tan et~al.(2017)Tan, Hohenegger, and Osting]{Tan2017}
+Chee~Han Tan, Christel Hohenegger, and Braxton Osting.
+\newblock A variational characterization of fluid sloshing with surface
+  tension.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 77\penalty0 (3):\penalty0
+  995--1019, 2017.
+\newblock \doi{10.1137/16M1104330}.
+
+\bibitem[Tan et~al.(2023)Tan, Hohenegger, and Osting]{Tan2023}
+Chee~Han Tan, Christel Hohenegger, and Braxton Osting.
+\newblock An isoperimetric sloshing problem in a shallow container with surface
+  tension.
+\newblock \emph{Applied Mathematics \& Optimization}, 87\penalty0 (2):\penalty0
+  33, 2023.
+\newblock \doi{10.1007/s00245-022-09936-2}.
+
+\bibitem[Pellicer and Sol{\`a}-Morales(2019)]{PellicerSolaMorales2019}
+Marta Pellicer and Joan Sol{\`a}-Morales.
+\newblock Optimal scalar products in the {M}oore--{G}ibson--{T}hompson
+  equation.
+\newblock \emph{Evolution Equations and Control Theory}, 8\penalty0
+  (1):\penalty0 203--220, 2019.
+\newblock \doi{10.3934/eect.2019011}.
+
+\bibitem[Turner(2024)]{Turner2024}
+Matthew~R. Turner.
+\newblock Dynamic sloshing in a rectangular vessel with porous baffles.
+\newblock \emph{Journal of Engineering Mathematics}, 144\penalty0 (1):\penalty0
+  22, 2024.
+\newblock \doi{10.1007/s10665-024-10333-7}.
+
+\bibitem[Cummins(1962)]{Cummins1962}
+W.~E. Cummins.
+\newblock The impulse response function and ship motions.
+\newblock \emph{Schiffstechnik}, 9:\penalty0 101--109, 1962.
+
+\bibitem[Ogilvie(1964)]{Ogilvie1964}
+T.~Francis Ogilvie.
+\newblock Recent progress toward the understanding and prediction of ship
+  motions.
+\newblock In \emph{Proceedings of the 5th Symposium on Naval Hydrodynamics},
+  pages 3--128, Bergen, Norway, 1964.
+
+\bibitem[Bernland et~al.(2011)Bernland, Luger, and Gustafsson]{Bernland2011}
+Anders Bernland, Annemarie Luger, and Mats Gustafsson.
+\newblock Sum rules and constraints on passive systems.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  44\penalty0 (14):\penalty0 145205, 2011.
+\newblock \doi{10.1088/1751-8113/44/14/145205}.
+
+\bibitem[Kuznetsov and Motygin(2025)]{KuznetsovMotygin2025}
+Nikolay Kuznetsov and Oleg Motygin.
+\newblock On sloshing in containers with porous baffles.
+\newblock arXiv:2504.10505, 2025.
+
+\bibitem[Chwang(1983)]{Chwang1983}
+Allen~T. Chwang.
+\newblock A porous-wavemaker theory.
+\newblock \emph{Journal of Fluid Mechanics}, 132:\penalty0 395--406, 1983.
+\newblock \doi{10.1017/S0022112083001676}.
+
+\bibitem[Molin and Remy(2013)]{MolinRemy2013}
+Bernard Molin and Fabien Remy.
+\newblock Experimental and numerical study of the sloshing motion in a
+  rectangular tank with a perforated screen.
+\newblock \emph{Journal of Fluids and Structures}, 43:\penalty0 463--480, 2013.
+\newblock \doi{10.1016/j.jfluidstructs.2013.10.001}.
+
+\bibitem[Miles(1958)]{Miles1958}
+John~W. Miles.
+\newblock Ring damping of free surface oscillations in a circular tank.
+\newblock \emph{Journal of Applied Mechanics}, 25\penalty0 (2):\penalty0
+  274--276, 1958.
+\newblock \doi{10.1115/1.4011756}.
+
+\bibitem[Kirar et~al.(2026)Kirar, Ruffini, S{\'a}nchez-Ojeda, Bischof, Ghazi,
+  Gonzalez, Flores, Krieger, Mahfoze, Liu, Malan, Maarek, Cipriano, and
+  Zaleski]{Kirar2026}
+Pavan~Kumar Kirar, Gioele Ruffini, Ignacio S{\'a}nchez-Ojeda, Maxwell Bischof,
+  Mohamad~Amin Ghazi, Leo Gonzalez, Cristian Flores, Adrian Krieger, Omar~Ahmed
+  Mahfoze, Wendi Liu, Arnaud~G. Malan, Jacob Maarek, Edoardo Cipriano, and
+  St{\'e}phane Zaleski.
+\newblock Numerical benchmarking of the sloshing regimes found in a horizontal
+  cylindrical tank under lateral excitation.
+\newblock arXiv:2612.04673, 2026.
+
+\bibitem[Cassoni(2026)]{Cassoni2026}
+Gianni Cassoni.
+\newblock Curvature-corrected sloshing spectra for cylindrical tanks in
+  microgravity.
+\newblock arXiv:2605.00168, 2026.
+
+\bibitem[Ne{\v{c}}as(2012)]{Necas2012}
+Jind{\v{r}}ich Ne{\v{c}}as.
+\newblock \emph{Direct Methods in the Theory of Elliptic Equations}.
+\newblock Springer, Berlin, Heidelberg, 2012.
+\newblock \doi{10.1007/978-3-642-10455-8}.
+
+\bibitem[McLean(2000)]{McLean2000}
+William McLean.
+\newblock \emph{Strongly Elliptic Systems and Boundary Integral Equations}.
+\newblock Cambridge University Press, Cambridge, 2000.
+\newblock ISBN 978-0-521-66375-5.
+
+\bibitem[Grisvard(2011)]{Grisvard2011}
+Pierre Grisvard.
+\newblock \emph{Elliptic Problems in Nonsmooth Domains}, volume~69 of
+  \emph{Classics in Applied Mathematics}.
+\newblock SIAM, Philadelphia, PA, 2011.
+\newblock \doi{10.1137/1.9781611972030}.
+
+\bibitem[Kato(1976)]{Kato1976}
+Tosio Kato.
+\newblock \emph{Perturbation Theory for Linear Operators}.
+\newblock Springer, Berlin, Heidelberg, 2nd edition, 1976.
+\newblock \doi{10.1007/978-3-642-66282-9}.
+\newblock Classics in Mathematics reprint, 1995.
+
+\bibitem[Reed and Simon(1980)]{ReedSimon1980}
+Michael Reed and Barry Simon.
+\newblock \emph{Methods of Modern Mathematical Physics, {Vol.}~{I}: Functional
+  Analysis}.
+\newblock Academic Press, New York, revised and enlarged edition, 1980.
+\newblock ISBN 978-0-12-585050-6.
+
+\bibitem[Gohberg and Sigal(1971)]{GohbergSigal1971}
+I.~C. Gohberg and E.~I. Sigal.
+\newblock An operator generalization of the logarithmic residue theorem and the
+  theorem of {R}ouch{\'e}.
+\newblock \emph{Mathematics of the USSR-Sbornik}, 13\penalty0 (4):\penalty0
+  603--625, 1971.
+\newblock \doi{10.1070/SM1971v013n04ABEH003702}.
+
+\bibitem[Reed and Simon(1978)]{ReedSimon1978}
+Michael Reed and Barry Simon.
+\newblock \emph{Methods of Modern Mathematical Physics, {Vol.}~{IV}: Analysis
+  of Operators}.
+\newblock Academic Press, New York, 1978.
+\newblock ISBN 978-0-12-585004-9.
+
+\bibitem[Hardy et~al.(1952)Hardy, Littlewood, and
+  P{\'o}lya]{HardyLittlewoodPolya1952}
+G.~H. Hardy, J.~E. Littlewood, and G.~P{\'o}lya.
+\newblock \emph{Inequalities}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 1952.
+\newblock ISBN 978-0-521-35880-4.
+
+\bibitem[Aronszajn and Donoghue(1956--1957)]{AronszajnDonoghue1956}
+N.~Aronszajn and W.~F. Donoghue, Jr.
+\newblock On exponential representations of analytic functions in the upper
+  half-plane with positive imaginary part.
+\newblock \emph{Journal d'Analyse Math{\'e}matique}, 5:\penalty0 321--388,
+  1956--1957.
+\newblock \doi{10.1007/BF02937349}.
+
+\bibitem[Krein(1953)]{Krein1953}
+M.~G. Krein.
+\newblock On the trace formula in perturbation theory.
+\newblock \emph{Matematicheskii Sbornik}, 33(75)\penalty0 (3):\penalty0
+  597--626, 1953.
+
+\bibitem[Simon(2005)]{SimonTrace2005}
+Barry Simon.
+\newblock \emph{Trace Ideals and Their Applications}, volume 120 of
+  \emph{Mathematical Surveys and Monographs}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2005.
+\newblock \doi{10.1090/surv/120}.
+
+\bibitem[Gesztesy and Tsekanovskii(2000)]{Gesztesy2000}
+Fritz Gesztesy and Eduard Tsekanovskii.
+\newblock On matrix-valued {H}erglotz functions.
+\newblock \emph{Mathematische Nachrichten}, 218\penalty0 (1):\penalty0 61--138,
+  2000.
+\newblock \doi{10.1002/1522-2616(200010)218:1<61::AID-MANA61>3.0.CO;2-D}.
+
+\bibitem[Nussenzveig(1972)]{Nussenzveig1972}
+H.~M. Nussenzveig.
+\newblock \emph{Causality and Dispersion Relations}.
+\newblock Academic Press, New York, 1972.
+\newblock ISBN 978-0-12-523050-6.
+
+\bibitem[Milton(2002)]{Milton2002}
+Graeme~W. Milton.
+\newblock \emph{The Theory of Composites}.
+\newblock Cambridge University Press, Cambridge, 2002.
+\newblock \doi{10.1017/CBO9780511613357}.
+
+\bibitem[Cheng et~al.(2021)Cheng, Amaro~Junior, and Favero]{Cheng2021Zenodo}
+Liang-Yee Cheng, Rubens~Augusto Amaro~Junior, and Eric~Henrique Favero.
+\newblock Experimental sloshing pressure data from ``{I}mproving stability of
+  moving particle semi-implicit method by source terms based on time-scale
+  correction of particle-level impulses''.
+\newblock Zenodo dataset, DOI: 10.5281/zenodo.5112309, 2021.
+
+\end{thebibliography}
+
+\end{document}
